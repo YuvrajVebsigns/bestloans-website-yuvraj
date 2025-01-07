@@ -105,21 +105,32 @@ const Header = () => {
           />
         </div>
 
-        {/* Hamburger Menu for Mobile */}
-        <button
-          className="block sm:hidden text-white gap-[10px]"
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-        >
-          <span className="text-2xl">☰</span>
-          <span className="text-2xl">|</span>
-          <button className="hover:text-gray-300">
+        <div className="sm:hidden text-white flex items-center gap-4">
+          {/* Hamburger Menu Button */}
+          <button
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
+            className="text-2xl hover:text-gray-300"
+          >
+            ☰
+          </button>
+
+          {/* Vertical Separator */}
+          <div className="h-6 w-[1px] bg-white"></div>
+
+          {/* Search Icon Button */}
+          <button className="text-2xl hover:text-gray-300" aria-label="Search">
             <i className="fas fa-search"></i>
           </button>
-          <button className="hover:text-gray-300">
+
+          {/* Shopping Cart Icon Button */}
+          <button
+            className="text-2xl hover:text-gray-300"
+            aria-label="Shopping Cart"
+          >
             <i className="fas fa-shopping-cart"></i>
           </button>
-        </button>
+        </div>
 
         {/* Drawer for Mobile Menu */}
         <div
