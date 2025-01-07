@@ -110,10 +110,10 @@ function Cursor() {
   const [dotPosition, setDotPosition] = useState({ x: 0, y: 0 });
   const [circlePosition, setCirclePosition] = useState({ x: 0, y: 0 });
   const [dotSize, setDotSize] = useState(9); // Default dot size
-  const [isClicked, setIsClicked] = useState(false); // Track click state
   const dotMaxSize = 25; // Maximum size for the dot (same as outer circle)
 
   useEffect(() => {
+    // Track cursor movement
     const handleMouseMove = (event) => {
       setCursorPosition({ x: event.clientX, y: event.clientY });
     };
@@ -122,12 +122,32 @@ function Cursor() {
   }, []);
 
   useEffect(() => {
+    // Track mouse down to expand the dot
+    const handleMouseDown = () => {
+      setDotSize(dotMaxSize);
+    };
+
+    // Track mouse up to reset the dot size
+    const handleMouseUp = () => {
+      setDotSize(9);
+    };
+
+    window.addEventListener("mousedown", handleMouseDown);
+    window.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      window.removeEventListener("mousedown", handleMouseDown);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, []);
+
+  useEffect(() => {
     const animateDot = () => {
       setDotPosition((prevPosition) => {
         const deltaX = cursorPosition.x - prevPosition.x;
         const deltaY = cursorPosition.y - prevPosition.y;
         return {
-          x: prevPosition.x + deltaX * 0.7, // Adjust speed (closer to 1 = faster)
+          x: prevPosition.x + deltaX * 0.7,
           y: prevPosition.y + deltaY * 0.7,
         };
       });
@@ -144,7 +164,7 @@ function Cursor() {
         const deltaX = dotPosition.x - prevPosition.x;
         const deltaY = dotPosition.y - prevPosition.y;
         return {
-          x: prevPosition.x + deltaX * 0.2, // Adjust speed (closer to 1 = faster)
+          x: prevPosition.x + deltaX * 0.2,
           y: prevPosition.y + deltaY * 0.2,
         };
       });
@@ -154,16 +174,6 @@ function Cursor() {
     animateCircle();
     return () => cancelAnimationFrame(animateCircle);
   }, [dotPosition]);
-
-  const handleClick = () => {
-    setIsClicked(true);
-    setDotSize(dotMaxSize); // Expand dot
-  };
-
-  const handleMouseUp = () => {
-    setIsClicked(false);
-    setDotSize(9); // Reset dot size
-  };
 
   return (
     <>
@@ -178,15 +188,14 @@ function Cursor() {
           borderRadius: "50%",
           backgroundColor: "transparent",
           border: "2px solid rgba(178, 240, 247, 1)",
-          pointerEvents: "none",
+          pointerEvents: "none", // Allow interactions with underlying elements
           transform: "translate(-50%, -50%)",
+          zIndex:"9999"
         }}
       />
 
       {/* Dot */}
       <div
-        onMouseDown={handleClick}
-        onMouseUp={handleMouseUp}
         style={{
           position: "absolute",
           top: `${dotPosition.y}px`,
@@ -197,6 +206,8 @@ function Cursor() {
           backgroundColor: "rgba(178, 240, 247, 1)",
           transform: "translate(-50%, -50%)",
           transition: "width 0.3s ease, height 0.3s ease",
+          pointerEvents: "none", // Allow interactions with underlying elements
+          zIndex:"9999"
         }}
       />
     </>
