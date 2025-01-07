@@ -88,7 +88,7 @@ const Header = () => {
         {/* Logo */}
         <div className="flex">
           <img
-            src="/src/assets/HomePage/LOGO.png" // Replace this with your logo path
+            src="/assets/HomePage/LOGO.png" // Replace this with your logo path
             alt="Logo"
             className="h-[100px] mr-3"
           />

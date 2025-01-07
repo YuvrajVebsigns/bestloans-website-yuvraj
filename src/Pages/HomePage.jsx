@@ -211,7 +211,7 @@ const HomePage = () => {
           loop
           muted
           className="absolute top-0 left-0 w-full h-full object-cover z-[-1]"
-          src="/src/assets/HomePage/SpaceVideo.mp4"
+          src="/assets/HomePage/SpaceVideo.mp4"
         ></video>
 
         <Header />
