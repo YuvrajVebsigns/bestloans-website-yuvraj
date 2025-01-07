@@ -114,6 +114,8 @@
 import React, { useState, useEffect } from "react";
 import Header from "../Components/Header";
 import { ChevronsRight } from "lucide-react";
+import WelcomePage from "./WelcomePage";
+
 
 const HomePage = () => {
   const [currentText, setCurrentText] = useState(0);
@@ -205,6 +207,7 @@ const HomePage = () => {
 
   return (
     <div className="font-montserrat">
+        <Header />
       <div className="relative h-[110vh]">
         <video
           autoPlay
@@ -214,11 +217,10 @@ const HomePage = () => {
           src="/assets/HomePage/SpaceVideo.mp4"
         ></video>
 
-        <Header />
         <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-[-1]" />
 
         <div className="relative z-10 mt-[-50px] text-white flex flex-col justify-center items-center h-full">
-          <div className="text-center">
+          <div className="text-center mt-16">
             <p className="mt-4 text-sm sm:text-base md:text-lg">
               Smart Loans For{" "}
               <span className="text-blue-400">Bright Futures</span>
@@ -245,6 +247,7 @@ const HomePage = () => {
           </div>
         </div>
       </div>
+      <WelcomePage />
     </div>
   );
 };

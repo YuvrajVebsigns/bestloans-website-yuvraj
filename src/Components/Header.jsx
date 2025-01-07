@@ -92,8 +92,8 @@ const Header = () => {
   return (
     <div className="font-montserrat">
       <nav
-        className={`fixed w-full z-50 flex justify-between items-center px-6 py-10 transition-all duration-300 ${
-          scrolling ? "bg-[#2E2C54]" : "bg-transparent"
+        className={`fixed top-0 w-full z-50 flex items-center justify-between px-6 py-2 transition-all duration-300 ${
+          scrolling ? "bg-[#2E2C54] shadow-md" : "bg-transparent"
         }`}
       >
         {/* Logo */}
