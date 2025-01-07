@@ -156,8 +156,8 @@ const WelcomePage = () => {
             <img
               src="/assets/HomePage/PiggyImage.png"
               alt="Piggy Bank"
-              className="absolute top-0 right-6 h-[185px] w-[268px] object-cover border-[15px] border-white border-t-0 border-r-0"
-            />
+              className="absolute top-0 right-6 h-[185px] w-[268px] object-cover border-[15px] border-white border-t-0 border-r-0 hidden md:block"
+              />
 
             {/* Years of Experience Section */}
             <div className="absolute bottom-0 left-0 bg-[#2A2A5C] text-white flex items-center justify-start p-0 w-[270px] h-[170px] border-[15px] border-white border-b-0 border-l-0">
