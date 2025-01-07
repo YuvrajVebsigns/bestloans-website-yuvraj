@@ -107,11 +107,18 @@ const Header = () => {
 
         {/* Hamburger Menu for Mobile */}
         <button
-          className="block sm:hidden text-white"
+          className="block sm:hidden text-white gap-[10px]"
           onClick={toggleMenu}
           aria-label="Toggle menu"
         >
           <span className="text-2xl">☰</span>
+          <span className="text-2xl">|</span>
+          <button className="hover:text-gray-300">
+            <i className="fas fa-search"></i>
+          </button>
+          <button className="hover:text-gray-300">
+            <i className="fas fa-shopping-cart"></i>
+          </button>
         </button>
 
         {/* Drawer for Mobile Menu */}
@@ -149,7 +156,7 @@ const Header = () => {
         </div>
 
         {/* Navigation Links (Desktop View) */}
-        <div className="hidden sm:flex space-x-6 text-lg font-semibold gap-[50px] text-white">
+        <div className="hidden sm:flex items-center space-x-6 text-lg font-semibold gap-[50px] text-white">
           <a href="#" className="hover:text-gray-300">
             Home
           </a>
@@ -165,21 +172,24 @@ const Header = () => {
           <a href="#" className="hover:text-gray-300">
             Calculator
           </a>
-        </div>
 
-        {/* Icons and Button (Always Visible) */}
-        <div className="flex items-center space-x-10 text-white">
-          <button className="hover:text-gray-300">
-            <i className="fas fa-search"></i>
-          </button>
-          <button className="hover:text-gray-300">
-            <i className="fas fa-shopping-cart"></i>
-          </button>
-          <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
-            <span className="text-[14px]">APPLY FOR LOAN</span>
-            <span className="font-extralight opacity-50">|</span>
-            <MoveRight className="w-5 h-5 text-white" />
-          </button>
+          {/* Icons and Button (Always Visible) */}
+          <div className="flex items-center space-x-10 text-white">
+            <button className="hover:text-gray-300">
+              <i className="fas fa-search"></i>
+            </button>
+            <button className="hover:text-gray-300">
+              <i className="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+          {/* Apply for Loan Button in Desktop View */}
+          {!isMenuOpen && (
+            <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
+              <span className="text-[14px]">APPLY FOR LOAN</span>
+              <span className="font-extralight opacity-50">|</span>
+              <MoveRight className="w-5 h-5 text-white" />
+            </button>
+          )}
         </div>
       </nav>
     </div>
