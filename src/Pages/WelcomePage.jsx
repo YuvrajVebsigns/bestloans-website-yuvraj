@@ -223,12 +223,12 @@ const WelcomePage = () => {
             non ornare sapien rutrum. Quisque vitae risus venenatis, dignissim
             felis id.
           </p>
-          <div className="flex items-start gap-4 border-t border-b border-gray-300 pt-6 pb-6">
-            <div className="flex items-center">
+          <div className="flex items-start gap-4 border-t border-b border-gray-300 pt-6 pb-6 flex-col md:flex-row">
+            <div className="flex items-center flex-col md:flex-row">
               <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white">
                 <CircleDollarSign />
               </div>
-              <div>
+              <div className="text-center md:text-left">
                 <h3 className="text-lg font-semibold text-gray-800">
                   Quick And Easy
                 </h3>
@@ -236,7 +236,11 @@ const WelcomePage = () => {
                   Lorem ipsum dolor sit amet, consectetur.
                 </p>
               </div>
-              <img src="/assets/HomePage/RightSection.png" alt="" />
+              <img
+                src="/assets/HomePage/RightSection.png"
+                alt=""
+                className="mt-4 md:mt-0"
+              />
             </div>
           </div>
 
@@ -253,7 +257,9 @@ const WelcomePage = () => {
             />
             <div className="text-left">
               <p className="text-sm font-medium text-gray-800">Director</p>
-              <p className="font-semibold text-[#2A2A5C] text-[18px]">BestLoans</p>
+              <p className="font-semibold text-[#2A2A5C] text-[18px]">
+                BestLoans
+              </p>
             </div>
           </div>
         </div>
