@@ -145,14 +145,14 @@ const HomePage = () => {
         return (
           <>
             <h1
-              className={`text-7xl font-bold mt-[5px] opacity-0 ${
+              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isFirstTextVisible ? "animate-slideDown" : ""
               }`}
             >
               Personal Loans To
             </h1>
             <h1
-              className={`text-7xl font-bold mt-[5px] opacity-0 ${
+              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
@@ -164,14 +164,14 @@ const HomePage = () => {
         return (
           <>
             <h1
-              className={`text-7xl font-bold mt-[5px] opacity-0 ${
+              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isFirstTextVisible ? "animate-slideDown" : ""
               }`}
             >
               Start Your Journey Today
             </h1>
             <h1
-              className={`text-7xl font-bold mt-[5px] opacity-0 ${
+              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
@@ -183,14 +183,14 @@ const HomePage = () => {
         return (
           <>
             <h1
-              className={`text-7xl font-bold mt-[5px] opacity-0 ${
+              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isFirstTextVisible ? "animate-slideDown" : ""
               }`}
             >
               Transform Your Future Now
             </h1>
             <h1
-              className={`text-7xl font-bold mt-[5px] opacity-0 ${
+              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
@@ -219,7 +219,7 @@ const HomePage = () => {
 
         <div className="relative z-10 mt-[-50px] text-white flex flex-col justify-center items-center h-full">
           <div className="text-center">
-            <p className="mt-4 text-base">
+            <p className="mt-4 text-sm sm:text-base md:text-lg">
               Smart Loans For{" "}
               <span className="text-blue-400">Bright Futures</span>
             </p>
@@ -228,7 +228,7 @@ const HomePage = () => {
             {getText(currentText)}
           </div>
 
-          <div className="mt-6 flex items-center gap-6">
+          <div className="mt-6 flex flex-col sm:flex-row sm:gap-6 gap-4 items-center justify-center">
             <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
               <span className="text-[14px]">APPLY FOR LOAN</span>
               <span className="font-extralight opacity-50">|</span>
@@ -239,7 +239,7 @@ const HomePage = () => {
               ▶
             </button>
 
-            <span className="ml-[-12px] text-base uppercase tracking-wider font-semibold">
+            <span className="ml-[-12px] text-sm sm:text-base md:text-lg uppercase tracking-wider font-semibold">
               Award Winning
             </span>
           </div>
@@ -250,3 +250,4 @@ const HomePage = () => {
 };
 
 export default HomePage;
+

@@ -60,6 +60,7 @@ import { MoveRight } from "lucide-react"; // ✅ Correct way to import
 
 const Header = () => {
   const [scrolling, setScrolling] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Listen to scroll events
   useEffect(() => {
@@ -78,10 +79,20 @@ const Header = () => {
     };
   }, []);
 
+  // Toggle the mobile menu
+  const toggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  // Close the menu
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <div className="font-montserrat">
       <nav
-        className={`flex justify-between items-center px-6 transition-all duration-300 ${
+        className={`fixed w-full z-50 flex justify-between items-center px-6 py-10 transition-all duration-300 ${
           scrolling ? "bg-[#2E2C54]" : "bg-transparent"
         }`}
       >
@@ -94,8 +105,51 @@ const Header = () => {
           />
         </div>
 
-        {/* Navigation Links */}
-        <div className="flex space-x-6 text-lg font-semibold gap-[50px] text-white">
+        {/* Hamburger Menu for Mobile */}
+        <button
+          className="block sm:hidden text-white"
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+        >
+          <span className="text-2xl">☰</span>
+        </button>
+
+        {/* Drawer for Mobile Menu */}
+        <div
+          className={`fixed top-0 left-0 w-[250px] h-full bg-[#2E2C54] z-50 transform transition-transform duration-300 ${
+            isMenuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="flex justify-end p-4">
+            <button
+              onClick={closeMenu}
+              className="text-white text-2xl"
+              aria-label="Close menu"
+            >
+              &times; {/* Close icon */}
+            </button>
+          </div>
+          <div className="flex flex-col space-y-6 text-lg font-semibold text-white px-6 py-10">
+            <a href="#" className="hover:text-gray-300" onClick={closeMenu}>
+              Home
+            </a>
+            <a href="#" className="hover:text-gray-300" onClick={closeMenu}>
+              About Us
+            </a>
+            <a href="#" className="hover:text-gray-300" onClick={closeMenu}>
+              FAQ's
+            </a>
+            <a href="#" className="hover:text-gray-300" onClick={closeMenu}>
+              Contact Us
+            </a>
+            <a href="#" className="hover:text-gray-300" onClick={closeMenu}>
+              Calculator
+            </a>
+          </div>
+        </div>
+
+        {/* Navigation Links (Desktop View) */}
+        <div className="hidden sm:flex space-x-6 text-lg font-semibold gap-[50px] text-white">
           <a href="#" className="hover:text-gray-300">
             Home
           </a>
@@ -105,7 +159,6 @@ const Header = () => {
           <a href="#" className="hover:text-gray-300">
             FAQ's
           </a>
-
           <a href="#" className="hover:text-gray-300">
             Contact Us
           </a>
@@ -114,7 +167,7 @@ const Header = () => {
           </a>
         </div>
 
-        {/* Icons and Button */}
+        {/* Icons and Button (Always Visible) */}
         <div className="flex items-center space-x-10 text-white">
           <button className="hover:text-gray-300">
             <i className="fas fa-search"></i>
