@@ -71,13 +71,12 @@ const HomeBanner = () => {
             <p className="text-2xl font-bold">
               <CountUp
                 start={0}
-                end={8.5}
+                end={12}
                 duration={2.5}
-                suffix="K"
-                decimals={1}
+                suffix="Y+"
               />
             </p>
-            <p>Happy Customers</p>
+            <p>Group Experience</p>
           </div>
 
           {/* Section 2 */}
@@ -85,29 +84,29 @@ const HomeBanner = () => {
             <p className="text-2xl font-bold">
               <CountUp
                 start={0}
-                end={95}
+                end={300}
                 duration={2.5}
                 separator=","
-                suffix="K"
+                suffix="Cr+"
               />
             </p>
-            <p>Daily Payments</p>
+            <p>Housing Value Created</p>
           </div>
 
           {/* Section 3 */}
           <div className="flex flex-col">
             <p className="text-2xl font-bold">
-              <CountUp start={0} end={99} duration={2.5} suffix="%" />
+              <CountUp start={0} end={3000} duration={2.5} suffix="+" />
             </p>
-            <p>We Approve Loans</p>
+            <p>Family Benefitted</p>
           </div>
 
           {/* Section 4 */}
           <div className="flex flex-col">
             <p className="text-2xl font-bold">
-              <CountUp start={0} end={550} duration={2.5} />
+              <CountUp start={0} end={10} duration={2.5} suffix="+" />
             </p>
-            <p>Staff Members</p>
+            <p>Cities Covered</p>
           </div>
         </div>
       </div>
