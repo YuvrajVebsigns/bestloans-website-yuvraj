@@ -116,6 +116,7 @@ import Header from "../Components/Header";
 import { ChevronsRight } from "lucide-react";
 import WelcomePage from "./WelcomePage";
 import HomeBanner from "./HomeBanner";
+import Footer from "../Components/Footer";
 
 
 const HomePage = () => {
@@ -250,6 +251,8 @@ const HomePage = () => {
       </div>
       <WelcomePage />
       <HomeBanner />
+      <Footer />
+
     </div>
   );
 };

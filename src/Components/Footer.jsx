@@ -1,0 +1,166 @@
+import React from "react";
+import { MoveRight } from "lucide-react"; // ✅ Correct way to import
+import FacebookIcon from "@mui/icons-material/Facebook";
+import XIcon from "@mui/icons-material/X";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+
+const Footer = () => {
+  return (
+    <footer className="bg-[#33315b] text-white py-12 font-montserrat">
+      <div className="container mx-auto px-6 md:px-20 grid grid-cols-1 md:grid-cols-4 gap-10">
+        {/* Logo and Description */}
+        <div className="mb-6 md:mb-0">
+          <div className="flex items-center space-x-2 mb-4">
+            <div className="p-2">
+              <img
+                src="/assets/HomePage/Golden Icon.png"
+                alt="White Logo"
+                className="rounded-full h-20 w-20"
+              />
+            </div>
+            <h1 className="text-2xl font-bold">BestLoans</h1>
+          </div>
+          <p className="text-sm mb-6 text-[#c5c5c5]">
+            There are many variations of passages of Lorem Ipsum available, but
+            the majority have suffered alteration in some form.
+          </p>
+          <div className="flex items-center border bg-white overflow-hidden w-[300px]">
+            <div className="relative w-full">
+              {/* Input Wrapper */}
+              <div className="flex items-center w-full bg-transparent text-white p-2">
+                <input
+                  type="email"
+                  placeholder="Enter Email"
+                  className="p-1 w-full bg-transparent text-black focus:outline-none"
+                />
+                {/* Placeholder Text */}
+                <span className="text-white opacity-50 flex-1"></span>
+
+                {/* Styled Content */}
+                <div className="flex items-center space-x-2">
+                  <span className="font-extralight opacity-50 text-[gray]">
+                    |
+                  </span>
+                  <MoveRight className="w-5 h-5 text-[#00CEE5]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Explore Section */}
+        <div className=" pl-10 md:pl-[100px] mb-6 md:mb-0">
+        <h2 className="text-lg font-bold mb-4">Explore</h2>
+          <ul className="space-y-2 text-base text-[#c5c5c5]">
+            {[
+              "About Us",
+              "Our Services",
+              "Meet The Team",
+              "Recent News",
+              "Contact",
+            ].map((item) => (
+              <li
+                key={item}
+                className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] inline-block"
+              >
+                <span className="relative inline-block">
+                  {item}
+                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Loan Services */}
+        <div className="pl-10 mb-6 md:mb-0">
+          <h2 className="text-lg font-bold mb-4">Loan Services</h2>
+          <ul className="space-y-2 text-base text-[#c5c5c5]">
+            {[
+              "Bike Loan",
+              "Home Loan",
+              "Abroad Study Loan",
+              "Business Loan",
+              "Personal Loan",
+            ].map((item) => (
+              <li
+                key={item}
+                className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]"
+              >
+                <span className="relative inline-block">
+                  {item}
+                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact Section */}
+        <div className="pl-10 mb-6 md:mb-0">
+          <h2 className="text-lg font-bold mb-4">Get InTouch</h2>
+
+          {/* Address Section */}
+          <p className="relative group text-base mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
+            85 Ketch Harbour Road Bensal PA 19020
+            <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+          </p>
+
+          {/* Email Section */}
+          <div className="flex items-center space-x-4 mb-2 text-[#c5c5c5] text-base">
+            <span className="text-[#00CEE5]">
+              <i className="fa fa-paper-plane" aria-hidden="true"></i>
+            </span>
+            <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
+              needhelp@company.com
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+            </p>
+          </div>
+
+          {/* Phone Number Section */}
+          <div className="flex items-center space-x-4 text-[#c5c5c5] text-base">
+            <span className="text-[#00CEE5]">
+              <i className="fa fa-phone" aria-hidden="true"></i>
+            </span>
+            <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
+              +91 5698 0036 420
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Social Icons */}
+      <div className="px-[135px] mt-10">
+        <div className="border-t border-white-700"></div>
+      </div>
+      <div className="mt-10 pt-6 px-[135px]">
+        <div className="flex justify-between items-center flex-col md:flex-row">
+          {/* Social Section */}
+          <div className="flex space-x-6 mb-4 md:mb-0">
+            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
+              <FacebookIcon />
+            </button>
+            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
+              <XIcon />
+            </button>
+            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
+              <InstagramIcon />
+            </button>
+            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
+              <YouTubeIcon />
+            </button>
+          </div>
+
+          {/* Copyright Section */}
+          <div className="text-sm text-gray-400 mt-4 md:mt-0">
+            © Copyright 2025 By BestLoans.
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
