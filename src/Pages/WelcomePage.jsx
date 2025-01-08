@@ -186,14 +186,14 @@ const WelcomePage = () => {
                         textShadow: `-2px -2px 0 rgba(0, 0, 0, 1), 2px -2px 0 rgba(0, 0, 0, 1), -2px 2px 0 rgba(0, 0, 0, 1), 2px 2px 0 rgba(0, 0, 0, 1)`,
                       }}
                     >
-                      2
+                      1
                     </span>
                     <span
                       style={{
                         textShadow: `-2px -2px 0 rgba(0, 0, 0, 1), 2px -2px 0 rgba(0, 0, 0, 1), -2px 2px 0 rgba(0, 0, 0, 1), 2px 2px 0 rgba(0, 0, 0, 1)`,
                       }}
                     >
-                      5
+                      0
                     </span>
                     <span
                       style={{
