@@ -16,13 +16,12 @@ const HomeBanner = () => {
             <p className="text-3xl md:text-5xl">
               <CountUp
                 start={0}
-                end={8.5}
+                end={12}
                 duration={2.5}
-                suffix="K"
-                decimals={1}
+                suffix="Y+"
               />
             </p>
-            <p className="text-lg md:text-base">Happy Customers</p>
+            <p className="text-lg md:text-base">Group Experience</p>
           </div>
 
           {/* Divider */}
@@ -33,14 +32,13 @@ const HomeBanner = () => {
             <p className="text-3xl md:text-5xl">
               <CountUp
                 start={0}
-                end={95}
+                end={300}
                 duration={2.5}
-                prefix="$"
                 separator=","
-                suffix="K"
+                suffix="Cr+"
               />
             </p>
-            <p className="text-lg md:text-base">Daily Payments</p>
+            <p className="text-lg md:text-base">Housing Value Created</p>
           </div>
 
           {/* Divider */}
@@ -49,9 +47,9 @@ const HomeBanner = () => {
           {/* Section 3 */}
           <div className="flex flex-col">
             <p className="text-3xl md:text-5xl">
-              <CountUp start={0} end={99} duration={2.5} suffix="%" />
+              <CountUp start={0} end={3000} duration={2.5} suffix="+" />
             </p>
-            <p className="text-lg md:text-base">We Approve Loans</p>
+            <p className="text-lg md:text-base">Family Benefitted</p>
           </div>
 
           {/* Divider */}
@@ -60,9 +58,9 @@ const HomeBanner = () => {
           {/* Section 4 */}
           <div className="flex flex-col">
             <p className="text-3xl md:text-5xl">
-              <CountUp start={0} end={550} duration={2.5} />
+              <CountUp start={0} end={10} duration={2.5} suffix="+" />
             </p>
-            <p className="text-lg md:text-base">Staff Members</p>
+            <p className="text-lg md:text-base">Cities Covered</p>
           </div>
         </div>
 
@@ -89,7 +87,6 @@ const HomeBanner = () => {
                 start={0}
                 end={95}
                 duration={2.5}
-                prefix="$"
                 separator=","
                 suffix="K"
               />
