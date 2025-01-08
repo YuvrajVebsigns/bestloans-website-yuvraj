@@ -50,8 +50,8 @@ const Footer = () => {
         </div>
 
         {/* Explore Section */}
-        <div className=" pl-10 md:pl-[100px] mb-6 md:mb-0">
-        <h2 className="text-lg font-bold mb-4">Explore</h2>
+        <div className="pl-10 md:pl-[100px] mb-6 md:mb-0">
+          <h2 className="text-lg font-bold mb-4">Explore</h2>
           <ul className="space-y-2 text-base text-[#c5c5c5]">
             {[
               "About Us",
@@ -62,7 +62,7 @@ const Footer = () => {
             ].map((item) => (
               <li
                 key={item}
-                className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] inline-block"
+                className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] block md:inline-block"
               >
                 <span className="relative inline-block">
                   {item}

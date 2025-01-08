@@ -117,6 +117,7 @@ import { ChevronsRight } from "lucide-react";
 import WelcomePage from "./WelcomePage";
 import HomeBanner from "./HomeBanner";
 import Footer from "../Components/Footer";
+import HomeCards from "./HomeCards";
 
 
 const HomePage = () => {
@@ -224,7 +225,7 @@ const HomePage = () => {
         <div className="relative z-10 mt-[-50px] text-white flex flex-col justify-center items-center h-full">
           <div className="text-center mt-16">
             <p className="mt-4 text-sm sm:text-base md:text-lg">
-              Smart Loans For{" "}
+              Best Loans For{" "}
               <span className="text-blue-400">Bright Futures</span>
             </p>
 
@@ -251,6 +252,7 @@ const HomePage = () => {
       </div>
       <WelcomePage />
       <HomeBanner />
+      <HomeCards />
       <Footer />
 
     </div>
