@@ -112,13 +112,13 @@
 // export default HomePage;
 
 import React, { useState, useEffect } from "react";
-import Header from "../Components/Header";
 import { ChevronsRight } from "lucide-react";
-import WelcomePage from "./WelcomePage";
-import HomeBanner from "./HomeBanner";
-import Footer from "../Components/Footer";
-import HomeCards from "./HomeCards";
-import OurWorkingProcess from "./OurWorkingProcess ";
+import Header from "../../Components/Header";
+import WelcomePage from "../HomePage/WelcomePage";
+import HomeBanner from "../HomePage/HomeBanner";
+import Footer from "../../Components/Footer";
+import HomeCards from "../HomePage/HomeCards";
+import OurWorkingProcess from "../HomePage/OurWorkingProcess ";
 
 
 const HomePage = () => {
