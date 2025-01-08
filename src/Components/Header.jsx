@@ -110,7 +110,7 @@ const Header = () => {
           <button
             onClick={toggleMenu}
             aria-label="Toggle menu"
-            className="text-2xl hover:text-gray-300"
+            className="text-2xl hover:text-gray-300 mr-[15px]"
           >
             ☰
           </button>
