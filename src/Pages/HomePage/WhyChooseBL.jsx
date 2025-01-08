@@ -120,9 +120,10 @@ const WhyChooseBL = () => {
             BestLoans?
           </h2>
           <p className="text-gray-400 mb-6">
-            We are trusted by many clients from all over the country. Cras non
-            dui id ex mattis vehicula. Nullam posuere ligula non libero mollis,
-            non ornare sapien rutrum. Quisque vitae risus venenatis.
+            BestLoans is an unique platform where you can apply & get home
+            loans with best offers comfortably from your home without having to
+            go through the hassle of manually processing with multiple banks
+            separately.
           </p>
 
           {/* Features */}
