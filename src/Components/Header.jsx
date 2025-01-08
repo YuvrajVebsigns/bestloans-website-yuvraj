@@ -110,24 +110,13 @@ const Header = () => {
           <button
             onClick={toggleMenu}
             aria-label="Toggle menu"
-            className="text-2xl hover:text-gray-300 mr-[15px]"
+            className="text-2xl hover:text-gray-300 mr-[50px]"
           >
             ☰
           </button>
+          
 
-          {/* Vertical Separator */}
-          {/* <div className="h-6 w-[1px] bg-white"></div> */}
-
-          {/* Search Icon Button */}
-          <button className="text-2xl hover:text-gray-300" aria-label="Search">
-          </button>
-
-          {/* Shopping Cart Icon Button */}
-          <button
-            className="text-2xl hover:text-gray-300"
-            aria-label="Shopping Cart"
-          >
-          </button>
+          
         </div>
 
         {/* Drawer for Mobile Menu */}
@@ -165,7 +154,7 @@ const Header = () => {
         </div>
 
         {/* Navigation Links (Desktop View) */}
-        <div className="hidden sm:flex items-center space-x-6 text-lg font-semibold gap-[50px] text-white">
+        <div className="hidden sm:flex items-center space-x-7 text-lg font-semibold gap-[70px] text-white">
           <a href="#" className="hover:text-gray-300">
             Home
           </a>
@@ -182,15 +171,6 @@ const Header = () => {
             Calculator
           </a>
 
-          {/* Icons and Button (Always Visible) */}
-          <div className="flex items-center space-x-10 text-white">
-            <button className="hover:text-gray-300">
-              {/* <i className="fas fa-search"></i> */}
-            </button>
-            <button className="hover:text-gray-300">
-              {/* <i className="fas fa-shopping-cart"></i> */}
-            </button>
-          </div>
           {/* Apply for Loan Button in Desktop View */}
           {!isMenuOpen && (
             <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
