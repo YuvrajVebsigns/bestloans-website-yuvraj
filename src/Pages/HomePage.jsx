@@ -118,6 +118,7 @@ import WelcomePage from "./WelcomePage";
 import HomeBanner from "./HomeBanner";
 import Footer from "../Components/Footer";
 import HomeCards from "./HomeCards";
+import OurWorkingProcess from "./OurWorkingProcess ";
 
 
 const HomePage = () => {
@@ -253,6 +254,7 @@ const HomePage = () => {
       <WelcomePage />
       <HomeBanner />
       <HomeCards />
+      <OurWorkingProcess />
       <Footer />
 
     </div>
