@@ -119,6 +119,7 @@ import HomeBanner from "../HomePage/HomeBanner";
 import Footer from "../../Components/Footer";
 import HomeCards from "../HomePage/HomeCards";
 import OurWorkingProcess from "../HomePage/OurWorkingProcess ";
+import WhyChooseBL from "./WhyChooseBL";
 
 
 const HomePage = () => {
@@ -255,6 +256,7 @@ const HomePage = () => {
       <HomeBanner />
       <HomeCards />
       <OurWorkingProcess />
+      <WhyChooseBL />
       <Footer />
 
     </div>

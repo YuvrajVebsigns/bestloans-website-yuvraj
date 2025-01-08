@@ -57,6 +57,8 @@ export default {
         slideUp: 'slideUp 1s ease-out forwards',
         pulseRing: 'pulse-ring 2s infinite', // Existing pulse-ring animation
         ripple: 'ripple 2s infinite', // Added ripple animation
+        rotate: 'rotateAnimation 5s infinite linear',
+
       },
       keyframes: {
         slideDown: {
@@ -74,6 +76,10 @@ export default {
         ripple: { // New keyframes for ripple animation
           '0%': { transform: 'scale(0.8)', opacity: 1 },
           '100%': { transform: 'scale(2.5)', opacity: 0 },
+        },
+        rotateAnimation: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         },
       },
       spacing: {
