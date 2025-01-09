@@ -218,7 +218,7 @@ const Header = ({ style }) => {
           </div>
           <div className="flex flex-col space-y-6 text-lg font-semibold px-6 py-10">
             <a
-              href="#"
+              href="/"
               className="hover:text-[#00CDE5]"
               onClick={closeMenu}
               style={{ color: "white" }}
@@ -265,7 +265,7 @@ const Header = ({ style }) => {
           className="hidden sm:flex items-center space-x-7 text-lg font-semibold gap-[70px]"
           style={{ color: textColor }}
         >
-          <a href="#" className="hover:text-[#00CDE5]">
+          <a href="/" className="hover:text-[#00CDE5]">
             Home
           </a>
           <a href="#" className="hover:text-[#00CDE5]">
