@@ -120,6 +120,7 @@ import Footer from "../../Components/Footer";
 import HomeCards from "../HomePage/HomeCards";
 import OurWorkingProcess from "../HomePage/OurWorkingProcess ";
 import WhyChooseBL from "./WhyChooseBL";
+import Testimonial from "./Testimonial";
 
 
 const HomePage = () => {
@@ -257,6 +258,7 @@ const HomePage = () => {
       <HomeCards />
       <OurWorkingProcess />
       <WhyChooseBL />
+      <Testimonial />
       <Footer />
 
     </div>

@@ -1,0 +1,7 @@
+.testimonial-slider .slick-slide {
+    padding: 0 10px; /* Adds spacing between slides */
+  }
+  .testimonial-slider .slick-list {
+    margin: 0 -10px; /* Adjust outer container alignment */
+  }
+  
