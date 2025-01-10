@@ -112,6 +112,7 @@
 // export default HomePage;
 
 import React, { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom'; // Import the hook
 import { ChevronsRight } from "lucide-react";
 import Header from "../../Components/Header";
 import WelcomePage from "../HomePage/WelcomePage";
@@ -127,6 +128,8 @@ const HomePage = () => {
   const [currentText, setCurrentText] = useState(0);
   const [isFirstTextVisible, setIsFirstTextVisible] = useState(true);
   const [isSecondTextVisible, setIsSecondTextVisible] = useState(true);
+  const navigate = useNavigate(); // Get the navigate function
+
 
   useEffect(() => {
     const textChangeInterval = setInterval(() => {
@@ -237,7 +240,7 @@ const HomePage = () => {
           </div>
 
           <div className="mt-6 flex flex-col sm:flex-row sm:gap-6 gap-4 items-center justify-center">
-            <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
+            <button onClick={() => navigate('/apply-loan')} className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
               <span className="text-[14px]">APPLY FOR LOAN</span>
               <span className="font-extralight opacity-50">|</span>
               <ChevronsRight className="w-5 h-5 text-white" />

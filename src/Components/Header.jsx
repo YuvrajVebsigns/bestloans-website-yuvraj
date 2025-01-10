@@ -283,7 +283,7 @@ const Header = ({ style }) => {
 
           {/* Apply for Loan Button in Desktop View */}
           {!isMenuOpen && (
-            <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
+            <button onClick={() => navigate('/apply-loan')} className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
               <span className="text-[14px]">APPLY FOR LOAN</span>
               <span className="font-extralight opacity-50">|</span>
               <MoveRight className="w-5 h-5 text-white" />
