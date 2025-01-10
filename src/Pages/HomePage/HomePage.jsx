@@ -123,6 +123,7 @@ import OurWorkingProcess from "../HomePage/OurWorkingProcess ";
 import WhyChooseBL from "./WhyChooseBL";
 import Testimonial from "./Testimonial";
 import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
+import BanksSlider from "../../Components/BanksSlider";
 
 
 const HomePage = () => {
@@ -264,6 +265,7 @@ const HomePage = () => {
       <WhyChooseBL />
       <Testimonial />
       <ApplyLoanBanner />
+      <BanksSlider />
       <Footer />
 
     </div>
