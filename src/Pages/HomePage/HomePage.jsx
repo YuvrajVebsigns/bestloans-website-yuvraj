@@ -122,6 +122,7 @@ import HomeCards from "../HomePage/HomeCards";
 import OurWorkingProcess from "../HomePage/OurWorkingProcess ";
 import WhyChooseBL from "./WhyChooseBL";
 import Testimonial from "./Testimonial";
+import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 
 
 const HomePage = () => {
@@ -262,6 +263,7 @@ const HomePage = () => {
       <OurWorkingProcess />
       <WhyChooseBL />
       <Testimonial />
+      <ApplyLoanBanner />
       <Footer />
 
     </div>

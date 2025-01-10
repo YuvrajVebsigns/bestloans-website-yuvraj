@@ -296,6 +296,7 @@ import { ChevronsRight } from "lucide-react";
 import React, { useState } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
+import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 
 const HomeLoanCalculator = () => {
   const [applicantType, setApplicantType] = useState("justMe");
@@ -593,6 +594,8 @@ const HomeLoanCalculator = () => {
           </div>
         </div>
       </div>
+      
+      <ApplyLoanBanner />
       <Footer />
     </div>
   );

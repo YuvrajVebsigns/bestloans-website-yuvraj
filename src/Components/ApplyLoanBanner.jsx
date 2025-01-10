@@ -1,0 +1,88 @@
+import { ChevronsRight } from "lucide-react";
+import React from "react";
+import { useNavigate } from "react-router-dom"; // Import the hook
+
+const ApplyLoanBanner = () => {
+  const navigate = useNavigate(); // Get the navigate function
+
+  return (
+    <div className="bg-[#F9F9F9] p-8">
+      <div className="relative text-white  bg-white h-40 flex items-center justify-center mx-28 font-montserrat  z-10">
+        {/* Left Section */}
+        <div className="w-1/2 p-10 bg-white z-10 ">
+          <p className="text-cyan-300 font-semibold text-sm tracking-wide">
+            GET A QUICK LOAN
+          </p>
+          <h1 className="text-3xl font-bold text-[#2E2C54]">
+            Get A Home Loan Quickly
+          </h1>
+        </div>
+
+        {/* Diagonal Divider */}
+        <div
+          className="absolute inset-0 z-20"
+          style={{
+            clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%)",
+          }}
+        ></div>
+
+        {/* Right Section */}
+        <div className="w-1/2 h-full relative">
+          {/* Background Image Layer */}
+          <div
+            className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: 'url("/assets/HomePage/LoanBanner.jpg")',
+            }}
+          >
+            {/* Overlay Color Layer */}
+            <div className="absolute inset-0 bg-[#00CDE5] opacity-60"></div>
+          </div>
+
+          {/* Apply Button on Top */}
+          <div className="absolute top-1/2 right-8 transform -translate-y-1/2 z-30">
+            <button
+              onClick={() => navigate("/apply-loan")}
+              className="bg-white  gap-[4px] text-[#00c3e3] px-6 py-2 font-semibold hover:bg-[#00c3e3] hover:text-white h-[55px] w-[225px] flex items-center justify-center space-x-2"
+            >
+              <span className="text-[14px]">APPLY FOR LOAN</span>
+              <span className="font-extralight opacity-50">|</span>
+              <ChevronsRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Centered Image */}
+        <div className="absolute inset-0 flex justify-center items-center z-10">
+          <img
+            src="/assets/HomePage/cash.png"
+            alt="Loan Banner"
+            className="object-contain h-32 mt-[33px] ml-28"
+            style={{
+              animation: "left-right 2s ease-in-out infinite",
+            }}
+          />
+        </div>
+
+        {/* Add this in the <style> tag in your JSX or in a global CSS file */}
+        <style>
+          {`
+    @keyframes left-right {
+      0% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(20px);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+  `}
+        </style>
+      </div>
+    </div>
+  );
+};
+
+export default ApplyLoanBanner;
