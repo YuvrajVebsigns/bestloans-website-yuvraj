@@ -4,8 +4,7 @@ import HomePage from './Pages/HomePage/HomePage';
 import HomeLoanCalculator from './Pages/Calculator/HomeLoanCalculator';
 import FAQs from './Pages/FAQs/FAQs';
 import ApplyLoan from './Pages/ApplyLoan/ApplyLoan';
-import ApplyLoanBanner from './Components/ApplyLoanBanner';
-import BanksSlider from './Components/BanksSlider';
+import AboutUs from './Pages/AboutUs/AboutUs';
 
 const AppRoutes = () => {
   return (
@@ -14,6 +13,7 @@ const AppRoutes = () => {
       <Route path="/loan-calculator" element={<HomeLoanCalculator />} />
       <Route path="/faqs" element={<FAQs />} />
       <Route path="/apply-loan" element={<ApplyLoan />} />
+      <Route path="/about-us" element={<AboutUs />} />
     </Routes>
   );
 };
