@@ -5,6 +5,7 @@ import HomeLoanCalculator from './Pages/Calculator/HomeLoanCalculator';
 import FAQs from './Pages/FAQs/FAQs';
 import ApplyLoan from './Pages/ApplyLoan/ApplyLoan';
 import AboutUs from './Pages/AboutUs/AboutUs';
+import ContactUs from './Pages/ContactUs/ContactUs';
 
 const AppRoutes = () => {
   return (
@@ -14,6 +15,7 @@ const AppRoutes = () => {
       <Route path="/faqs" element={<FAQs />} />
       <Route path="/apply-loan" element={<ApplyLoan />} />
       <Route path="/about-us" element={<AboutUs />} />
+      <Route path="/contact-us" element={<ContactUs />} />
     </Routes>
   );
 };

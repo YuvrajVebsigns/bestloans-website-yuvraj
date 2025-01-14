@@ -242,7 +242,7 @@ const Header = ({ style }) => {
               FAQ's
             </a>
             <a
-              href="#"
+              href="/contact-us"
               className="hover:text-[#00CDE5]"
               onClick={closeMenu}
               style={{ color: "white" }}
@@ -274,7 +274,7 @@ const Header = ({ style }) => {
           <a href="/faqs" className="hover:text-[#00CDE5]">
             FAQ's
           </a>
-          <a href="#" className="hover:text-[#00CDE5]">
+          <a href="/contact-us" className="hover:text-[#00CDE5]">
             Contact Us
           </a>
           <a href="/loan-calculator" className="hover:text-[#00CDE5]">
