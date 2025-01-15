@@ -171,12 +171,12 @@ const HomeCards = () => {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: (custom) => ({
+    hidden: { opacity: 0, y: 50 },
+    visible: {
       opacity: 1,
-      scale: 1,
-      transition: { delay: custom * 0.2, duration: 0.6 },
-    }),
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
   };
 
   const buttonVariants = {
@@ -194,16 +194,10 @@ const HomeCards = () => {
       whileInView="visible"
       viewport={{ once: true }}
     >
-      <motion.div
-        className="max-w-7xl mx-auto"
-        variants={containerVariants}
-      >
+      <motion.div className="max-w-7xl mx-auto" variants={containerVariants}>
         {/* Heading */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-10">
-          <motion.div
-            className="text-left"
-            variants={containerVariants}
-          >
+          <motion.div className="text-left" variants={containerVariants}>
             <p className="text-blue-500 font-semibold tracking-wide uppercase">
               What We’re Offering
             </p>
@@ -233,67 +227,81 @@ const HomeCards = () => {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* First Row: Two Cards */}
-          <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
-              {cards.slice(0, 2).map((card, index) => (
-                <motion.div
-                  key={card.id}
-                  className="overflow-hidden bg-white justify-center"
-                  custom={index}
-                  variants={cardVariants}
-                >
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="w-[550px] h-[350px] sm:h-[250px] object-cover"
-                  />
-                  <div className="p-5">
-                    <div className="flex justify-between items-center">
-                      <h3 className="text-lg font-semibold mb-3">
-                        {card.title}
-                      </h3>
-                      <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
-                        <ChevronRight />
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+        <motion.div
+          className="bg-[#f9f9f9]   font-montserrat"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.8 }} // Trigger when 80% of the element is in view
+        >
+          <div className="max-w-7xl mx-auto">
+            {/* Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {/* First Row: Two Cards */}
+              <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
+                  {cards.slice(0, 2).map((card, index) => (
+                    <motion.div
+                      key={card.id}
+                      className="overflow-hidden bg-white justify-center"
+                      variants={cardVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 1 }} // Trigger when fully visible
+                    >
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="w-[550px] h-[350px] sm:h-[250px] object-cover"
+                      />
+                      <div className="p-5">
+                        <div className="flex justify-between items-center">
+                          <h3 className="text-lg font-semibold mb-3">
+                            {card.title}
+                          </h3>
+                          <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
+                            <ChevronRight />
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
 
-          {/* Second Row: Three Cards */}
-          <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-              {cards.slice(2).map((card, index) => (
-                <motion.div
-                  key={card.id}
-                  className="overflow-hidden bg-white justify-center"
-                  custom={index + 2}
-                  variants={cardVariants}
-                >
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="w-full h-[200px] sm:h-[250px] object-cover"
-                  />
-                  <div className="p-5">
-                    <div className="flex justify-between items-center">
-                      <h3 className="text-lg font-semibold mb-3">
-                        {card.title}
-                      </h3>
-                      <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
-                        <ChevronRight />
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+              {/* Second Row: Three Cards */}
+              <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+                  {cards.slice(2).map((card, index) => (
+                    <motion.div
+                      key={card.id}
+                      className="overflow-hidden bg-white justify-center"
+                      variants={cardVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 1 }} // Trigger when fully visible
+                    >
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="w-full h-[200px] sm:h-[250px] object-cover"
+                      />
+                      <div className="p-5">
+                        <div className="flex justify-between items-center">
+                          <h3 className="text-lg font-semibold mb-3">
+                            {card.title}
+                          </h3>
+                          <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
+                            <ChevronRight />
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </motion.div>
   );
