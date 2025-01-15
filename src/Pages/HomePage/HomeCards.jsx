@@ -32,20 +32,20 @@
 
 // const HomeCards = () => {
 //   return (
-//     <div className="bg-[#f9f9f9] py-16 px-24 font-montserrat">
+//     <div className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-montserrat">
 //       <div className="max-w-7xl mx-auto">
 //         {/* Heading */}
-//         <div className="flex justify-between">
-//           <div className="text-left mb-10">
+//         <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-10">
+//           <div className="text-left">
 //             <p className="text-blue-500 font-semibold tracking-wide uppercase">
 //               What We’re Offering
 //             </p>
-//             <h2 className="text-3xl font-bold text-gray-800 mt-2">
-//               We Provide Best Services <br /> For Your Home Loan
+//             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mt-2">
+//               We Provide Best Services <br className="hidden sm:block" /> For
+//               Your Home Loan
 //             </h2>
 //           </div>
-//           <div className="relative flex items-center justify-center w-16 h-16">
-//             {/* Main Circle */}
+//           <div className="relative flex items-center justify-center w-16 h-16 mt-6 md:mt-0">
 //             {/* Main Circle */}
 //             <div className="absolute flex items-center justify-center w-16 h-16 bg-white rounded-full z-10 hover:bg-[#40DAEB] group transition-colors duration-300">
 //               <span className="text-[20px] text-[#40DAEB] group-hover:text-white transition-colors duration-300">
@@ -62,20 +62,19 @@
 //         </div>
 
 //         {/* Cards Grid */}
-//         {/* Cards Grid */}
 //         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 //           {/* First Row: Two Cards */}
 //           <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3 ">
-//             <div className="grid grid-cols-2 gap-20">
+//             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
 //               {cards.slice(0, 2).map((card) => (
 //                 <div
 //                   key={card.id}
-//                   className=" overflow-hidden bg-white justify-center"
+//                   className="overflow-hidden bg-white justify-center"
 //                 >
 //                   <img
 //                     src={card.image}
 //                     alt={card.title}
-//                     className="w-[550px] h-[350px] object-cover" // Increased height
+//                     className="w-[550px] h-[350px] sm:h-[250px] object-cover" // Adjusted for mobile view
 //                   />
 //                   <div className="p-5">
 //                     <div className="flex justify-between items-center">
@@ -94,23 +93,23 @@
 
 //           {/* Second Row: Three Cards */}
 //           <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-//             <div className="grid grid-cols-3 gap-10">
+//             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
 //               {cards.slice(2).map((card) => (
 //                 <div
 //                   key={card.id}
-//                   className=" overflow-hidden bg-white justify-center"
+//                   className="overflow-hidden bg-white justify-center"
 //                 >
 //                   <img
 //                     src={card.image}
 //                     alt={card.title}
-//                     className="w-[450px] h-[300px] object-cover"
+//                     className="w-full h-[200px] sm:h-[250px] object-cover" // Adjusted for mobile view
 //                   />
 //                   <div className="p-5">
 //                     <div className="flex justify-between items-center">
 //                       <h3 className="text-lg font-semibold mb-3">
 //                         {card.title}
 //                       </h3>
-//                       <button className="text-[#40DAEB] hover:text-white p-1 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
+//                       <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
 //                         <ChevronRight />
 //                       </button>
 //                     </div>
@@ -128,6 +127,7 @@
 // export default HomeCards;
 
 import React from "react";
+import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
 // Data for cards
@@ -135,37 +135,75 @@ const cards = [
   {
     id: 1,
     title: "Under-construction Apartments",
-    image: "/assets/HomePage/Personal.png", // Replace with actual image URL
+    image: "/assets/HomePage/Personal.png",
   },
   {
     id: 2,
     title: "Ready Possession or Pre-owned Homes",
-    image: "/assets/HomePage/Education.png", // Replace with actual image URL
+    image: "/assets/HomePage/Education.png",
   },
   {
     id: 3,
     title: "Constructing new Bungalows/Raw Houses",
-    image: "/assets/HomePage/Home.png", // Replace with actual image URL
+    image: "/assets/HomePage/Home.png",
   },
   {
     id: 4,
     title: "Takeover of Existing Home Loans",
-    image: "/assets/HomePage/Business.png", // Replace with actual image URL
+    image: "/assets/HomePage/Business.png",
   },
   {
     id: 5,
     title: "Property Loan",
-    image: "/assets/HomePage/Property.png", // Replace with actual image URL
+    image: "/assets/HomePage/Property.png",
   },
 ];
 
 const HomeCards = () => {
+  // Animation Variants
+  const containerVariants = {
+    hidden: { opacity: 0, x: -50 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { delay: 0.2, duration: 0.8 },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: (custom) => ({
+      opacity: 1,
+      scale: 1,
+      transition: { delay: custom * 0.2, duration: 0.6 },
+    }),
+  };
+
+  const buttonVariants = {
+    hidden: { x: "-100%" },
+    visible: {
+      x: "0%",
+      transition: { type: "spring", stiffness: 100, duration: 1 },
+    },
+  };
+
   return (
-    <div className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-montserrat">
-      <div className="max-w-7xl mx-auto">
+    <motion.div
+      className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-montserrat"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+    >
+      <motion.div
+        className="max-w-7xl mx-auto"
+        variants={containerVariants}
+      >
         {/* Heading */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-10">
-          <div className="text-left">
+          <motion.div
+            className="text-left"
+            variants={containerVariants}
+          >
             <p className="text-blue-500 font-semibold tracking-wide uppercase">
               What We’re Offering
             </p>
@@ -173,8 +211,12 @@ const HomeCards = () => {
               We Provide Best Services <br className="hidden sm:block" /> For
               Your Home Loan
             </h2>
-          </div>
-          <div className="relative flex items-center justify-center w-16 h-16 mt-6 md:mt-0">
+          </motion.div>
+
+          <motion.div
+            className="relative flex items-center justify-center w-16 h-16 mt-6 md:mt-0"
+            variants={buttonVariants}
+          >
             {/* Main Circle */}
             <div className="absolute flex items-center justify-center w-16 h-16 bg-white rounded-full z-10 hover:bg-[#40DAEB] group transition-colors duration-300">
               <span className="text-[20px] text-[#40DAEB] group-hover:text-white transition-colors duration-300">
@@ -187,23 +229,25 @@ const HomeCards = () => {
             <div className="absolute w-20 h-20 border border-[#40DAEB] rounded-full animate-ripple delay-200"></div>
             <div className="absolute w-22 h-22 border border-[#40DAEB] rounded-full animate-ripple delay-400"></div>
             <div className="absolute w-24 h-24 border border-[#40DAEB] rounded-full animate-ripple delay-600"></div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* First Row: Two Cards */}
-          <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3 ">
+          <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
-              {cards.slice(0, 2).map((card) => (
-                <div
+              {cards.slice(0, 2).map((card, index) => (
+                <motion.div
                   key={card.id}
                   className="overflow-hidden bg-white justify-center"
+                  custom={index}
+                  variants={cardVariants}
                 >
                   <img
                     src={card.image}
                     alt={card.title}
-                    className="w-[550px] h-[350px] sm:h-[250px] object-cover" // Adjusted for mobile view
+                    className="w-[550px] h-[350px] sm:h-[250px] object-cover"
                   />
                   <div className="p-5">
                     <div className="flex justify-between items-center">
@@ -215,7 +259,7 @@ const HomeCards = () => {
                       </button>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -223,15 +267,17 @@ const HomeCards = () => {
           {/* Second Row: Three Cards */}
           <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-              {cards.slice(2).map((card) => (
-                <div
+              {cards.slice(2).map((card, index) => (
+                <motion.div
                   key={card.id}
                   className="overflow-hidden bg-white justify-center"
+                  custom={index + 2}
+                  variants={cardVariants}
                 >
                   <img
                     src={card.image}
                     alt={card.title}
-                    className="w-full h-[200px] sm:h-[250px] object-cover" // Adjusted for mobile view
+                    className="w-full h-[200px] sm:h-[250px] object-cover"
                   />
                   <div className="p-5">
                     <div className="flex justify-between items-center">
@@ -243,13 +289,13 @@ const HomeCards = () => {
                       </button>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
