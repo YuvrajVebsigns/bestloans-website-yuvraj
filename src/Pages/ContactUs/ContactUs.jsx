@@ -117,6 +117,7 @@
 import React from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
+import { motion } from "framer-motion";
 
 const ContactUs = () => {
   return (
@@ -147,12 +148,21 @@ const ContactUs = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left Section */}
           <div className="relative">
-            <img
+            <motion.img
               src="/assets/ContactUs/ContactUs.jpg"
               alt="Money Handling"
               className="w-full"
+              initial={{ opacity: 0, x: -100 }} // Starts off-screen to the left
+              animate={{ opacity: 1, x: 0 }} // Moves into place
+              transition={{ duration: 0.8, ease: "easeOut" }} // Smooth transition
             />
-            <div className="absolute bottom-5 sm:bottom-10 left-5 sm:left-10 bg-white p-4 sm:p-6 border-l-4 border-cyan-500">
+
+            <motion.div
+              className="absolute bottom-5 sm:bottom-10 left-5 sm:left-10 bg-white p-4 sm:p-6 border-l-4 border-cyan-500"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
               <div className="mb-4">
                 <p className="text-cyan-500 font-semibold">Mailing Address</p>
                 <p className="text-gray-700 text-sm">
@@ -167,50 +177,80 @@ const ContactUs = () => {
                 <p className="text-cyan-500 font-semibold">Support Email</p>
                 <p className="text-gray-700 text-sm">info@bestloans.com</p>
               </div>
-            </div>
+            </motion.div>
           </div>
-
           {/* Right Section */}
-          <div className="flex items-center justify-center sm:min-h-screen bg-gray-50 p-4 sm:p-8">
+          <motion.div
+            className="flex items-center justify-center sm:min-h-screen bg-gray-50 p-4 sm:p-8"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
             <div className="w-full max-w-md">
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#2B2B5E] mb-6 sm:mb-10">
+              <motion.h2
+                className="text-xl sm:text-2xl font-semibold text-[#2B2B5E] mb-6 sm:mb-10"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
                 Leave Us A Message
-              </h2>
+              </motion.h2>
+
               <form>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 sm:mb-10">
-                  <input
+                  <motion.input
                     type="text"
                     placeholder="Your Name"
-                    className="col-span-1 p-3 sm:p-4   w-full text-gray-700"
+                    className="col-span-1 p-3 sm:p-4 w-full text-gray-700"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
                   />
-                  <input
+                  <motion.input
                     type="email"
                     placeholder="Your Email"
-                    className="col-span-1 p-3 sm:p-4   w-full text-gray-700"
+                    className="col-span-1 p-3 sm:p-4 w-full text-gray-700"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.4 }}
                   />
                 </div>
-                <div className="mb-6 sm:mb-10">
+                <motion.div
+                  className="mb-6 sm:mb-10"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.5 }}
+                >
                   <input
                     type="number"
                     placeholder="Your Mobile Number"
-                    className="p-3 sm:p-4   w-full text-gray-700"
+                    className="p-3 sm:p-4 w-full text-gray-700"
                   />
-                </div>
-                <div className="mb-6 sm:mb-10">
+                </motion.div>
+                <motion.div
+                  className="mb-6 sm:mb-10"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.6 }}
+                >
                   <textarea
                     placeholder="Write Message"
-                    className="w-full p-3 sm:p-4   text-gray-700 h-28 sm:h-32"
+                    className="w-full p-3 sm:p-4 text-gray-700 h-28 sm:h-32"
                   ></textarea>
-                </div>
-                <button
+                </motion.div>
+                <motion.button
                   type="submit"
-                  className="bg-cyan-500 text-white px-4 py-2 sm:px-6 sm:py-3  font-semibold hover:bg-cyan-600 transition w-full sm:w-auto"
+                  className="bg-cyan-500 text-white px-4 py-2 sm:px-6 sm:py-3 font-semibold hover:bg-cyan-600 transition w-full sm:w-auto"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 0.7 }}
                 >
                   Send Message
-                </button>
+                </motion.button>
               </form>
             </div>
-          </div>
+          </motion.div>
+          ;
         </div>
       </div>
 

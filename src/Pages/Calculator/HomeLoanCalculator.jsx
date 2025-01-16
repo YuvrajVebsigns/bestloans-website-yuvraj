@@ -297,6 +297,7 @@ import React, { useState } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
+import { motion } from "framer-motion";
 
 const HomeLoanCalculator = () => {
   const [applicantType, setApplicantType] = useState("justMe");
@@ -366,10 +367,13 @@ const HomeLoanCalculator = () => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
           {/* Left Section - Image */}
           <div className="pl-8 flex justify-center items-center mb-6 md:mb-0">
-            <img
+            <motion.img
               src="/assets/Calculator/CalculatorImageLeft.jpg"
               alt="Loan Representative"
               className="h-[45vh] md:h-[130vh] w-full md:w-[590px] object-cover"
+              initial={{ opacity: 0, x: -100 }} // Starts off-screen to the left
+              animate={{ opacity: 1, x: 0 }} // Moves to its original position
+              transition={{ duration: 0.8, ease: "easeOut" }} // Smooth transition effect
             />
           </div>
 
@@ -594,7 +598,7 @@ const HomeLoanCalculator = () => {
           </div>
         </div>
       </div>
-      
+
       <ApplyLoanBanner />
       <Footer />
     </div>
