@@ -4,6 +4,7 @@ import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import WhyChooseBL from "../HomePage/WhyChooseBL";
 import HomeBanner from "../HomePage/HomeBanner";
+import { motion } from "framer-motion";
 
 const AboutUs = () => {
   return (
@@ -93,7 +94,12 @@ const AboutUs = () => {
         </div>
 
         {/* Right Section */}
-        <div className="md:w-1/2">
+        <motion.div
+          className="md:w-1/2"
+          initial={{ opacity: 0, y: 20 }} // Start with opacity 0 and position 20px below
+          animate={{ opacity: 1, y: 0 }} // Animate to full opacity and position at 0 (original position)
+          transition={{ duration: 0.8, ease: "easeOut" }} // Duration and easing for smooth transition
+        >
           {/* Header */}
           <p className="text-[#00CDE5] text-sm font-semibold mb-3 tracking-wide">
             WELCOME TO BESTLOANS
@@ -147,7 +153,7 @@ const AboutUs = () => {
             </span>
             <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-[#00CDE5] group-hover:text-white transition-colors duration-300" />
           </button>
-        </div>
+        </motion.div>
       </div>
       <HomeBanner />
       <div className="mb-10"></div>
@@ -156,15 +162,25 @@ const AboutUs = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {/* Left Section */}
           <div className="relative col-span-2">
-            <img
+            <motion.img
               src="/assets/AboutUs/Loan.jpg"
               alt="Team Discussion"
               className="h-[380px] object-cover w-full"
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              viewport={{ once: true }} // Ensures animation runs only once
             />
           </div>
 
           {/* Right Section */}
-          <div className="relative h-[380px] w-[370px] bg-[url('/assets/AboutUs/LoanBackground.png')] bg-cover bg-center">
+          <motion.div
+            className="relative h-[380px] w-[370px] bg-[url('/assets/AboutUs/LoanBackground.png')] bg-cover bg-center"
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+            viewport={{ once: true }}
+          >
             {/* Semi-transparent overlay */}
             <div className="absolute inset-0 bg-[#F6F6F8] bg-opacity-30"></div>
 
@@ -177,56 +193,51 @@ const AboutUs = () => {
                 Popular Reasons To Loan
               </h2>
               <div className="relative mt-4">
-                <img
+                <motion.img
                   src="/assets/AboutUs/cash.png"
                   alt="Money"
                   className="absolute h-[135px] w-[203px] top-[-17px] right-32 animate-left-right"
+                  initial={{ y: 30, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.8, delay: 0.5 }}
+                  viewport={{ once: true }}
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Cards Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
-          {/* Card 1: Home Loan Basics */}
-          <div className="bg-gray-50 p-6  flex flex-col relative">
-            <h3 className="text-xl font-semibold text-[#2B2B5E] mb-3">
-              Home Loan Basics
-            </h3>
-            <p className="text-gray-600 text-sm flex-grow">
-              Understand the fundamentals of a home loan, including how to
-              apply, eligibility criteria, and key factors like interest rates
-              and repayment terms.
-            </p>
-            <div className="absolute bottom-0 left-0 right-0 border-b-4 border-cyan-500"></div>
-          </div>
-
-          {/* Card 2: Home Loan for Buying Property */}
-          <div className="bg-gray-50 p-6  flex flex-col relative">
-            <h3 className="text-xl font-semibold text-[#2B2B5E] mb-3">
-              Home Loan for Buying Property
-            </h3>
-            <p className="text-gray-600 text-sm flex-grow">
-              Secure a loan to purchase your first home or an investment
-              property. Learn about the different home loan options and how to
-              get the best deal.
-            </p>
-            <div className="absolute bottom-0 left-0 right-0 border-b-4 border-cyan-500"></div>
-          </div>
-
-          {/* Card 3: Home Loan for Home Improvement */}
-          <div className="bg-gray-50 p-6  flex flex-col relative">
-            <h3 className="text-xl font-semibold text-[#2B2B5E] mb-3">
-              Home Loan for Home Improvement
-            </h3>
-            <p className="text-gray-600 text-sm flex-grow">
-              Finance your home improvement projects with a dedicated home loan,
-              whether it's for renovations, repairs, or upgrading your home to
-              increase its value.
-            </p>
-            <div className="absolute bottom-0 left-0 right-0 border-b-4 border-cyan-500"></div>
-          </div>
+          {[
+            {
+              title: "Home Loan Basics",
+              text: "Understand the fundamentals of a home loan, including how to apply, eligibility criteria, and key factors like interest rates and repayment terms.",
+            },
+            {
+              title: "Home Loan for Buying Property",
+              text: "Secure a loan to purchase your first home or an investment property. Learn about the different home loan options and how to get the best deal.",
+            },
+            {
+              title: "Home Loan for Home Improvement",
+              text: "Finance your home improvement projects with a dedicated home loan, whether it's for renovations, repairs, or upgrading your home to increase its value.",
+            },
+          ].map((item, index) => (
+            <motion.div
+              key={index}
+              className="bg-gray-50 p-6 flex flex-col relative"
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-xl font-semibold text-[#2B2B5E] mb-3">
+                {item.title}
+              </h3>
+              <p className="text-gray-600 text-sm flex-grow">{item.text}</p>
+              <div className="absolute bottom-0 left-0 right-0 border-b-4 border-cyan-500"></div>
+            </motion.div>
+          ))}
         </div>
       </div>
       <Footer />
