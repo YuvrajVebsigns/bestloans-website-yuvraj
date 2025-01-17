@@ -166,16 +166,20 @@ const ContactUs = () => {
               <div className="mb-4">
                 <p className="text-cyan-500 font-semibold">Mailing Address</p>
                 <p className="text-gray-700 text-sm">
-                  901 N Pitt Str., Suite 170 Alexandria, USA
+                  Office No. 8 & 10, Fourth Floor, Business Square, <br /> Baner-Pashan
+                  Link Road Opposite Fortune Square, <br /> Baner, Pune, Maharashtra
+                  411021.
                 </p>
               </div>
               <div className="mb-4">
                 <p className="text-cyan-500 font-semibold">Quick Contact</p>
-                <p className="text-gray-700 text-sm">(406) 555-0120</p>
+                <p className="text-gray-700 text-sm">(+91) 9960718224</p>
               </div>
               <div>
                 <p className="text-cyan-500 font-semibold">Support Email</p>
-                <p className="text-gray-700 text-sm">info@bestloans.com</p>
+                <p className="text-gray-700 text-sm">
+                  faceless.loans1@gmail.com
+                </p>
               </div>
             </motion.div>
           </div>
