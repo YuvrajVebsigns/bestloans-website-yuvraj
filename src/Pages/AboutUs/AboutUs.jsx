@@ -40,7 +40,7 @@ const AboutUs = () => {
           />
 
           {/* Secondary Image */}
-          <div className="absolute bottom-14 right-20 translate-x-10 translate-y-10 animate-slide">
+          <div className="absolute bottom-14 right-20 translate-x-10 translate-y-10 animate-slide hidden sm:block">
             <img
               src="/assets/AboutUs/PiggyImage.png"
               alt="Calculator and Piggy Bank"
@@ -66,7 +66,7 @@ const AboutUs = () => {
             }
           `}</style>
 
-          <div className="absolute bottom-64 right-32 animate-up-down">
+          <div className="absolute bottom-64 right-32 animate-up-down hidden sm:block">
             <img
               src="/assets/AboutUs/AboutStand.png"
               alt="Calculator and Piggy Bank"
