@@ -133,7 +133,7 @@
 
 // export default WelcomePage;
 
-import { ChevronsRight, CircleDollarSign } from "lucide-react";
+import { ChevronsRight, BadgeIndianRupee } from "lucide-react";
 import { motion } from "framer-motion";
 import React from "react";
 
@@ -210,10 +210,10 @@ const WelcomePage = () => {
             <p className="text-sm uppercase text-blue-500 font-semibold">
               Welcome to BestLoans
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mt-5">
               Leading The Best Loan Company
             </h1>
-            <p className="text-gray-600">
+            <p className="text-gray-600 mt-5">
               We are trusted by many clients from all over the country. Cras non
               dui id ex mattis vehicula. Nullam posuere ligula non libero
               mollis, non ornare sapien rutrum. Quisque vitae risus venenatis,
@@ -234,9 +234,10 @@ const WelcomePage = () => {
           >
             <div className="flex items-start gap-4 border-t border-b border-gray-300 pt-6 pb-6 flex-col md:flex-row">
               <div className="flex items-center flex-col md:flex-row">
-                <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white">
-                  <CircleDollarSign />
+                <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white hover:bg-gradient-to-r hover:from-gray-400 hover:to-yellow-500 transition-all duration-500 ease-in-out transform hover:scale-105">
+                  <BadgeIndianRupee />
                 </div>
+
                 <div className="text-center md:text-left">
                   <h3 className="text-lg font-semibold text-gray-800">
                     Quick And Easy

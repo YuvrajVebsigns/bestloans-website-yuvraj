@@ -1,6 +1,3 @@
-
-
-
 // import { ChevronLeft, ChevronRight } from "lucide-react";
 // import React, { useRef } from "react";
 // import "slick-carousel/slick/slick.css";
@@ -66,7 +63,6 @@
 //     },
 //   ],
 // };
-
 
 //   return (
 //     <div className="bg-white py-16 px-4 md:px-8">
@@ -256,7 +252,7 @@ const Testimonial = () => {
               >
                 <div className="flex items-center justify-between mb-4">
                   <div
-                    className="bg-cover bg-center bg-no-repeat w-16 h-16 md:w-24 md:h-24 mt-[-20px] rounded-full border-4 border-white hover:border-[#40DAEB] transition duration-300"
+                    className="bg-cover bg-center bg-no-repeat w-16 h-16 md:w-24 md:h-24 mt-[-20px] rounded-full border-4 border-white hover:border-yellow-500 transition duration-300"
                     style={{ backgroundImage: `url(${testimonial.image})` }}
                   ></div>
                   <div className="flex text-sm gap-2 mr-4 md:mr-8">
@@ -266,8 +262,7 @@ const Testimonial = () => {
                           key={index}
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 576 512"
-                          className="w-3 h-3 md:w-4 md:h-4"
-                          fill="#40DAEB"
+                          className="w-3 h-3 md:w-4 md:h-4 fill-yellow-500"
                         >
                           <path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z" />
                         </svg>

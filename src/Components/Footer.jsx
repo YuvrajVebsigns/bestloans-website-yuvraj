@@ -19,7 +19,9 @@ const Footer = () => {
                 className="rounded-full h-20 w-20"
               />
             </div>
-            <h1 className="text-2xl font-bold">BestLoans</h1>
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-[#FFD700] via-[#C0C0C0] to-[#FFFFFF] bg-clip-text text-transparent">
+              BestLoans
+            </h1>
           </div>
           <p className="text-sm mb-6 text-[#c5c5c5]">
             There are many variations of passages of Lorem Ipsum available, but

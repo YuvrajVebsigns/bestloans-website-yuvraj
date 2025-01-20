@@ -103,7 +103,7 @@
 
 // export default WhyChooseBL;
 
-import { ChevronsRight, CircleDollarSign, HandCoins } from "lucide-react";
+import { ChevronsRight, BadgeIndianRupee, HandCoins } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
 
@@ -167,7 +167,7 @@ const WhyChooseBL = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             {/* Feature 1 */}
             <div className="flex items-start">
-              <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white">
+              <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white hover:bg-gradient-to-r hover:from-gray-400 hover:to-yellow-500 transition-all duration-500 ease-in-out transform hover:scale-105">
                 <HandCoins />
               </div>
               <div>
@@ -183,9 +183,9 @@ const WhyChooseBL = () => {
             </div>
             {/* Feature 2 */}
             <div className="flex items-start">
-              <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white">
-                <CircleDollarSign />
-              </div>
+            <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white hover:bg-gradient-to-r hover:from-gray-400 hover:to-yellow-500 transition-all duration-500 ease-in-out transform hover:scale-105">
+                  <BadgeIndianRupee />
+                </div>
               <div>
                 <h3 className="font-semibold text-lg md:text-xl mb-2">
                   Quick And Easy
