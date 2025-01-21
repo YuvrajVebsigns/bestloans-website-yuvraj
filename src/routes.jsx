@@ -31,8 +31,7 @@ import ApplyLoan from "./Pages/ApplyLoan/ApplyLoan";
 import AboutUs from "./Pages/AboutUs/AboutUs";
 import ContactUs from "./Pages/ContactUs/ContactUs";
 import Loader from "./Components/Loader"; // Import the Loader component
-import LoanPopup from "./Components/PopUp";
-import WhatsappButton from "./Components/WhatsappButton";
+import Login from "./Pages/Login and Register/Login";
 
 const AppRoutes = () => {
   const [loading, setLoading] = useState(false);
@@ -54,6 +53,7 @@ const AppRoutes = () => {
         <Route path="/apply-loan" element={<ApplyLoan />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </>
   );
