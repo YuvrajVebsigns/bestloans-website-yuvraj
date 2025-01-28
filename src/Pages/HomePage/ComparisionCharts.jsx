@@ -197,7 +197,7 @@ const ComparisonCharts = () => {
           className="mb-10 cursor-pointer"
         />
       </div>
-      <div>
+      {/* <div>
         <h2 className="text-2xl font-bold mb-3 text-[#1B1B3A]">
           Benefits of Availing a Home Loan
         </h2>
@@ -238,7 +238,7 @@ const ComparisonCharts = () => {
             you opt for a home loan.
           </li>
         </ul>
-      </div>
+      </div> */}
     </div>
   );
 };
