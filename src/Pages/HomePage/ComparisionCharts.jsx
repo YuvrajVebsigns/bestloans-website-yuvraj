@@ -94,8 +94,8 @@ const ComparisonCharts = () => {
               Large network, reliable services
             </td>
             <td className="border px-4 py-2 text-center">
-              <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
-                Apply Now
+            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition">
+            Apply Now
               </button>
             </td>
           </tr>
@@ -107,8 +107,8 @@ const ComparisonCharts = () => {
             <td className="border px-4 py-2">8.50%</td>
             <td className="border px-4 py-2">Flexible repayment plans</td>
             <td className="border px-4 py-2 text-center">
-              <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
-                Apply Now
+            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition">
+            Apply Now
               </button>
             </td>{" "}
           </tr>
@@ -126,8 +126,8 @@ const ComparisonCharts = () => {
               Quick approvals, online application
             </td>
             <td className="border px-4 py-2 text-center">
-              <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
-                Apply Now
+            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition">
+            Apply Now
               </button>
             </td>{" "}
           </tr>
@@ -145,8 +145,8 @@ const ComparisonCharts = () => {
               Attractive balance transfer options
             </td>
             <td className="border px-4 py-2 text-center">
-              <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
-                Apply Now
+            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition">
+            Apply Now
               </button>
             </td>{" "}
           </tr>
@@ -164,8 +164,8 @@ const ComparisonCharts = () => {
               Attractive balance transfer options
             </td>
             <td className="border px-4 py-2 text-center">
-              <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
-                Apply Now
+            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition">
+            Apply Now
               </button>
             </td>{" "}
           </tr>
@@ -183,7 +183,7 @@ const ComparisonCharts = () => {
               Digital process, instant approvals
             </td>
             <td className="border px-4 py-2 text-center">
-              <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
+              <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition">
                 Apply Now
               </button>
             </td>
