@@ -34,8 +34,11 @@ const LoanPopup = () => {
             />
 
             {/* Apply Loan Button */}
-            <button className="w-full bg-[#00CDE5] text-white py-3">
-              <a href="/apply-loan" className="w-full h-full block text-white">
+            <button className="w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white py-3 transition-all duration-300 hover:opacity-90">
+              <a
+                href="/apply-loan"
+                className="w-full h-full block text-white text-center"
+              >
                 Apply Home Loan
               </a>
             </button>

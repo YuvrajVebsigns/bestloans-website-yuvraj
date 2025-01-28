@@ -302,6 +302,7 @@
 import React, { useState, useEffect } from "react";
 import { MoveRight } from "lucide-react"; // ✅ Correct way to import
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Header = ({ style }) => {
   const [scrolling, setScrolling] = useState(false);
@@ -378,12 +379,14 @@ const Header = ({ style }) => {
         style={style}
       >
         {/* Logo */}
-        <div className="flex">
-          <img
-            src="/assets/HomePage/LOGO.png" // Replace this with your logo path
-            alt="Logo"
-            className="h-[100px] mr-3"
-          />
+        <div className="flex cursor-pointer">
+          <Link to="/">
+            <img
+              src="/assets/HomePage/LOGO.png"
+              alt="Logo"
+              className="h-[100px] mr-3"
+            />
+          </Link>
         </div>
 
         <div
