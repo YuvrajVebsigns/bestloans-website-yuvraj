@@ -153,7 +153,7 @@ const WhyChooseBL = () => {
           </p>
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-2 mb-4">
             Why You Should Choose <br />
-            BestLoans?
+            Best Loans?
           </h2>
           <p className="text-gray-400 mb-6">
             BestLoans is an unique platform where you can apply & get home
@@ -198,13 +198,16 @@ const WhyChooseBL = () => {
           </div>
 
           {/* Button */}
-          <button className="bg-transparent mt-8 md:mt-16 border gap-[4px] text-white px-4 md:px-6 py-2 md:py-4 font-semibold hover:bg-[#00c3e3] flex items-center justify-center space-x-2">
-            <span className="text-xs md:text-[14px] uppercase">
-              Request For Loan
-            </span>
-            <span className="font-extralight opacity-50">|</span>
-            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
-          </button>
+          <button
+  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16  gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+>
+  <span className="text-xs md:text-[14px] uppercase">
+    Request For Loan
+  </span>
+  <span className="font-extralight opacity-50">|</span>
+  <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
+</button>
+
         </motion.div>
 
         {/* Image Section */}
@@ -226,7 +229,7 @@ const WhyChooseBL = () => {
           <div className="relative ml-10 mt-10 md:mt-0 z-10">
             <div className="rounded-l-full border-4 border-[#00CDE5] overflow-hidden">
               <img
-                src="/assets/HomePage/WhyChooseCurveImg.jpg"
+                src="/assets/HomePage/Meeting.jpg"
                 alt="Team Meeting"
                 className="w-[300px] h-[200px] md:w-[600px] md:h-[350px] object-cover"
               />

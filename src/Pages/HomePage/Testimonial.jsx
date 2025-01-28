@@ -167,7 +167,7 @@ const Testimonial = () => {
       name: "Kenneth S. Fisher",
       title: "Marketing Manager",
       text: "Posuere luctus orci. Donec vitae mattis quam, vitae tempor arcu. Aenean non odio porttitor, convallis erat sit amet. Being a survivor now, I realized I was not educated.",
-      image: "/assets/HomePage/Testimonial1.jpg",
+      image: "/assets/HomePage/Profile.jpg",
       rating: 5,
     },
     {
@@ -175,7 +175,7 @@ const Testimonial = () => {
       name: "Mike Hardson",
       title: "Managing Director",
       text: "Quick win code circle back around. So big picture, yet knowledge is power. What about scaling components to a global audience? Design thinking gain traction.",
-      image: "/assets/HomePage/Testimonial2.jpg",
+      image: "/assets/HomePage/Profile.jpg",
       rating: 5,
     },
     {
@@ -183,7 +183,7 @@ const Testimonial = () => {
       name: "Sarah Johnson",
       title: "Product Manager",
       text: "Amazing service and incredible support! Easilon has completely changed the way we approach our projects and manage our workload.",
-      image: "/assets/HomePage/Testimonial3.jpg",
+      image: "/assets/HomePage/Profile.jpg",
       rating: 5,
     },
     {
@@ -191,7 +191,7 @@ const Testimonial = () => {
       name: "David Brown",
       title: "Software Engineer",
       text: "The best service I have ever used. From the initial consultation to the final implementation, everything was seamless and professional.",
-      image: "/assets/HomePage/Testimonial2.jpg",
+      image: "/assets/HomePage/Profile.jpg",
       rating: 5,
     },
   ];

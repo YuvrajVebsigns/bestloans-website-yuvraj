@@ -123,7 +123,7 @@ const steps = [
     title: "Review & Verification",
     description:
       "Back to the drawing-board show grit, for we should have a meeting to discuss the details.",
-    image: "/assets/HomePage/Review.png", // Replace with actual image URL
+    image: "/assets/HomePage/Verify.jpg", // Replace with actual image URL
     step: "Step 02",
   },
   {
@@ -131,7 +131,7 @@ const steps = [
     title: "Loan Approval",
     description:
       "Hit the ground running, do I have consent to record this meeting quick sync helicopter view.",
-    image: "/assets/HomePage/Approval.png", // Replace with actual image URL
+    image: "/assets/HomePage/Approval.jpg", // Replace with actual image URL
     step: "Step 03",
   },
   {
@@ -139,7 +139,7 @@ const steps = [
     title: "Loan Disbursement",
     description:
       "Radical candor upsell this is a no-brainer no need to talk to users, just base it on the facts.",
-    image: "/assets/HomePage/Disburst.png", // Replace with actual image URL
+    image: "/assets/HomePage/Disburst.jpg", // Replace with actual image URL
     step: "Step 04",
   },
 ];

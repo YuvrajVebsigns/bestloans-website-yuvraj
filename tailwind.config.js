@@ -76,7 +76,7 @@ export default {
         rotate: "rotateAnimation 5s infinite linear",
         "left-right": "leftRight 2s ease-in-out infinite",
         spin: "spinAnimation 1s linear infinite", // ✅ Added spin animation
-        pageTurn: "pageTurn 1.5s infinite ease-in-out", // Define the animation
+        pageTurn: "pageTurn 2.5s infinite ease-in-out", // Define the animation
         bounceDots: "bounceDots 1.5s ease-in-out infinite",
         fadeIn: "fadeIn 0.5s ease-out",
         fadeOut: "fadeOut 0.5s ease-in forwards", // Ensure forwards keeps it hidden

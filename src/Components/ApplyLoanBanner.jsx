@@ -160,7 +160,7 @@ const ApplyLoanBanner = () => {
         </div>
 
         {/* Centered Image (Hide on Mobile) */}
-        <div className="absolute inset-0 justify-center items-center z-10 hidden sm:flex">
+        {/* <div className="absolute inset-0 justify-center items-center z-10 hidden sm:flex">
           <img
             src="/assets/HomePage/cash.png"
             alt="Loan Banner"
@@ -169,7 +169,7 @@ const ApplyLoanBanner = () => {
               animation: "left-right 2s ease-in-out infinite",
             }}
           />
-        </div>
+        </div> */}
 
         {/* Add this in the <style> tag in your JSX or in a global CSS file */}
         <style>

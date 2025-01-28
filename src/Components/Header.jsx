@@ -309,6 +309,9 @@ const Header = ({ style }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDropdownOpen, setDropdownOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0); // New state for scroll progress
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false); // Track if user scrolled down at all
 
   const navigate = useNavigate();
 
@@ -320,21 +323,27 @@ const Header = ({ style }) => {
       const winHeight = window.innerHeight;
       const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
 
-      // Set scroll progress as a percentage
+      // ✅ Update scroll progress
       setScrollProgress(scrollPercent);
 
-      if (scrollTop > window.innerHeight * 0.3) {
-        setScrolling(true);
+      // ✅ Hide header when scrolling down, show when scrolling up
+      if (scrollTop > lastScrollY) {
+        setIsHeaderVisible(false);
       } else {
-        setScrolling(false);
+        setIsHeaderVisible(true);
       }
+
+      // ✅ Apply background only after scrolling 50px
+      setIsScrolled(scrollTop > 50);
+
+      setLastScrollY(scrollTop);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [lastScrollY]);
 
   // Toggle the mobile menu
   const toggleMenu = () => {
@@ -364,9 +373,9 @@ const Header = ({ style }) => {
     <div className="font-montserrat">
       <nav
         className={`fixed top-0 w-full z-50 flex items-center justify-between px-6 py-2 transition-all duration-300 ${
-          scrolling ? "bg-[#2E2C54] shadow-md" : "bg-transparent"
-        }`}
-        style={style} // Apply the style prop here
+          isScrolled ? "bg-[#2E2C54] shadow-md" : "bg-transparent"
+        } ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}
+        style={style}
       >
         {/* Logo */}
         <div className="flex">
@@ -402,7 +411,7 @@ const Header = ({ style }) => {
 
         {/* Drawer for Mobile Menu */}
         <div
-          className={`fixed top-0 left-0 w-[250px] h-full bg-[#2E2C54] z-50 transform transition-transform duration-300 ${
+          className={`fixed top-0 left-0 w-[250px] h-full bg-gradient-to-r from-[#2E2C54] via-[#1F1C38] to-[#2E2C54] z-50 transform transition-transform duration-300 ${
             isMenuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -424,8 +433,7 @@ const Header = ({ style }) => {
               alt="Profile"
               className="w-20 h-20 rounded-full object-cover border-2 border-gray-300"
             />
-            <p className="text-white mt-2 font-semibold text-lg">Your Name</p>{" "}
-            {/* Optional */}
+            <p className="text-white mt-2 font-semibold text-lg">Your Name</p>
           </div>
 
           {/* Navigation Links */}
@@ -465,7 +473,7 @@ const Header = ({ style }) => {
             {/* Login Button */}
             <button
               onClick={() => navigate("/login")}
-              className="bg-[#00CDE5] gap-[30px] text-white px-2 py-2 font-semibold hover:bg-[#00c3e3] h-[50px] w-[150px] flex items-center justify-center space-x-2"
+              className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] gap-[30px] text-white px-2 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[50px] w-[150px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
             >
               <span className="text-[14px]">Login</span>
               <MoveRight className="w-5 h-5 text-white" />
@@ -475,7 +483,7 @@ const Header = ({ style }) => {
 
         {/* Navigation Links (Desktop View) */}
         <div
-          className="hidden sm:flex items-center space-x-4 text-lg font-semibold gap-[65px]"
+          className="hidden sm:flex items-center space-x-2 text-lg font-semibold gap-[65px]"
           style={{ color: textColor }}
         >
           <a href="/" className="hover:text-[#00CDE5]">
@@ -509,7 +517,7 @@ const Header = ({ style }) => {
               {/* Know Your CIBIL Button */}
               <button
                 onClick={() => navigate("/apply-loan")}
-                className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2"
+                className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-6 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[225px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
               >
                 <span className="text-[14px]">Know Your CIBIL</span>
                 <span className="font-extralight opacity-50">|</span>
@@ -554,14 +562,14 @@ const Header = ({ style }) => {
 
       {/* Scroll Progress Bar */}
       <div
-        className="fixed bottom-0 left-0 w-full sm:left-0 sm:right-auto" // On mobile, align to left
+        className="fixed bottom-0 left-0 w-full sm:left-0 sm:right-auto"
         style={{
           height: "3.5px",
           zIndex: 999999, // Set max z-index
         }}
       >
         <div
-          className="h-full bg-[#FFD700]" // Golden color for progress
+          className="h-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347]" // Golden gradient
           style={{
             width: `${scrollProgress}%`, // Scroll progress based on the calculated percentage
             transition: "width 0.1s ease-out",

@@ -124,6 +124,7 @@ import WhyChooseBL from "./WhyChooseBL";
 import Testimonial from "./Testimonial";
 import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 import BanksSlider from "../../Components/BanksSlider";
+import ComparisonCharts from "./ComparisionCharts";
 
 
 const HomePage = () => {
@@ -135,7 +136,7 @@ const HomePage = () => {
 
   useEffect(() => {
     const textChangeInterval = setInterval(() => {
-      setCurrentText((prevText) => (prevText + 1) % 3); // Switch text every 4 seconds
+      setCurrentText((prevText) => (prevText + 1) % 2); // Switch text every 4 seconds
       setIsFirstTextVisible(false); // Hide first text before animation
       setIsSecondTextVisible(false); // Hide second text before animation
 
@@ -162,14 +163,15 @@ const HomePage = () => {
                 isFirstTextVisible ? "animate-slideDown" : ""
               }`}
             >
-              Personal Loans To
+              {/* Personal Loans To */}
+              Best Loans 
             </h1>
             <h1
               className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
-              Fulfill Your Dreams
+                Affordable Home Loans in India
             </h1>
           </>
         );
@@ -181,36 +183,36 @@ const HomePage = () => {
                 isFirstTextVisible ? "animate-slideDown" : ""
               }`}
             >
-              Start Your Journey Today
+               Digital, Quick & Easy
             </h1>
             <h1
               className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
-              Achieve Your Goals
+              At 8.35% Interest
             </h1>
           </>
         );
-      case 2:
-        return (
-          <>
-            <h1
-              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
-                isFirstTextVisible ? "animate-slideDown" : ""
-              }`}
-            >
-              Transform Your Future Now
-            </h1>
-            <h1
-              className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
-                isSecondTextVisible ? "animate-slideUp" : ""
-              }`}
-            >
-              Begin Your Success Story
-            </h1>
-          </>
-        );
+      // case 2:
+      //   return (
+      //     <>
+      //       <h1
+      //         className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
+      //           isFirstTextVisible ? "animate-slideDown" : ""
+      //         }`}
+      //       >
+      //         Transform Your Future Now
+      //       </h1>
+      //       <h1
+      //         className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
+      //           isSecondTextVisible ? "animate-slideUp" : ""
+      //         }`}
+      //       >
+      //         Begin Your Success Story
+      //       </h1>
+      //     </>
+      //   );
       default:
         return null;
     }
@@ -225,7 +227,7 @@ const HomePage = () => {
           loop
           muted
           className="absolute top-0 left-0 w-full h-full object-cover z-[-1]"
-          src="/assets/HomePage/SpaceVideo.mp4"
+          src="/assets/HomePage/BGVideo.mp4"
         ></video>
 
         <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-[-1]" />
@@ -248,13 +250,13 @@ const HomePage = () => {
               <ChevronsRight className="w-5 h-5 text-white" />
             </button>
 
-            <button className="flex text-[#00CDE5] items-center gap-2 border-2 border-[#00CDE5] rounded-full w-[55px] h-[55px] p-0 justify-center hover:bg-[#00CDE5] hover:text-white transition">
+            {/* <button className="flex text-[#00CDE5] items-center gap-2 border-2 border-[#00CDE5] rounded-full w-[55px] h-[55px] p-0 justify-center hover:bg-[#00CDE5] hover:text-white transition">
               ▶
             </button>
 
             <span className="ml-[-12px] text-sm sm:text-base md:text-lg uppercase tracking-wider font-semibold">
               Award Winning
-            </span>
+            </span> */}
           </div>
         </div>
       </div>
@@ -266,6 +268,7 @@ const HomePage = () => {
       <Testimonial />
       <ApplyLoanBanner />
       <BanksSlider />
+      <ComparisonCharts />
       <Footer />
 
     </div>

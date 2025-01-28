@@ -156,7 +156,7 @@ const WelcomePage = () => {
           <div className="relative grid grid-cols-1 gap-4">
             {/* Professional Image */}
             <motion.img
-              src="/assets/HomePage/PersonImage.png"
+              src="/assets/HomePage/PersonImage.jpg"
               alt="Professional"
               className="h-[597px] w-[570px] object-cover mx-auto md:mx-0"
               variants={fadeUp}
@@ -164,8 +164,8 @@ const WelcomePage = () => {
 
             {/* Piggy Bank Image */}
             <motion.img
-              src="/assets/HomePage/PiggyImage.png"
-              alt="Piggy Bank"
+              src="/assets/HomePage/HomeKey.jpg"
+              alt="Home with Keys"
               className="absolute top-0 right-6 h-[185px] w-[268px] object-cover border-[15px] border-white border-t-0 border-r-0 hidden md:block"
               variants={fadeUp}
               transition={{ delay: 0.2 }}
@@ -214,10 +214,19 @@ const WelcomePage = () => {
               Leading The Best Loan Company
             </h1>
             <p className="text-gray-600 mt-5">
-              We are trusted by many clients from all over the country. Cras non
+              {/* We are trusted by many clients from all over the country. Cras non
               dui id ex mattis vehicula. Nullam posuere ligula non libero
               mollis, non ornare sapien rutrum. Quisque vitae risus venenatis,
-              dignissim felis id.
+              dignissim felis id. */}
+              At Best Loans, we believe in making your dreams of owning a home
+              come true. With a mission to simplify home loan processes, we
+              offer low-interest rates, instant approvals, and a seamless
+              digital experience.
+              <br />
+              <br />
+              Whether you're buying your first home or investing in your future,
+              our expert team and cutting-edge technology ensure that your
+              journey is hassle-free and rewarding.
             </p>
           </motion.div>
 
@@ -243,13 +252,14 @@ const WelcomePage = () => {
                     Quick And Easy
                   </h3>
                   <p className="text-gray-600">
-                    Lorem ipsum dolor sit amet, consectetur.
+                    Your dream home is closer than you think—let us help you get
+                    there!
                   </p>
                 </div>
                 <img
-                  src="/assets/HomePage/RightSection.png"
+                  src="/assets/HomePage/RightSection.jpg"
                   alt=""
-                  className="mt-4 md:mt-0"
+                  className="mt-4 h-[130px] md:mt-0"
                 />
               </div>
             </div>
@@ -267,15 +277,16 @@ const WelcomePage = () => {
             }}
           >
             <div className="flex items-center gap-6">
-              <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[230px] flex items-center justify-center space-x-2">
+              <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-6 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[230px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
                 <span className="text-[14px]">KNOW ABOUT US</span>
                 <span className="font-extralight opacity-50">|</span>
                 <ChevronsRight className="w-5 h-5 text-white" />
               </button>
+
               <img
-                src="/assets/HomePage/Person.png"
+                src="/assets/HomePage/Director.png"
                 alt=""
-                className="h-[55px] w-[55px]"
+                className="h-[55px] w-[55px] object-cover rounded-full"
               />
               <div className="text-left">
                 <p className="text-sm font-medium text-gray-800">Director</p>

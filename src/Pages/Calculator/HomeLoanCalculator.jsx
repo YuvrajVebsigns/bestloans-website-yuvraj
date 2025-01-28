@@ -348,7 +348,7 @@ const HomeLoanCalculator = () => {
       <div
         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[312px] mt-24 flex items-center justify-center"
         style={{
-          backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`, // Replace with your actual background image URL
+          backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`, // Replace with your actual background image URL
         }}
       >
         {/* Overlay */}
@@ -368,7 +368,7 @@ const HomeLoanCalculator = () => {
           {/* Left Section - Image */}
           <div className="pl-8 flex justify-center items-center mb-6 md:mb-0">
             <motion.img
-              src="/assets/Calculator/CalculatorImageLeft.jpg"
+              src="/assets/Calculator/Calculate.jpg"
               alt="Loan Representative"
               className="h-[45vh] md:h-[130vh] w-full md:w-[590px] object-cover"
               initial={{ opacity: 0, x: -100 }} // Starts off-screen to the left

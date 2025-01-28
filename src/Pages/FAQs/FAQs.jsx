@@ -331,7 +331,7 @@ const FAQs = () => {
       <div
         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
-          backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
+          backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
       >
         <div className="absolute inset-0 bg-[#1B1B3A] bg-opacity-50"></div>
@@ -382,7 +382,7 @@ const FAQs = () => {
           {/* Left Section - Image */}
           <div className="w-full lg:w-1/2">
             <img
-              src="/assets/FAQ's/FAQ.jpg"
+              src="/assets/FAQ's/Talking.jpg"
               alt="Professional Woman"
               className="w-full h-auto object-cover"
             />

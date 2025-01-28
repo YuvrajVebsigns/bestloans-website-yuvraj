@@ -229,7 +229,7 @@ const Login = () => {
       <div
         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
-          backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
+          backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
       >
         <div className="absolute inset-0 bg-[#1B1B3A] bg-opacity-50"></div>
@@ -257,7 +257,6 @@ const Login = () => {
         }}
       >
         <div className="flex flex-col lg:flex-row bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-sm sm:max-w-lg md:max-w-3xl lg:max-w-4xl">
-          
           {/* Left Side: Image Section (Hidden on Mobile) */}
           <div className="hidden lg:block lg:w-1/2 bg-gray-200">
             <img
@@ -273,7 +272,9 @@ const Login = () => {
               {isRegister ? "Create an Account" : "Welcome Back"}
             </h2>
             <p className="text-gray-600 mb-6 text-center">
-              {isRegister ? "Sign up to get started" : "Sign in to your account"}
+              {isRegister
+                ? "Sign up to get started"
+                : "Sign in to your account"}
             </p>
 
             {/* Tabs for Login/Register */}
@@ -367,10 +368,7 @@ const Login = () => {
                     />
                     <span className="ml-2 text-gray-600">Remember Me</span>
                   </label>
-                  <a
-                    href="#"
-                    className="text-[#00CDE5] hover:underline"
-                  >
+                  <a href="#" className="text-[#00CDE5] hover:underline">
                     Forgot Password?
                   </a>
                 </div>
@@ -379,7 +377,7 @@ const Login = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full bg-[#00CDE5] text-white py-2 rounded-md text-lg hover:bg-teal-600"
+                className="w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white py-2  text-lg hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 {isRegister ? "Register" : "Log In"}
               </button>
@@ -392,10 +390,18 @@ const Login = () => {
               </p>
               <div className="flex justify-center space-x-4">
                 <button className="p-3 bg-gray-100 rounded-full hover:bg-gray-200">
-                  <img src="/assets/HomePage/Google.png" alt="Google" className="h-6 w-6" />
+                  <img
+                    src="/assets/HomePage/Google.png"
+                    alt="Google"
+                    className="h-6 w-6"
+                  />
                 </button>
                 <button className="p-3 bg-gray-100 rounded-full hover:bg-gray-200">
-                  <img src="/assets/HomePage/Apple.png" alt="Apple" className="h-6 w-6" />
+                  <img
+                    src="/assets/HomePage/Apple.png"
+                    alt="Apple"
+                    className="h-6 w-6"
+                  />
                 </button>
               </div>
             </div>

@@ -15,7 +15,7 @@ const AboutUs = () => {
       <div
         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
-          backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
+          backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
       >
         <div className="absolute inset-0 bg-[#1B1B3A] bg-opacity-50"></div>
@@ -34,17 +34,17 @@ const AboutUs = () => {
         <div className="relative md:w-1/2">
           {/* Main Image */}
           <img
-            src="/assets/AboutUs/AboutUs.jpg"
+            src="/assets/HomePage/Explaining.jpg"
             alt="Professional"
-            className=""
+            className=" h-[550px]"
           />
 
           {/* Secondary Image */}
           <div className="absolute bottom-14 right-20 translate-x-10 translate-y-10 animate-slide hidden sm:block">
             <img
-              src="/assets/AboutUs/PiggyImage.png"
+              src="/assets/HomePage/AboutUs2.jpg"
               alt="Calculator and Piggy Bank"
-              className="border-8 border-white"
+              className="border-8 border-white h-[200px]"
             />
           </div>
 
@@ -144,14 +144,12 @@ const AboutUs = () => {
           </div>
 
           {/* CTA Button */}
-          <button className="bg-white mt-8 md:mt-16 border-[#00CDE5] border gap-[4px] text-[#00CDE5] px-4 md:px-6 py-2 md:py-4 font-semibold hover:bg-[#00c3e3] hover:text-white flex items-center justify-center space-x-2 group">
-            <span className="text-xs md:text-[14px] uppercase group-hover:text-white">
+          <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] mt-8 md:mt-16 border-transparent gap-[4px] text-white px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 group transition-all duration-300 shadow-lg hover:shadow-xl">
+            <span className="text-xs md:text-[14px] uppercase">
               Request For Loan
             </span>
-            <span className="font-extralight opacity-50 group-hover:text-white">
-              |
-            </span>
-            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-[#00CDE5] group-hover:text-white transition-colors duration-300" />
+            <span className="font-extralight opacity-50">|</span>
+            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white transition-colors duration-300" />
           </button>
         </motion.div>
       </div>
@@ -163,7 +161,7 @@ const AboutUs = () => {
           {/* Left Section */}
           <div className="relative col-span-2">
             <motion.img
-              src="/assets/AboutUs/Loan.jpg"
+              src="/assets/HomePage/AboutUs3.jpg"
               alt="Team Discussion"
               className="h-[380px] object-cover w-full"
               initial={{ y: 50, opacity: 0 }}
@@ -192,7 +190,7 @@ const AboutUs = () => {
               <h2 className="text-[45px] font-bold text-[#2B2B5E] leading-snug mb-4">
                 Popular Reasons To Loan
               </h2>
-              <div className="relative mt-4">
+              {/* <div className="relative mt-4">
                 <motion.img
                   src="/assets/AboutUs/cash.png"
                   alt="Money"
@@ -202,7 +200,7 @@ const AboutUs = () => {
                   transition={{ duration: 0.8, delay: 0.5 }}
                   viewport={{ once: true }}
                 />
-              </div>
+              </div> */}
             </div>
           </motion.div>
         </div>

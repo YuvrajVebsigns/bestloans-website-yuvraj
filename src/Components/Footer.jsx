@@ -19,9 +19,10 @@ const Footer = () => {
                 className="rounded-full h-20 w-20"
               />
             </div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-[#FFD700] via-[#C0C0C0] to-[#FFFFFF] bg-clip-text text-transparent">
-              BestLoans
-            </h1>
+            <h1 className="text-2xl font-bold text-transparent bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] bg-clip-text">
+  BestLoans
+</h1>
+
           </div>
           <p className="text-sm mb-6 text-[#c5c5c5]">
             There are many variations of passages of Lorem Ipsum available, but
@@ -80,11 +81,11 @@ const Footer = () => {
           <h2 className="text-lg font-bold mb-4">Loan Services</h2>
           <ul className="space-y-2 text-base text-[#c5c5c5]">
             {[
-              "Bike Loan",
+              // "Bike Loan",
               "Home Loan",
-              "Abroad Study Loan",
-              "Business Loan",
-              "Personal Loan",
+              // "Abroad Study Loan",
+              // "Business Loan",
+              // "Personal Loan",
             ].map((item) => (
               <li
                 key={item}
@@ -105,7 +106,7 @@ const Footer = () => {
 
           {/* Address Section */}
           <p className="relative group text-base mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-            85 Ketch Harbour Road Bensal PA 19020
+          Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
             <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
           </p>
 
@@ -115,7 +116,7 @@ const Footer = () => {
               <i className="fa fa-paper-plane" aria-hidden="true"></i>
             </span>
             <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-              needhelp@company.com
+            faceless.loans1@gmail.com
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
             </p>
           </div>
@@ -126,7 +127,7 @@ const Footer = () => {
               <i className="fa fa-phone" aria-hidden="true"></i>
             </span>
             <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-              +91 5698 0036 420
+              +91 9960718224
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
             </p>
           </div>

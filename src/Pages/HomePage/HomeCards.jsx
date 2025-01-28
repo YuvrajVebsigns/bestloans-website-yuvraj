@@ -134,28 +134,29 @@ import { ChevronRight } from "lucide-react";
 const cards = [
   {
     id: 1,
-    title: "Under-construction Apartments",
-    image: "/assets/HomePage/Personal.png",
+    title: "Digital Process",
+    desc: "Apply for a home loan from the comfort of your home with our paperless, end-to-end digital process.",
+    image: "/assets/HomePage/DigitalProcess.jpg",
   },
   {
     id: 2,
-    title: "Ready Possession or Pre-owned Homes",
-    image: "/assets/HomePage/Education.png",
+    title: "Low Interest Rates",
+    image: "/assets/HomePage/LowIR.jpg",
   },
   {
     id: 3,
-    title: "Constructing new Bungalows/Raw Houses",
-    image: "/assets/HomePage/Home.png",
+    title: "Instant Approval",
+    image: "/assets/HomePage/Instant.jpg",
   },
   {
     id: 4,
-    title: "Takeover of Existing Home Loans",
-    image: "/assets/HomePage/Business.png",
+    title: "Personalized Guidance",
+    image: "/assets/HomePage/Guide.jpg",
   },
   {
     id: 5,
-    title: "Property Loan",
-    image: "/assets/HomePage/Property.png",
+    title: "Flexible Repayment Plans",
+    image: "/assets/HomePage/Flexible.jpg",
   },
 ];
 
@@ -205,6 +206,10 @@ const HomeCards = () => {
               We Provide Best Services <br className="hidden sm:block" /> For
               Your Home Loan
             </h2>
+            <p className="text-gray-500 tracking-wide  mt-3">
+              Your dream home deserves the best financing—choose Best Loans for
+              a smooth and efficient experience.
+            </p>
           </motion.div>
 
           <motion.div

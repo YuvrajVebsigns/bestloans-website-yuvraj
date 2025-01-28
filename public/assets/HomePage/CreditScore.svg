@@ -1,0 +1,49 @@
+<!-- <svg width="230" height="50" viewBox="0 0 230 50" xmlns="http://www.w3.org/2000/svg" style="cursor:pointer"><rect width="230" height="50" rx="12" fill="#FF5C5C"/><text x="60%" y="43%" dominant-baseline="middle" text-anchor="middle" fill="#FFF" font-size="18" font-weight="bold" font-family="Arial">FREE Credit Score</text><text x="60%" y="78%" dominant-baseline="middle" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold" font-family="Arial">Check Now</text><defs><linearGradient id="a" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#4caf50"/><stop offset="25%" stop-color="#90ee90"/><stop offset="50%" stop-color="#ff0"/><stop offset="75%" stop-color="orange"/><stop offset="100%" stop-color="#ff5c5c"/></linearGradient></defs><g transform="rotate(150 12.45 16.78)"><circle r="20" fill="#fff"/><circle r="5" fill="none" stroke="#ddd" stroke-width="8"/><circle r="16" fill="none" stroke="url(#a)" stroke-width="7" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="69"><animate attributeName="stroke-dashoffset" from="126" to="63" dur="2s" repeatCount="indefinite"/></circle><path stroke="#000" stroke-width="2" d="M0 0v-12"><animateTransform attributeName="transform" type="rotate" from="100" to="360" dur="2s" repeatCount="indefinite"/></path><circle r="2" fill="#FFF"/></g></svg> -->
+<svg width="230" height="50" viewBox="0 0 230 50" xmlns="http://www.w3.org/2000/svg" style="cursor:pointer">
+  <!-- Rectangle with Golden Gradient & Border Radius -->
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%">
+      <stop offset="0%" stop-color="#BA8F40"/>
+      <stop offset="25%" stop-color="#F4DA99"/>
+      <stop offset="50%" stop-color="#C69347"/>
+      <stop offset="75%" stop-color="#F4DA99"/>
+      <stop offset="100%" stop-color="#BA8F40"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Adding border radius -->
+  <rect width="230" height="50" rx="8" ry="8" fill="url(#goldGradient)"/> 
+  
+  <!-- Main Text -->
+  <text x="60%" y="43%" dominant-baseline="middle" text-anchor="middle" fill="#FFF" font-size="18" font-weight="bold" font-family="Arial">
+    FREE Credit Score
+  </text>
+
+  <!-- Sub Text -->
+  <text x="60%" y="78%" dominant-baseline="middle" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold" font-family="Arial">
+    Check Now
+  </text>
+
+  <!-- Circular Loading Animation -->
+  <defs>
+    <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%">
+      <stop offset="0%" stop-color="#008000"/>  <!-- Darker Green -->
+      <stop offset="33%" stop-color="#00FF00"/>  <!-- Green -->
+      <stop offset="66%" stop-color="#FFFF00"/>  <!-- Yellow -->
+      <stop offset="100%" stop-color="#FF0000"/>  <!-- Red -->
+    </linearGradient>
+  </defs>
+
+  <g transform="rotate(150 12.45 16.78)">
+    <!-- Inner Circle Kept White -->
+    <circle r="20" fill="#FFF"/> 
+    <circle r="5" fill="none" stroke="#ddd" stroke-width="8"/>
+    <circle r="16" fill="none" stroke="url(#progressGradient)" stroke-width="7" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="69">
+      <animate attributeName="stroke-dashoffset" from="126" to="63" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <path stroke="#000" stroke-width="2" d="M0 0v-12">
+      <animateTransform attributeName="transform" type="rotate" from="100" to="360" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <circle r="2" fill="#FFF"/>
+  </g>
+</svg>
