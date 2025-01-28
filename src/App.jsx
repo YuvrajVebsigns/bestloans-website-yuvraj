@@ -18,7 +18,7 @@ import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 
 function App() {
   // Example toast notification on app load
-  toast.success("Welcome to the app!");
+  // toast.success("Welcome to the app!");
 
   return (
     <Router>
