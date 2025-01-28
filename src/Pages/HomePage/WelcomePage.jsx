@@ -181,8 +181,8 @@ const WelcomePage = () => {
               <div className="flex w-full h-full">
                 {/* Left Side */}
                 <div className="flex items-center justify-center w-[87px] h-[203px]">
-                  <div className="text-left transform rotate-[-90deg] bg-[#00CDE5] p-[31px] w-[190px] h-[87px] mb-[48px]">
-                    <p className="text-sm uppercase">
+                <div className="text-left transform rotate-[-90deg] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] p-[31px] w-[190px] h-[87px] mb-[48px]">
+                <p className="text-sm uppercase">
                       Years of <br />
                       Experience
                     </p>

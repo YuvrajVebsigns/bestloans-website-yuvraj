@@ -112,7 +112,7 @@
 // export default HomePage;
 
 import React, { useState, useEffect } from "react";
-import { useNavigate } from 'react-router-dom'; // Import the hook
+import { useNavigate } from "react-router-dom"; // Import the hook
 import { ChevronsRight } from "lucide-react";
 import Header from "../../Components/Header";
 import WelcomePage from "../HomePage/WelcomePage";
@@ -126,13 +126,11 @@ import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 import BanksSlider from "../../Components/BanksSlider";
 import ComparisonCharts from "./ComparisionCharts";
 
-
 const HomePage = () => {
   const [currentText, setCurrentText] = useState(0);
   const [isFirstTextVisible, setIsFirstTextVisible] = useState(true);
   const [isSecondTextVisible, setIsSecondTextVisible] = useState(true);
   const navigate = useNavigate(); // Get the navigate function
-
 
   useEffect(() => {
     const textChangeInterval = setInterval(() => {
@@ -164,14 +162,14 @@ const HomePage = () => {
               }`}
             >
               {/* Personal Loans To */}
-              Best Loans 
+              Best Loans
             </h1>
             <h1
               className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
-                Affordable Home Loans in India
+              Affordable Home Loans in India
             </h1>
           </>
         );
@@ -183,7 +181,7 @@ const HomePage = () => {
                 isFirstTextVisible ? "animate-slideDown" : ""
               }`}
             >
-               Digital, Quick & Easy
+              Digital, Quick & Easy
             </h1>
             <h1
               className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-[5px] opacity-0 ${
@@ -220,7 +218,7 @@ const HomePage = () => {
 
   return (
     <div className="font-montserrat">
-        <Header />
+      <Header />
       <div className="relative h-[110vh]">
         <video
           autoPlay
@@ -244,10 +242,13 @@ const HomePage = () => {
           </div>
 
           <div className="mt-6 flex flex-col sm:flex-row sm:gap-6 gap-4 items-center justify-center">
-            <button onClick={() => navigate('/apply-loan')} className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[225px] flex items-center justify-center space-x-2">
-              <span className="text-[14px]">APPLY FOR LOAN</span>
+            <button
+              onClick={() => navigate("/apply-loan")}
+              className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
+            >
+              <span className="text-[12px] sm:text-[14px]">APPLY FOR LOAN</span>
               <span className="font-extralight opacity-50">|</span>
-              <ChevronsRight className="w-5 h-5 text-white" />
+              <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
             {/* <button className="flex text-[#00CDE5] items-center gap-2 border-2 border-[#00CDE5] rounded-full w-[55px] h-[55px] p-0 justify-center hover:bg-[#00CDE5] hover:text-white transition">
@@ -270,10 +271,8 @@ const HomePage = () => {
       <BanksSlider />
       <ComparisonCharts />
       <Footer />
-
     </div>
   );
 };
 
 export default HomePage;
-

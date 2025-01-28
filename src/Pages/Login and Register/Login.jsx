@@ -283,8 +283,8 @@ const Login = () => {
                 onClick={() => setIsRegister(false)}
                 className={`flex-1 py-2 text-sm sm:text-base ${
                   !isRegister
-                    ? "bg-[#00CDE5] text-white"
-                    : "border border-[#00CDE5] text-[#00CDE5]"
+                    ? "bg-[#33315B] text-white"
+                    : "border border-[#33315B] text-[#33315B]"
                 } rounded-l-lg`}
               >
                 Log In
@@ -293,8 +293,8 @@ const Login = () => {
                 onClick={() => setIsRegister(true)}
                 className={`flex-1 py-2 text-sm sm:text-base ${
                   isRegister
-                    ? "bg-[#00CDE5] text-white"
-                    : "border border-[#00CDE5] text-[#00CDE5]"
+                    ? "bg-[#33315B] text-white"
+                    : "border border-[#33315B] text-[#33315B]"
                 } rounded-r-lg`}
               >
                 Register
@@ -315,7 +315,7 @@ const Login = () => {
                   type="email"
                   id="email"
                   placeholder="Enter your email"
-                  className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#00CDE5]"
+                  className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#33315B]"
                 />
               </div>
 
@@ -332,7 +332,7 @@ const Login = () => {
                     type="tel"
                     id="mobile"
                     placeholder="Enter your mobile number"
-                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#00CDE5]"
+                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#33315B]"
                   />
                 </div>
               )}
@@ -350,7 +350,7 @@ const Login = () => {
                     type="password"
                     id="password"
                     placeholder="Enter your password"
-                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#00CDE5]"
+                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#33315B]"
                   />
                   <span className="absolute inset-y-0 right-4 flex items-center text-gray-500 cursor-pointer">
                     👁️
@@ -364,11 +364,11 @@ const Login = () => {
                   <label className="inline-flex items-center">
                     <input
                       type="checkbox"
-                      className="text-[#00CDE5] border-gray-300 rounded focus:ring-[#00CDE5]"
+                      className="text-[#33315B] border-gray-300 rounded focus:ring-[#33315B]"
                     />
                     <span className="ml-2 text-gray-600">Remember Me</span>
                   </label>
-                  <a href="#" className="text-[#00CDE5] hover:underline">
+                  <a href="#" className="text-[#33315B] hover:underline">
                     Forgot Password?
                   </a>
                 </div>
@@ -412,7 +412,7 @@ const Login = () => {
                 Don't Have An Account?{" "}
                 <button
                   onClick={() => setIsRegister(true)}
-                  className="text-[#00CDE5] hover:underline"
+                  className="text-[#33315B] hover:underline"
                 >
                   Register
                 </button>

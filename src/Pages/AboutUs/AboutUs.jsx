@@ -101,7 +101,7 @@ const AboutUs = () => {
           transition={{ duration: 0.8, ease: "easeOut" }} // Duration and easing for smooth transition
         >
           {/* Header */}
-          <p className="text-[#00CDE5] text-sm font-semibold mb-3 tracking-wide">
+          <p className="text-[#363674] text-sm font-semibold mb-3 tracking-wide">
             WELCOME TO BESTLOANS
           </p>
           <h2 className="text-4xl font-bold text-gray-800 leading-snug mb-4">
@@ -118,25 +118,25 @@ const AboutUs = () => {
           {/* Bullet Points */}
           <div className="grid grid-cols-2 gap-4 text-gray-700 text-base mb-6">
             <div className="flex items-center gap-2">
-              <span className="text-[#00CDE5]">
+              <span className="text-[#363674]">
                 <CircleCheckBig />
               </span>
               Quick Loan Process
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#00CDE5]">
+              <span className="text-[#363674]">
                 <CircleCheckBig />
               </span>
               Small Business Loan
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#00CDE5]">
+              <span className="text-[#363674]">
                 <CircleCheckBig />
               </span>
               Very Low Rates
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#00CDE5]">
+              <span className="text-[#363674]">
                 <CircleCheckBig />
               </span>
               Studying Abroad Loan
@@ -233,8 +233,8 @@ const AboutUs = () => {
                 {item.title}
               </h3>
               <p className="text-gray-600 text-sm flex-grow">{item.text}</p>
-              <div className="absolute bottom-0 left-0 right-0 border-b-4 border-cyan-500"></div>
-            </motion.div>
+              <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347]"></div>
+              </motion.div>
           ))}
         </div>
       </div>

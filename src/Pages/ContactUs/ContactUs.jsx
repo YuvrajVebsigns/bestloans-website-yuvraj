@@ -243,7 +243,7 @@ const ContactUs = () => {
           {/* Left Section */}
           <div className="relative">
             <motion.img
-              src="/assets/ContactUs/Money.jpg"
+              src="/assets/ContactUs/Contact.jpg"
               alt="Money Handling"
               className="w-full "
               initial={{ opacity: 0, x: -100 }}
@@ -251,13 +251,13 @@ const ContactUs = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
             <motion.div
-              className="absolute bottom-5 sm:bottom-10 left-5 sm:left-10 bg-white p-4 sm:p-6 border-l-4 border-cyan-500"
+              className="absolute bottom-5 sm:bottom-10 left-5 sm:left-10 bg-white p-4 sm:p-6 border-l-4 border-[#33315B]"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               <div className="mb-4">
-                <p className="text-cyan-500 font-semibold">Mailing Address</p>
+                <p className="text-[#33315B] font-semibold">Mailing Address</p>
                 <p className="text-gray-700 text-sm">
                   Office No. 8 & 10, Fourth Floor, Business Square, <br />{" "}
                   Baner-Pashan Link Road Opposite Fortune Square, <br /> Baner,
@@ -265,11 +265,11 @@ const ContactUs = () => {
                 </p>
               </div>
               <div className="mb-4">
-                <p className="text-cyan-500 font-semibold">Quick Contact</p>
+                <p className="text-[#33315B] font-semibold">Quick Contact</p>
                 <p className="text-gray-700 text-sm">(+91) 9960718224</p>
               </div>
               <div>
-                <p className="text-cyan-500 font-semibold">Support Email</p>
+                <p className="text-[#33315B] font-semibold">Support Email</p>
                 <p className="text-gray-700 text-sm">
                   faceless.loans1@gmail.com
                 </p>

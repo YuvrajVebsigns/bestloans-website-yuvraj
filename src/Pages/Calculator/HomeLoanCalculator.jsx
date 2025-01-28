@@ -386,7 +386,7 @@ const HomeLoanCalculator = () => {
               backgroundPosition: "center",
             }}
           >
-            <div className="absolute inset-0 bg-[#00CDE5] opacity-70 z-0"></div>
+            <div className="absolute inset-0 bg-[#33315B] opacity-70 z-0"></div>
             <div className="relative z-10 flex justify-center items-center min-h-full">
               <div
                 className="bg-white p-8 opacity-100 w-full md:w-[500px] text-black flex flex-col justify-between"
@@ -408,7 +408,7 @@ const HomeLoanCalculator = () => {
                       value="justMe"
                       checked={applicantType === "justMe"}
                       onChange={(e) => setApplicantType(e.target.value)}
-                      className="w-5 h-5 appearance-none border-2 border-[#00CDE5] rounded-full checked:bg-[#00CDE5] checked:border-[#00CDE5] cursor-pointer"
+                      className="w-5 h-5 appearance-none border-2 border-[#33315B] rounded-full checked:bg-[#33315B] checked:border-[#33315B] cursor-pointer"
                     />
                     <span className="text-lg font-medium">Just Me</span>
                   </label>
@@ -419,7 +419,7 @@ const HomeLoanCalculator = () => {
                       value="meAndCoApplicant"
                       checked={applicantType === "meAndCoApplicant"}
                       onChange={(e) => setApplicantType(e.target.value)}
-                      className="w-5 h-5 appearance-none border-2 border-[#00CDE5] rounded-full checked:bg-[#00CDE5] checked:border-[#00CDE5] cursor-pointer"
+                      className="w-5 h-5 appearance-none border-2 border-[#33315B] rounded-full checked:bg-[#33315B] checked:border-[#33315B] cursor-pointer"
                     />
                     <span className="text-lg font-medium">
                       Me & Co-Applicant
@@ -540,7 +540,7 @@ const HomeLoanCalculator = () => {
                     onChange={(e) => setLoanTerm(Number(e.target.value))}
                     className="w-full mt-2 h-[5px] appearance-none"
                     style={{
-                      background: `linear-gradient(to right, #00CDE5 ${
+                      background: `linear-gradient(to right, #33315B ${
                         ((loanTerm - 1) / 24) * 100
                       }%, #e0e0e0 0%)`,
                     }}
@@ -563,7 +563,7 @@ const HomeLoanCalculator = () => {
                     onChange={(e) => setInterestRate(Number(e.target.value))}
                     className="w-full mt-2 h-[5px] appearance-none"
                     style={{
-                      background: `linear-gradient(to right, #00CDE5 ${
+                      background: `linear-gradient(to right, #33315B ${
                         ((interestRate - 1) / 99) * 100
                       }%, #e0e0e0 0%)`,
                     }}
@@ -587,7 +587,7 @@ const HomeLoanCalculator = () => {
                 {/* Calculate Button */}
                 <button
                   onClick={calculateLoanEligibility}
-                  className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-full flex items-center justify-center space-x-2"
+                  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-6 py-2 font-semibold hover:opacity-90 transition-all duration-300 h-[55px] w-full flex items-center justify-center space-x-2"
                 >
                   <span className="text-[14px] uppercase mr-5">Calculate</span>
                   <span className="font-extralight opacity-50">|</span>

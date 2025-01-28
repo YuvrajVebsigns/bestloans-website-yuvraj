@@ -143,14 +143,14 @@ const ApplyLoanBanner = () => {
             }}
           >
             {/* Overlay Color Layer */}
-            <div className="absolute inset-0 bg-[#00CDE5] opacity-60"></div>
+            <div className="absolute inset-0 bg-[#33315B] opacity-60"></div>
           </div>
 
           {/* Apply Button on Top (Mobile Adjustments) */}
           <div className="absolute top-1/2 right-4 sm:right-8 transform -translate-y-1/2 z-30 flex sm:block">
             <button
               onClick={() => navigate("/apply-loan")}
-              className="bg-white gap-[4px] text-[#00c3e3] px-4 sm:px-6 py-2 font-semibold hover:bg-[#00c3e3] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
+              className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
             >
               <span className="text-[12px] sm:text-[14px]">APPLY FOR LOAN</span>
               <span className="font-extralight opacity-50">|</span>

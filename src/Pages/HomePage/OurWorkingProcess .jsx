@@ -186,7 +186,7 @@ const OurWorkingProcess = () => {
               transition={{ delay: index * 0.3 }} // Sequential delay based on index
             >
               {/* Step Number */}
-              <span className="text-sm font-bold text-white bg-[#00CDE5] px-3 py-1 rounded-full absolute top-10 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              <span className="text-sm font-bold text-white bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] px-3 py-1 rounded-full absolute top-10 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
                 {step.step}
               </span>
               {/* Image */}
@@ -202,12 +202,30 @@ const OurWorkingProcess = () => {
                   className="relative z-0 left-[70px] md:left-0 lg:left-6"
                   dangerouslySetInnerHTML={{
                     __html: `
-                      <svg width="242" height="67" viewBox="0 0 242 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M239.497 33.8939L207.961 65.4318H4L35.5698 33.8939L4 2.35596H207.961L239.497 33.8939Z" stroke="#00CDE5" stroke-width="3"/>
-                      </svg>
-                    `,
+      <svg width="242" height="67" viewBox="0 0 242 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#BA8F40" />
+            <stop offset="50%" stop-color="#F4DA99" />
+            <stop offset="100%" stop-color="#C69347" />
+          </linearGradient>
+        </defs>
+        <path d="M239.497 33.8939L207.961 65.4318H4L35.5698 33.8939L4 2.35596H207.961L239.497 33.8939Z" stroke="url(#goldGradient)" stroke-width="3"/>
+      </svg>
+    `,
                   }}
                 />
+                {/* <div
+                  className="relative z-0 left-[70px] md:left-0 lg:left-6"
+                  dangerouslySetInnerHTML={{
+                    __html: `
+      <svg width="242" height="67" viewBox="0 0 242 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M239.497 33.8939L207.961 65.4318H4L35.5698 33.8939L4 2.35596H207.961L239.497 33.8939Z" stroke="#33315B" stroke-width="3"/>
+      </svg>
+    `,
+                  }}
+                /> */}
+
                 <div
                   className="absolute left-1/2 -translate-x-1/2 top-[20px] z-0 opacity-30"
                   dangerouslySetInnerHTML={{
@@ -234,4 +252,3 @@ const OurWorkingProcess = () => {
 };
 
 export default OurWorkingProcess;
-
