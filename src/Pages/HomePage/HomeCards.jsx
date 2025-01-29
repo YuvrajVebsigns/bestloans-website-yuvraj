@@ -129,6 +129,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 // Data for cards
 const cards = [
@@ -137,30 +138,39 @@ const cards = [
     title: "Digital Process",
     desc: "Apply for a home loan from the comfort of your home with our paperless, end-to-end digital process.",
     image: "/assets/HomePage/DigitalProcess.jpg",
+    url: "/digital-process",
   },
   {
     id: 2,
     title: "Low Interest Rates",
     image: "/assets/HomePage/LowIR.jpg",
+    url: "/low-interest-rates",
   },
   {
     id: 3,
     title: "Instant Approval",
     image: "/assets/HomePage/Instant.jpg",
+    url: "/instant-approval",
   },
   {
     id: 4,
     title: "Personalized Guidance",
     image: "/assets/HomePage/Guide.jpg",
+    url: "/personalized-guidance",
   },
   {
     id: 5,
     title: "Flexible Repayment Plans",
     image: "/assets/HomePage/Flexible.jpg",
+    url: "/flexible-repayment-plans",
   },
 ];
 
+
 const HomeCards = () => {
+
+    const navigate = useNavigate(); // React Router
+
   // Animation Variants
   const containerVariants = {
     hidden: { opacity: 0, x: -50 },
@@ -239,73 +249,77 @@ const HomeCards = () => {
           viewport={{ once: true, amount: 0.8 }} // Trigger when 80% of the element is in view
         >
           <div className="max-w-7xl mx-auto">
-            {/* Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* First Row: Two Cards */}
-              <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
-                  {cards.slice(0, 2).map((card, index) => (
-                    <motion.div
-                      key={card.id}
-                      className="overflow-hidden bg-white justify-center"
-                      variants={cardVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 1 }} // Trigger when fully visible
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* First Row: Two Cards */}
+        <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
+            {cards.slice(0, 2).map((card) => (
+              <motion.div
+                key={card.id}
+                className="overflow-hidden bg-white justify-center"
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 1 }} // Trigger when fully visible
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-[550px] h-[350px] sm:h-[250px] object-cover"
+                />
+                <div className="p-5">
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-lg font-semibold mb-3">{card.title}</h3>
+                    <button
+                      className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300"
+                      // onClick={() => router.push(card.url)} // Next.js navigation
+                      onClick={() => navigate(card.url)} // React Router navigation
                     >
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="w-[550px] h-[350px] sm:h-[250px] object-cover"
-                      />
-                      <div className="p-5">
-                        <div className="flex justify-between items-center">
-                          <h3 className="text-lg font-semibold mb-3">
-                            {card.title}
-                          </h3>
-                          <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
-                            <ChevronRight />
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
+                      <ChevronRight />
+                    </button>
+                  </div>
                 </div>
-              </div>
-
-              {/* Second Row: Three Cards */}
-              <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-                  {cards.slice(2).map((card, index) => (
-                    <motion.div
-                      key={card.id}
-                      className="overflow-hidden bg-white justify-center"
-                      variants={cardVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 1 }} // Trigger when fully visible
-                    >
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="w-full h-[200px] sm:h-[250px] object-cover"
-                      />
-                      <div className="p-5">
-                        <div className="flex justify-between items-center">
-                          <h3 className="text-lg font-semibold mb-3">
-                            {card.title}
-                          </h3>
-                          <button className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300">
-                            <ChevronRight />
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
+              </motion.div>
+            ))}
           </div>
+        </div>
+
+        {/* Second Row: Three Cards */}
+        <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+            {cards.slice(2).map((card) => (
+              <motion.div
+                key={card.id}
+                className="overflow-hidden bg-white justify-center"
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 1 }} // Trigger when fully visible
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-full h-[200px] sm:h-[250px] object-cover"
+                />
+                <div className="p-5">
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-lg font-semibold mb-3">{card.title}</h3>
+                    <button
+                      className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300"
+                      // onClick={() => router.push(card.url)} // Next.js navigation
+                      onClick={() => navigate(card.url)} // React Router navigation
+                    >
+                      <ChevronRight />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
         </motion.div>
       </motion.div>
     </motion.div>

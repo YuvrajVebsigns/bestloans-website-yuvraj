@@ -217,9 +217,55 @@
 import React, { useState } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
+import { authenticateApplicant } from "../../api/api";
+import { toast } from "react-toastify"; // Import toast
 
 const Login = () => {
   const [isRegister, setIsRegister] = useState(false); // State for tab toggle
+  const [formData, setFormData] = useState({
+    applicant_email: "",
+    applicant_mobile: "",
+    applicant_isd_code: "+91",
+    password: "",
+  });
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const requestData = {
+      ...formData,
+      isd_code: "+91", // Ensure it's included in the request data
+    };
+
+    try {
+      // Call authenticateApplicant function for the sign-up API
+      const response = await authenticateApplicant(
+        requestData,
+        "/applicant/auth/sign_up",
+        "post"
+      );
+
+      console.log("Response Data:", response); // Log the response for debugging
+
+      // Access the correct fields inside response.data
+      if (response.data.success) {
+        toast.success("Sign-up successful!");
+      } else {
+        toast.error(response.data.message || "Something went wrong.");
+      }
+    } catch (error) {
+      console.error("Error:", error); // Log the error for debugging
+      toast.error("Error connecting to server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="font-montserrat">
@@ -302,7 +348,7 @@ const Login = () => {
             </div>
 
             {/* Form */}
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleSubmit}>
               {/* Email Input */}
               <div>
                 <label
@@ -313,9 +359,12 @@ const Login = () => {
                 </label>
                 <input
                   type="email"
-                  id="email"
+                  name="applicant_email"
+                  value={formData.applicant_email}
+                  onChange={handleChange}
                   placeholder="Enter your email"
                   className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#33315B]"
+                  required
                 />
               </div>
 
@@ -330,9 +379,12 @@ const Login = () => {
                   </label>
                   <input
                     type="tel"
-                    id="mobile"
+                    name="applicant_mobile"
+                    value={formData.applicant_mobile}
+                    onChange={handleChange}
                     placeholder="Enter your mobile number"
                     className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#33315B]"
+                    required
                   />
                 </div>
               )}
@@ -348,10 +400,14 @@ const Login = () => {
                 <div className="relative">
                   <input
                     type="password"
-                    id="password"
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
                     placeholder="Enter your password"
                     className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#33315B]"
+                    required
                   />
+
                   <span className="absolute inset-y-0 right-4 flex items-center text-gray-500 cursor-pointer">
                     👁️
                   </span>
@@ -377,9 +433,10 @@ const Login = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white py-2  text-lg hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition-all duration-300 shadow-lg hover:shadow-xl"
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white py-2 text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
               >
-                {isRegister ? "Register" : "Log In"}
+                {loading ? "Processing..." : isRegister ? "Register" : "Log In"}
               </button>
             </form>
 

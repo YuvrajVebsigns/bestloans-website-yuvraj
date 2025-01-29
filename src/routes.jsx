@@ -32,6 +32,11 @@ import AboutUs from "./Pages/AboutUs/AboutUs";
 import ContactUs from "./Pages/ContactUs/ContactUs";
 import Loader from "./Components/Loader"; // Import the Loader component
 import Login from "./Pages/Login and Register/Login";
+import DigitalService from "./Pages/ServicesPages/DigitalService";
+import LowInterestRates from "./Pages/ServicesPages/LowInterestRates";
+import InstantApproval from "./Pages/ServicesPages/InstantApproval";
+import PersonalizedGuidance from "./Pages/ServicesPages/PersonalizedGuidance";
+import FlexibleRepaymentPlans from "./Pages/ServicesPages/FlexibleRepaymentPlans";
 
 const AppRoutes = () => {
   const [loading, setLoading] = useState(false);
@@ -54,6 +59,11 @@ const AppRoutes = () => {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/digital-process" element={<DigitalService />} />
+        <Route path="/low-interest-rates" element={<LowInterestRates />} />
+        <Route path="/instant-approval" element={<InstantApproval />} />
+        <Route path="/personalized-guidance" element={<PersonalizedGuidance />} />
+        <Route path="/flexible-repayment-plans" element={<FlexibleRepaymentPlans />} />
       </Routes>
     </>
   );

@@ -1,0 +1,260 @@
+import React, { useState } from "react";
+import Footer from "../../Components/Footer";
+import Header from "../../Components/Header";
+import { ChevronsRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion"; // Import motion
+
+const FlexibleRepaymentPlans = () => {
+  const [selectedService, setSelectedService] = useState(
+    "Flexible Repayment Plans"
+  );
+  const navigate = useNavigate(); // Initialize useNavigate hook
+
+  const services = [
+    {
+      name: "Digital Process",
+      path: "/digital-process",
+    },
+    {
+      name: "Low Interest Rates",
+      path: "/low-interest-rates",
+    },
+    {
+      name: "Instant Approval",
+      path: "/instant-approval",
+    },
+    {
+      name: "Personalized Guidance",
+      path: "/personalized-guidance",
+    },
+    {
+      name: "Flexible Repayment Plans",
+      path: "/flexible-repayment-plans",
+    },
+  ];
+
+  const features = [
+    "Instant Business Growth",
+    "24/7 Quality Service",
+    "Easy Customer Service",
+    "Quality Cost Service",
+  ];
+  const leftSectionVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 100, damping: 20, delay: 0.3 },
+    },
+  };
+
+  return (
+    <div>
+      <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
+
+      {/* Hero Section */}
+      <div
+        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+        style={{
+          backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
+        }}
+      >
+        <div className="absolute inset-0 bg-[#1B1B3A] bg-opacity-50"></div>
+        <div className="relative z-10 text-center text-white">
+          <h1 className="text-3xl sm:text-5xl font-bold mb-3">
+            Flexible Repayment Plans
+          </h1>
+          <p className="text-sm sm:text-base font-semibold">
+            <span className="text-gray-300">Home</span> &gt;&nbsp;
+            <span className="text-gray-300">Services</span> &gt;&nbsp;
+            <span className="text-[#00CDE5]">Flexible Repayment Plans</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Main Section */}
+      <div className="flex flex-row bg-white min-h-screen font-montserrat">
+        {/* Left Section */}
+        <div className="p-8 ml-16">
+          <div className="w-[300px]  bg-gray-100 ">
+            <ul className="divide-y divide-gray-200">
+              {services.map((service) => (
+                <li
+                  key={service.name}
+                  className={`p-4 cursor-pointer ${
+                    selectedService === service.name
+                      ? "bg-[#33315B] text-white font-bold"
+                      : "text-gray-800"
+                  } hover:bg-[#33315B] hover:text-white`}
+                  onClick={() => {
+                    setSelectedService(service.name);
+                    navigate(service.path); // Navigate to the selected service path
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <span>{service.name}</span>
+                    <span>
+                      <ChevronsRight className="w-5 h-5 " />
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src="/assets/Services/DigitalCall.jpg"
+            alt="Image for left"
+            className="h-[200px] my-7"
+          />
+          {/* Input Left side */}
+
+          <div className="bg-gray-100 w-full max-w-[1100px] p-6 mb-10">
+            <h2 className="text-xl font-bold text-gray-800 mb-4">
+              Book an Appointment
+            </h2>
+            <div className="border mb-10"></div>
+            <form className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+              {/* House No/Name */}
+              <div className="col-span-1">
+                <input
+                  id="Name"
+                  type="text"
+                  placeholder="Name"
+                  className="w-full bg-white text-gray-700 h-[50px] px-4"
+                />
+              </div>
+
+              {/* City */}
+              <div className="col-span-1">
+                <input
+                  id="Email"
+                  type="email"
+                  placeholder="Email"
+                  className="w-full bg-white text-gray-700 h-[50px] px-4"
+                />
+              </div>
+
+              {/* Pin Code */}
+              <div className="col-span-1">
+                <input
+                  id="mobile"
+                  type="number"
+                  placeholder="Mobile Number"
+                  className="w-full bg-white text-gray-700 h-[50px] px-4"
+                />
+              </div>
+            </form>
+            <div className="flex justify-start w-full max-w-[1100px] mt-5">
+              <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-gradient-to-r h-[45px] w-[185px] flex items-center justify-start space-x-2 transition-all duration-300">
+                <span className="text-[12px] uppercase">Submit Now</span>
+                <span className="font-extralight opacity-50">|</span>
+                <ChevronsRight className="w-5 h-5 text-white" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Section */}
+        <div className="flex-1 p-8 space-y-6 mr-16">
+          {/* Service Description */}
+          <div className="bg-white p-6 ">
+            <img
+              src="/assets/Services/InstantApproval.jpg" // Replace with actual image URL
+              alt="Loan Service"
+              className="w-full h-96 object-cover"
+            />
+            <h2 className="text-4xl font-bold mt-4">{selectedService}</h2>
+            <p className="mt-2 text-gray-600">
+              {" "}
+              Our flexible repayment plans are designed to fit your financial
+              situation, making it easier for you to manage your home loan. With
+              a variety of options for repayment terms, interest rates, and
+              payment frequencies, you can choose the plan that best suits your
+              budget and lifestyle. Whether you prefer lower monthly payments,
+              early repayment options, or a customized schedule, we offer the
+              flexibility you need to stay in control of your finances. Our goal
+              is to make homeownership more accessible by giving you the
+              flexibility to repay on your terms.{" "}
+            </p>
+            <div className="bg-[#F9F9F9] p-4 sm:p-5 mt-10">
+              <div className="relative text-white bg-white h-auto sm:h-44 flex flex-col sm:flex-row items-center justify-center  font-montserrat z-10">
+                {/* Left Section (Mobile Adjustments) */}
+                <motion.div
+                  className="w-full sm:w-1/2 p-4 sm:p-10 bg-white z-10 text-center sm:text-left"
+                  variants={leftSectionVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.8 }} // Trigger animation when 80% of the element is in view
+                >
+                  <p className="text-cyan-300 font-semibold text-xs sm:text-sm tracking-wide">
+                    GET A QUICK LOAN
+                  </p>
+                  <h1 className="text-xl sm:text-3xl font-bold text-[#2E2C54] sm:text-left">
+                    Get A Home Loan Quickly
+                  </h1>
+                </motion.div>
+
+                {/* Diagonal Divider (Only for Desktop) */}
+                <div
+                  className="hidden  sm:block absolute inset-0 z-20"
+                  style={{
+                    clipPath:
+                      "polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%)",
+                  }}
+                ></div>
+
+                {/* Right Section */}
+                <div className="w-full sm:w-1/2 h-full relative flex flex-col items-center sm:items-start">
+                  {/* Background Image Layer */}
+                  <div
+                    className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
+                    style={{
+                      backgroundImage: 'url("/assets/HomePage/LoanBanner.jpg")',
+                    }}
+                  >
+                    {/* Overlay Color Layer */}
+                    <div className="absolute inset-0 bg-[#33315B] opacity-60"></div>
+                  </div>
+
+                  {/* Apply Button on Top (Mobile Adjustments) */}
+                  <div className="absolute top-1/2 right-4 sm:right-8 transform -translate-y-1/2 z-30 flex sm:block">
+                    <button
+                      onClick={() => navigate("/apply-loan")}
+                      className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
+                    >
+                      <span className="text-[12px] sm:text-[14px]">
+                        APPLY FOR LOAN
+                      </span>
+                      <span className="font-extralight opacity-50">|</span>
+                      <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </button>
+                  </div>
+                </div>
+
+                <style>
+                  {`
+    @keyframes left-right {
+      0% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(20px);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+  `}
+                </style>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+};
+
+export default FlexibleRepaymentPlans;
