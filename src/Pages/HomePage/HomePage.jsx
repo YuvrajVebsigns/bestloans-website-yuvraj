@@ -125,6 +125,8 @@ import Testimonial from "./Testimonial";
 import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 import BanksSlider from "../../Components/BanksSlider";
 import ComparisonCharts from "./ComparisionCharts";
+import CreditReport from "./CreditReport";
+import BLBlogSection from "./BLBlogSection";
 
 const HomePage = () => {
   const [currentText, setCurrentText] = useState(0);
@@ -219,7 +221,7 @@ const HomePage = () => {
   return (
     <div className="font-montserrat">
       <Header />
-      <div className="relative h-[110vh]">
+      <div className="relative h-[110vh] mt-[175px]">
         <video
           autoPlay
           loop
@@ -231,8 +233,8 @@ const HomePage = () => {
         <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-[-1]" />
 
         <div className="relative z-10 mt-[-50px] text-white flex flex-col justify-center items-center h-full">
-          <div className="text-center mt-16">
-            <p className="mt-4 text-sm sm:text-base md:text-lg">
+          <div className="text-center">
+            <p className=" text-sm sm:text-base md:text-lg">
               Best Loans For{" "}
               <span className="text-blue-400">Bright Futures</span>
             </p>
@@ -262,14 +264,16 @@ const HomePage = () => {
         </div>
       </div>
       <WelcomePage />
+      <CreditReport/>
       <HomeBanner />
       <HomeCards />
+      <BLBlogSection/>
       <OurWorkingProcess />
       <WhyChooseBL />
       <Testimonial />
       <ApplyLoanBanner />
-      <BanksSlider />
       <ComparisonCharts />
+      <BanksSlider />
       <Footer />
     </div>
   );

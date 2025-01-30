@@ -17,15 +17,13 @@ import { ToastContainer, toast } from "react-toastify"; // Import Toastify compo
 import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 
 function App() {
-  // Example toast notification on app load
-  // toast.success("Welcome to the app!");
-
   return (
-    <Router>
+    <div>
       <AppRoutes />
       <ToastContainer /> {/* Add the ToastContainer component to display the toasts */}
-    </Router>
+    </div>
   );
 }
 
 export default App;
+
