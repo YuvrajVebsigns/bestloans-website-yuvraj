@@ -35,12 +35,14 @@ const BLBlogSection = () => {
             The Best Loans Blog/News Letters
           </h2>
           <p className="text-gray-700 mb-6">
-            Your trusted roadmap for everything finance. Read expert articles on
-            money management, investments, budgeting, tax, and more.
+            {" "}
+            Explore expert insights on home loans, mortgage tips, interest
+            rates, and financial planning. Stay informed with Best Loans’
+            blog—your guide to smart home financing.{" "}
           </p>
 
           <motion.button
-            onClick={() => navigate("/apply-loan")}
+            onClick={() => navigate("/blogs")}
             className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[200px] flex items-center justify-center space-x-2"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}

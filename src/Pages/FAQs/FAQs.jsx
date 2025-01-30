@@ -97,7 +97,7 @@
 //       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 //       {/* Hero Section */}
 //       <div
-//         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+//         className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
 //         style={{
 //           backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
 //         }}
@@ -112,7 +112,7 @@
 //         </div>
 //       </div>
 //       {/* Main Content */}
-//       <div className="font-montserrat">
+//       <div className="font-helvetica">
 //         {/* Search Section */}
 //         <motion.div
 //           className="min-h-96 bg-white flex flex-col items-center justify-center px-4 py-8"
@@ -326,10 +326,10 @@ const FAQs = () => {
 
   return (
     <div>
-      <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
+      {/* <Header style={{ backgroundColor: "#ffffff", color: "black" }} /> */}
       {/* Hero Section */}
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
@@ -342,9 +342,9 @@ const FAQs = () => {
             <span className="text-[#00CDE5]">Our FAQ's</span>
           </p>
         </div>
-      </div>
+      </div> */}
       {/* Main Content */}
-      <div className="font-montserrat">
+      <div className="font-helvetica ">
         {/* Search Section */}
         <motion.div
           className="min-h-96 bg-white flex flex-col items-center justify-center px-4 py-8"
@@ -452,7 +452,7 @@ const FAQs = () => {
           </div>
         </motion.div>
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

@@ -63,7 +63,7 @@
 //   };
 
 //   return (
-//     <div className="bg-white py-8 px-4 md:px-8 font-montserrat">
+//     <div className="bg-white py-8 px-4 md:px-8 font-helvetica">
 //       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
 //         {/* Left Section - Image */}
 //         <div className="pl-8 flex justify-center items-center">
@@ -345,16 +345,16 @@ const HomeLoanCalculator = () => {
     <div>
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`, // Replace with your actual background image URL
         }}
       >
-        {/* Overlay */}
+       
         <div className="absolute inset-0 bg-[#1B1B3A] bg-opacity-50"></div>
 
-        {/* Content */}
+        
         <div className="relative z-10 text-center text-white">
           <h1 className="text-5xl font-bold mb-3">Home Loan Calculator</h1>
           <p className="text-base font-semibold">
@@ -362,8 +362,8 @@ const HomeLoanCalculator = () => {
             <span className="text-[#00CDE5]">Home Loan Calculator</span>
           </p>
         </div>
-      </div>
-      <div className="bg-white py-8 px-4 md:px-8 font-montserrat ">
+      </div> */}
+      <div className="bg-white py-8 px-4 md:px-8 font-helvetica mt-32">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
           {/* Left Section - Image */}
           <div className="pl-8 flex justify-center items-center mb-6 md:mb-0">

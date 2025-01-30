@@ -14,7 +14,7 @@ const CreditReport = () => {
           <img
             src="/assets/HomePage/CreditImage.gif" // Replace with the actual path to the left-side image
             alt="Credit Report App Screenshot"
-            className="w-3/4 md:w-full mb-[-40px]"
+            className="w-3/4  md:w-[500px] mb-[-40px]"
           />
         </div>
 

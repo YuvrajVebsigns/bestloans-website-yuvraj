@@ -94,12 +94,12 @@ const ApplyLoan = () => {
   };
 
   return (
-    <div className="font-montserrat">
+    <div className="font-helvetica">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
         }}
@@ -112,10 +112,10 @@ const ApplyLoan = () => {
             <span className="text-[#00CDE5]">Apply Loan</span>
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Content */}
-      <div className="flex flex-col justify-center items-center min-h-screen bg-white">
+      <div className="flex flex-col justify-center items-center min-h-screen mt-32 bg-white">
         {/* Loan Details Section */}
         <div className="bg-gray-100 w-full max-w-[1100px] p-6 mt-10 mb-8">
           <h2 className="text-4xl font-semibold text-gray-800 mb-4">

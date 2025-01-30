@@ -157,8 +157,8 @@ const LowInterestRates = () => {
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
@@ -174,10 +174,10 @@ const LowInterestRates = () => {
             <span className="text-[#00CDE5]">Low Interest Rates</span>
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Section */}
-      <div className="flex flex-row bg-white min-h-screen font-montserrat">
+      <div className="flex flex-row mt-32 bg-white min-h-screen font-helvetica">
         {/* Left Section */}
         <motion.div
           ref={sectionRef}
@@ -317,7 +317,7 @@ const LowInterestRates = () => {
               className="bg-[#F9F9F9] p-4 sm:p-5 mt-10"
               variants={textVariants}
             >
-              <div className="relative text-white bg-white h-auto sm:h-44 flex flex-col sm:flex-row items-center justify-center font-montserrat z-10">
+              <div className="relative text-white bg-white h-auto sm:h-44 flex flex-col sm:flex-row items-center justify-center font-helvetica z-10">
                 {/* Left Section (Text) */}
                 <motion.div
                   className="w-full sm:w-1/2 p-4 sm:p-10 bg-white z-10 text-center sm:text-left"
@@ -373,7 +373,7 @@ const LowInterestRates = () => {
       </div>
       
       {/* Calculator Section */}
-      <div className="bg-white py-8 px-4 md:px-8 font-montserrat ">
+      <div className="bg-white py-8 px-4 md:px-8 font-helvetica ">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
           {/* Left Section - Image */}
           <div className="pl-8 flex justify-center items-center mb-6 md:mb-0">

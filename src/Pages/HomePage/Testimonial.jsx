@@ -164,34 +164,34 @@ const Testimonial = () => {
   const testimonials = [
     {
       id: 1,
-      name: "Kenneth S. Fisher",
-      title: "Marketing Manager",
-      text: "Posuere luctus orci. Donec vitae mattis quam, vitae tempor arcu. Aenean non odio porttitor, convallis erat sit amet. Being a survivor now, I realized I was not educated.",
-      image: "/assets/HomePage/Profile.jpg",
+      name: "Neha Kapoor",
+      title: "Homeowner",
+      text: "Best Loans made my home-buying process seamless with great rates and excellent support!",
+      image: "/assets/HomePage/Test1.jpg",
       rating: 5,
     },
     {
       id: 2,
-      name: "Mike Hardson",
-      title: "Managing Director",
-      text: "Quick win code circle back around. So big picture, yet knowledge is power. What about scaling components to a global audience? Design thinking gain traction.",
-      image: "/assets/HomePage/Profile.jpg",
+      name: "Sneha Agarwal",
+      title: "Business Owner",
+      text: "Fast approval and expert guidance—Best Loans made securing my home loan effortless.",
+      image: "/assets/HomePage/Test2.jpg",
       rating: 5,
     },
     {
       id: 3,
-      name: "Sarah Johnson",
-      title: "Product Manager",
-      text: "Amazing service and incredible support! Easilon has completely changed the way we approach our projects and manage our workload.",
-      image: "/assets/HomePage/Profile.jpg",
+      name: "Ananya Iyer",
+      title: "First-Time Buyer",
+      text: "Best Loans simplified everything, making my first home purchase stress-free and easy.",
+      image: "/assets/HomePage/Test3.jpg",
       rating: 5,
     },
     {
       id: 4,
-      name: "David Brown",
-      title: "Software Engineer",
-      text: "The best service I have ever used. From the initial consultation to the final implementation, everything was seamless and professional.",
-      image: "/assets/HomePage/Profile.jpg",
+      name: "Vikram Singh",
+      title: "Real Estate Investor",
+      text: "Excellent service and quick financing—Best Loans helped grow my real estate portfolio.",
+      image: "/assets/HomePage/Test4.jpg",
       rating: 5,
     },
   ];
@@ -215,7 +215,7 @@ const Testimonial = () => {
   };
 
   return (
-    <div className="bg-white py-16 px-4 md:px-8 font-montserrat">
+    <div className="bg-white py-16 px-4 md:px-8 font-helvetica">
       <div className="max-w-7xl mx-auto text-center">
         <div className="flex items-center justify-between mt-4 mb-8 mx-4 md:mx-10">
           <button

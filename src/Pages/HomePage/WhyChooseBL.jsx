@@ -4,7 +4,7 @@
 // const WhyChooseBL = () => {
 //   return (
 //     <div
-//       className="bg-[#1B1B3A] text-white py-16 md:py-28 px-6 md:pl-16 relative h-auto md:h-[100vh] font-montserrat"
+//       className="bg-[#1B1B3A] text-white py-16 md:py-28 px-6 md:pl-16 relative h-auto md:h-[100vh] font-helvetica"
 //       style={{
 //         backgroundImage: 'url("/assets/HomePage/WhyChooseBG.png")',
 //         backgroundSize: "cover",
@@ -129,7 +129,7 @@ const WhyChooseBL = () => {
 
   return (
     <div
-      className="bg-[#1B1B3A] text-white py-16 md:py-28 px-6 md:pl-16 relative h-auto md:h-[100vh] font-montserrat"
+      className="bg-[#1B1B3A] text-white py-16 md:py-28 px-6 md:pl-16 relative h-auto md:h-[100vh] font-helvetica"
       style={{
         backgroundImage: 'url("/assets/HomePage/WhyChooseBG.png")',
         backgroundSize: "cover",

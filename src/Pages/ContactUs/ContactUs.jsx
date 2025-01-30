@@ -10,7 +10,7 @@
 
 //       {/* Hero Section */}
 //       <div
-//         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+//         className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
 //         style={{
 //           backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
 //         }}
@@ -28,7 +28,7 @@
 //       </div>
 
 //       {/* Main Content */}
-//       <div className="bg-white py-10 sm:py-16 px-6 sm:px-10 font-montserrat">
+//       <div className="bg-white py-10 sm:py-16 px-6 sm:px-10 font-helvetica">
 //         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 //           {/* Left Section */}
 //           <div className="relative">
@@ -219,8 +219,8 @@ const ContactUs = () => {
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
@@ -235,10 +235,10 @@ const ContactUs = () => {
             <span className="text-[#00CDE5]">Contact Us</span>
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Content */}
-      <div className="bg-white py-10 sm:py-16 px-6 sm:px-10 font-montserrat">
+      <div className="bg-white py-10 sm:py-16 px-6 sm:px-10 font-helvetica mt-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left Section */}
           <div className="relative">

@@ -67,6 +67,8 @@ export default {
     extend: {
       fontFamily: {
         montserrat: ["Montserrat", "sans-serif"], // Add Montserrat as a custom font
+        helvetica: ["IBM Plex Sans", "sans-serif"], // IBM Plex Sans as a custom font
+
       },
       animation: {
         slideDown: "slideDown 1s ease-out forwards",

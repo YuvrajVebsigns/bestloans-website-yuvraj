@@ -51,7 +51,7 @@
 //   const textColor = style?.color === "black" ? "black" : "white"; // Set the text color based on style prop
 
 //   return (
-//     <div className="font-montserrat">
+//     <div className="font-helvetica">
 //       <nav
 //         className={`fixed top-0 w-full z-50 flex items-center justify-between px-6 py-2 transition-all duration-300 ${
 //           scrolling ? "bg-[#2E2C54] shadow-md" : "bg-transparent"
@@ -371,7 +371,7 @@
 //   const textColor = style?.color === "black" ? "black" : "white"; // Set the text color based on style prop
 
 //   return (
-//     <div className="font-montserrat">
+//     <div className="font-helvetica">
 //       <nav
 //         className={`fixed top-0 w-full z-50 flex items-center justify-between px-6 py-2 transition-all duration-300 ${
 //           isScrolled ? "bg-[#2E2C54] shadow-md" : "bg-transparent"
@@ -660,7 +660,7 @@
 //   };
 
 //   return (
-//     <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-montserrat">
+//     <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-helvetica">
 //       {/* Top Section */}
 //       <div className="flex justify-end w-full ">
 //         <div className="bg-white text-[#33315B] py-2 mr-24 text-sm px-4 w-[1024px] gap-[20px] flex justify-center items-center rounded-b-lg">
@@ -879,7 +879,7 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-montserrat">
+    <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-helvetica">
       {/* Top Section */}
       <div className="flex justify-end w-full">
         <div className="bg-white text-[#33315B] py-2 mr-24 text-sm px-4 w-[1024px] gap-[30px]  justify-center items-center rounded-b-lg md:flex hidden">
@@ -893,18 +893,18 @@ const Header = () => {
               className="flex items-center space-x-1"
             >
               <EmailIcon />
-              <span>faceless.loans1@gmail.com</span>
+              <span>bestloans19@gmail.com</span>
             </a>
             <a href="tel:18002582225" className="flex items-center space-x-1">
               <CallIcon />
-              <span>+91 9960718224</span>
+              <span>+91 8976288431</span>
             </a>
             <a
-              href="https://wa.me/8595521769"
+              href="https://wa.me/+918976288431"
               className="flex items-center space-x-1"
             >
               <WhatsAppIcon />
-              <span>+91 9960718224</span>
+              <span>+91 8976288431</span>
             </a>
           </div>
           <div className="flex items-center space-x-4">
@@ -961,16 +961,16 @@ const Header = () => {
           <Link to="/about-us" className="hover:text-blue-700">
             About Us
           </Link>
-          <Link to="/faqs" className="hover:text-blue-700">
+          {/* <Link to="/faqs" className="hover:text-blue-700">
             FAQ's
-          </Link>
+          </Link> */}
           <Link to="/contact-us" className="hover:text-blue-700">
             Contact Us
           </Link>
           <Link to="/loan-calculator" className="hover:text-blue-700">
             Calculator
           </Link>
-          <Link to="/news-letters" className="hover:text-blue-700">
+          <Link to="/blogs" className="hover:text-blue-700">
             News Letters/Blogs
           </Link>
           <Link to="/login" className="hover:text-blue-700">

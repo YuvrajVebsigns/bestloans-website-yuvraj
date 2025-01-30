@@ -12,8 +12,8 @@ const AboutUs = () => {
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
@@ -26,10 +26,10 @@ const AboutUs = () => {
             <span className="text-[#00CDE5]">About Us</span>
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Content */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-8 bg-white px-24 py-14 font-montserrat">
+      <div className="flex flex-col md:flex-row mt-32 items-center justify-between gap-8 bg-white px-24 py-14 font-helvetica">
         {/* Left Section */}
         <div className="relative md:w-1/2">
           {/* Main Image */}
@@ -156,7 +156,7 @@ const AboutUs = () => {
       <HomeBanner />
       <div className="mb-10"></div>
       <WhyChooseBL />
-      <div className="bg-white px-10 py-16 font-montserrat">
+      <div className="bg-white px-10 py-16 font-helvetica">
         <div className="grid md:grid-cols-3 gap-8">
           {/* Left Section */}
           <div className="relative col-span-2">

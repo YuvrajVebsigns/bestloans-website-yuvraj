@@ -2,7 +2,7 @@
 
 // const Loader = () => {
 //   return (
-//     <div className="fixed inset-0 bg-[#2E2C54] font-montserrat flex flex-col items-center justify-center z-[1000]">
+//     <div className="fixed inset-0 bg-[#2E2C54] font-helvetica flex flex-col items-center justify-center z-[1000]">
 //       {/* Book Page-Turning Effect */}
 //       <div className="relative w-60 h-60">
 //         <img
@@ -40,7 +40,7 @@ const Loader = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-[#2E2C54] font-montserrat flex flex-col items-center justify-center z-[1000]">
+    <div className="fixed inset-0 bg-[#2E2C54] font-helvetica flex flex-col items-center justify-center z-[1000]">
       {/* Book Page-Turning Effect */}
       <div className="relative w-60 h-60">
         <img

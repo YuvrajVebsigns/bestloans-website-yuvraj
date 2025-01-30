@@ -4,7 +4,7 @@
 // const HomeBanner = () => {
 //   return (
 //     <div
-//       className="relative h-[183px] w-full bg-cover bg-center font-montserrat"
+//       className="relative h-[183px] w-full bg-cover bg-center font-helvetica"
 //       style={{ backgroundImage: "url('/assets/HomePage/BannerNew.png')" }}
 //     >
 //       {/* Overlay Text */}
@@ -136,7 +136,7 @@ const HomeBanner = () => {
 
   return (
     <div
-      className="relative h-[183px] w-full bg-cover bg-center font-montserrat"
+      className="relative h-[183px] w-full bg-cover bg-center font-helvetica"
       style={{ backgroundImage: "url('/assets/HomePage/BannerNew.png')" }}
       ref={ref}
     >

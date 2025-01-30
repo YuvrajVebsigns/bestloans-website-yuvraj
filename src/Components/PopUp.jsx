@@ -16,7 +16,7 @@ const LoanPopup = () => {
     <>
       {/* Popup */}
       {isOpen && (
-        <div className="fixed font-montserrat inset-0  bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
+        <div className="fixed font-helvetica inset-0  bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
           <div className="bg-white p-6 rounded-[20px] shadow-lg w-96 relative z-[10000]">
             {/* Close Button */}
             <button

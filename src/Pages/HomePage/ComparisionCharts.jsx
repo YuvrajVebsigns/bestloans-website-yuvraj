@@ -54,8 +54,8 @@ import React from "react";
 
 const ComparisonCharts = () => {
   return (
-    <div className="overflow-x-auto p-16">
-      <div className="flex justify-center items-center">
+    <div className="overflow-x-auto p-16 font-helvetica">
+      <div className="flex justify-center items-center ">
         <img
           src="/assets/HomePage/CreditScore.svg"
           alt="Credit Score"

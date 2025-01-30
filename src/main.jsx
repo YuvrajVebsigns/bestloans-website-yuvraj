@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")).render(
       {/* <Cursor /> */}
       <LoanPopup />
       <WhatsappButton
-        phoneNumber="918329005933" // Your WhatsApp number (with country code)
+        phoneNumber="918976288431" // Your WhatsApp number (with country code)
         message="Hello, I need help with your services." // Optional pre-filled message
       />
     </Router>

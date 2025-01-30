@@ -22,7 +22,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const WhatsappButton = ({
-  phoneNumber = "918329005933",
+  phoneNumber = "918976288431",
   message = "Hello, I need help with your services.",
 }) => {
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
@@ -43,28 +43,30 @@ const WhatsappButton = ({
 
       {/* Second WhatsApp Button with Tooltip */}
       <a
-        className="bg-[white] text-white  rounded-full shadow-lg flex items-center justify-center hover:bg-[#128C7E] transition duration-300 w-14 h-14 sm:w-16 sm:h-16"
+        className="bg-[white] text-black  rounded-full shadow-lg flex items-center justify-center hover:bg-[#c1b14e] transition duration-300 w-14 h-14 sm:w-16 sm:h-16"
         title="EMI Calculator" // Tooltip text when hovering
       >
         <Link to="/loan-calculator">
-          <img
+          {/* <img
             src="/assets/HomePage/CalcPopup.jpg"
             alt="EMI Calculator"
             className="w-full h-full object-cover rounded-full"
-          />
+          /> */}
+          <i class="fa-solid fa-calculator text-2xl sm:text-3xl"></i>
         </Link>
       </a>
 
       <a
-        className="bg-[white] text-black  rounded-full shadow-lg flex items-center justify-center hover:bg-[#128C7E] transition duration-300 w-14 h-14 sm:w-16 sm:h-16"
+        className="bg-[white] text-black  rounded-full shadow-lg flex items-center justify-center hover:bg-[#c1b14e] transition duration-300 w-14 h-14 sm:w-16 sm:h-16"
         title="Contact Us" // Tooltip text when hovering
       >
         <Link to="/contact-us">
-          <img
+          {/* <img
             src="/assets/HomePage/ContactPopup.jpg"
             alt="Contact Us"
             className="w-full h-full object-cover rounded-full"
-          />
+          /> */}
+          <i class="fa-solid fa-headset text-2xl sm:text-3xl"></i>
         </Link>
       </a>
     </div>

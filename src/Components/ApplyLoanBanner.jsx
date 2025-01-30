@@ -7,7 +7,7 @@
 
 //   return (
 //     <div className="bg-[#F9F9F9] p-4 sm:p-8">
-//       <div className="relative text-white bg-white h-auto sm:h-40 flex flex-col sm:flex-row items-center justify-center sm:mx-28 font-montserrat z-10">
+//       <div className="relative text-white bg-white h-auto sm:h-40 flex flex-col sm:flex-row items-center justify-center sm:mx-28 font-helvetica z-10">
 //         {/* Left Section (Mobile Adjustments) */}
 //         <div className="w-full sm:w-1/2 p-4 sm:p-10 bg-white z-10 text-center sm:text-left">
 //           <p className="text-cyan-300 font-semibold text-xs sm:text-sm tracking-wide">
@@ -108,7 +108,7 @@ const ApplyLoanBanner = () => {
 
   return (
     <div className="bg-[#F9F9F9] p-4 sm:p-8">
-      <div className="relative text-white bg-white h-auto sm:h-40 flex flex-col sm:flex-row items-center justify-center sm:mx-28 font-montserrat z-10">
+      <div className="relative text-white bg-white h-auto sm:h-40 flex flex-col sm:flex-row items-center justify-center sm:mx-28 font-helvetica z-10">
         {/* Left Section (Mobile Adjustments) */}
         <motion.div
           className="w-full sm:w-1/2 p-4 sm:p-10 bg-white z-10 text-center sm:text-left"

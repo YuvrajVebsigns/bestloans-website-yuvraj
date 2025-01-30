@@ -32,7 +32,7 @@
 
 // const HomeCards = () => {
 //   return (
-//     <div className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-montserrat">
+//     <div className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-helvetica">
 //       <div className="max-w-7xl mx-auto">
 //         {/* Heading */}
 //         <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-10">
@@ -200,7 +200,7 @@ const HomeCards = () => {
 
   return (
     <motion.div
-      className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-montserrat"
+      className="bg-[#f9f9f9] py-16 px-6 sm:px-12 md:px-24 font-helvetica"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
@@ -243,7 +243,7 @@ const HomeCards = () => {
 
         {/* Cards Grid */}
         <motion.div
-          className="bg-[#f9f9f9]   font-montserrat"
+          className="bg-[#f9f9f9]   font-helvetica"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.8 }} // Trigger when 80% of the element is in view

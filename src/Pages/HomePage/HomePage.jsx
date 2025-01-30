@@ -56,7 +56,7 @@
 //   };
 
 //   return (
-//     <div className="font-montserrat">
+//     <div className="font-helvetica">
 //       <div className="relative h-[110vh]">
 //         {/* Background Video */}
 //         <video
@@ -219,7 +219,7 @@ const HomePage = () => {
   };
 
   return (
-    <div className="font-montserrat">
+    <div className="font-helvetica">
       <Header />
       <div className="relative h-[110vh] mt-[175px]">
         <video

@@ -3,7 +3,7 @@
 
 // const WelcomePage = () => {
 //   return (
-//     <section className="bg-white py-12 px-6 md:px-20 font-montserrat">
+//     <section className="bg-white py-12 px-6 md:px-20 font-helvetica">
 //       <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
 //         {/* Left Section */}
 //         <div className="flex flex-col gap-6">
@@ -145,7 +145,7 @@ const WelcomePage = () => {
   };
 
   return (
-    <section className="bg-white py-12 px-6 md:px-20 font-montserrat">
+    <section className="bg-white py-12 px-6 md:px-20 font-helvetica">
       <motion.div
         className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-10"
         initial="hidden"

@@ -7,27 +7,31 @@ import YouTubeIcon from "@mui/icons-material/YouTube";
 
 const Footer = () => {
   return (
-    <footer className="bg-[#33315b] text-white py-12 font-montserrat">
+    <footer className="bg-[#33315b] text-white py-12 font-helvetica">
       <div className="container mx-auto px-6 md:px-20 grid grid-cols-1 md:grid-cols-4 gap-10">
         {/* Logo and Description */}
         <div className="mb-6 md:mb-0">
           <div className="flex items-center space-x-2 mb-4">
             <div className="p-2">
               <img
-                src="/assets/HomePage/Golden Icon.png"
+                src="/assets/Loader/Loader.png"
                 alt="White Logo"
-                className="rounded-full h-20 w-20"
+                className="rounded-full h-20 w-24"
               />
             </div>
-            <h1 className="text-2xl font-bold text-transparent bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] bg-clip-text">
-  BestLoans
-</h1>
-
+            <div>
+              <h1 className="text-2xl font-bold text-transparent bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] bg-clip-text">
+                Best Loans
+              </h1>
+              <p className="text-white text-sm">Ab LOAN Lena Ho Asaan!</p>
+            </div>
           </div>
+
           <p className="text-sm mb-6 text-[#c5c5c5]">
-            There are many variations of passages of Lorem Ipsum available, but
-            the majority have suffered alteration in some form.
+            Simplifying home loans with easy approvals, low-interest rates, and
+            expert guidance.
           </p>
+
           <div className="flex items-center border bg-white overflow-hidden w-[300px]">
             <div className="relative w-full">
               {/* Input Wrapper */}
@@ -65,7 +69,7 @@ const Footer = () => {
             ].map((item) => (
               <li
                 key={item}
-                className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] block md:inline-block"
+                className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] block"
               >
                 <span className="relative inline-block">
                   {item}
@@ -106,7 +110,8 @@ const Footer = () => {
 
           {/* Address Section */}
           <p className="relative group text-base mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-          Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
+            Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link
+            Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
             <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
           </p>
 
@@ -116,7 +121,7 @@ const Footer = () => {
               <i className="fa fa-paper-plane" aria-hidden="true"></i>
             </span>
             <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-            faceless.loans1@gmail.com
+              bestloans19@gmail.com
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
             </p>
           </div>
@@ -127,7 +132,7 @@ const Footer = () => {
               <i className="fa fa-phone" aria-hidden="true"></i>
             </span>
             <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-              +91 9960718224
+              +91 8976288431
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
             </p>
           </div>
@@ -158,7 +163,7 @@ const Footer = () => {
 
           {/* Copyright Section */}
           <div className="text-sm text-gray-400 mt-4 md:mt-0">
-            © Copyright 2025 By BestLoans.
+            © Copyright 2025 By Best Loans.
           </div>
         </div>
       </div>

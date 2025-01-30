@@ -74,7 +74,7 @@ const Calendar = ({ onDateSelect }) => {
   const today = new Date();
 
   return (
-    <div className="w-80 h-auto bg-white border rounded-md shadow-md p-4 font-montserrat">
+    <div className="w-80 h-auto bg-white border rounded-md shadow-md p-4 font-helvetica">
       {/* Header */}
       <div className="flex justify-between items-center mb-4 bg-[#00CDE5] px-3 py-2">
         <button

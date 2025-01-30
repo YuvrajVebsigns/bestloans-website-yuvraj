@@ -6,10 +6,10 @@
 //   const [isRegister, setIsRegister] = useState(false); // State for tab toggle
 
 //   return (
-//     <div className="font-montserrat">
+//     <div className="font-helvetica">
 //       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 //       <div
-//         className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+//         className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
 //         style={{
 //           backgroundImage: `url('/assets/Calculator/CalculatorHeader.jpg')`,
 //         }}
@@ -268,12 +268,12 @@ const Login = () => {
   };
 
   return (
-    <div className="font-montserrat">
+    <div className="font-helvetica">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Header Section */}
-      <div
-        className="relative font-montserrat bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
+      {/* <div
+        className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
         style={{
           backgroundImage: `url('/assets/HomePage/BannerHeader.jpg')`,
         }}
@@ -290,11 +290,11 @@ const Login = () => {
             </span>
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Login/Register Section */}
       <div
-        className="flex items-center justify-center min-h-screen bg-gray-100 p-4"
+        className="flex items-center justify-center min-h-screen mt-32 bg-gray-100 p-4"
         style={{
           backgroundImage: "url('/assets/HomePage/WhyChooseBG.png')",
           backgroundSize: "cover",

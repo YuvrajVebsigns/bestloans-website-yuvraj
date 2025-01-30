@@ -45,7 +45,7 @@
 //   };
 
 //   return (
-//     <div className="bg-[#F9F9F9] py-10 font-montserrat">
+//     <div className="bg-[#F9F9F9] py-10 font-helvetica">
 //       <div className="max-w-7xl mx-auto text-center">
 //         <div className="flex items-center justify-center px-4 mb-6">
 //           <h2 className="text-xl md:text-2xl font-bold text-[#1B1B3A]">
@@ -116,7 +116,7 @@ const BanksSlider = () => {
   };
 
   return (
-    <div className="bg-[#F9F9F9] py-10 font-montserrat">
+    <div className="bg-[#F9F9F9] py-10 font-helvetica">
       <div className="max-w-7xl mx-auto text-center">
         <div className="flex items-center justify-center px-4 mb-6">
           <h2 className="text-xl md:text-2xl font-bold text-[#1B1B3A]">
