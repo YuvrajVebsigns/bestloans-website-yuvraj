@@ -129,7 +129,7 @@ const WhyChooseBL = () => {
 
   return (
     <div
-      className="bg-[#1B1B3A] text-white py-16 md:py-28 px-6 md:pl-16 relative h-auto md:h-[100vh] font-helvetica"
+      className="bg-[#1B1B3A] text-white py-16 md:py-28 px-6 md:pl-16 relative h-auto md:h-[140vh] font-helvetica"
       style={{
         backgroundImage: 'url("/assets/HomePage/WhyChooseBG.png")',
         backgroundSize: "cover",
@@ -155,12 +155,28 @@ const WhyChooseBL = () => {
             Why You Should Choose <br />
             Best Loans?
           </h2>
-          <p className="text-gray-400 mb-6">
-            BestLoans is an unique platform where you can apply & get home
-            loans with best offers comfortably from your home without having to
-            go through the hassle of manually processing with multiple banks
-            separately.
-          </p>
+          <ul className="list-disc pl-7 text-white mb-6">
+            <li>
+              <b>Unmatched Interest Rates:</b> <br /> Starting at 8.35%, we
+              offer one of the lowest rates in the market.
+            </li>
+            <li className="mt-2">
+              <b>Quick & Hassle-Free:</b> <br /> Say goodbye to lengthy
+              paperwork with our fully digital process.
+            </li>
+            <li className="mt-2">
+              <b>Expert Support:</b> <br /> Our experienced advisors guide you
+              every step of the way.
+            </li>
+            <li className="mt-2">
+              <b>Tailored Solutions:</b> <br /> Loans designed to fit your
+              unique needs and goals.
+            </li>
+            <li className="mt-2">
+              <b>Trust & Transparency:</b> <br /> No hidden fees, no surprises—just honest, reliable service.
+            </li>
+          </ul>
+          <h1 className="mb-3 font-bold text-2xl">Let us be your partner in turning your dream of homeownership into reality.</h1>
 
           {/* Features */}
           <div className="border-[#9696B7] border-[0.5px] mb-8"></div>
@@ -183,9 +199,9 @@ const WhyChooseBL = () => {
             </div>
             {/* Feature 2 */}
             <div className="flex items-start">
-            <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white hover:bg-gradient-to-r hover:from-gray-400 hover:to-yellow-500 transition-all duration-500 ease-in-out transform hover:scale-105">
-                  <BadgeIndianRupee />
-                </div>
+              <div className="bg-[#00CDE5] p-4 rounded-full mr-4 text-white hover:bg-gradient-to-r hover:from-gray-400 hover:to-yellow-500 transition-all duration-500 ease-in-out transform hover:scale-105">
+                <BadgeIndianRupee />
+              </div>
               <div>
                 <h3 className="font-semibold text-lg md:text-xl mb-2">
                   Quick And Easy
@@ -198,16 +214,13 @@ const WhyChooseBL = () => {
           </div>
 
           {/* Button */}
-          <button
-  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16  gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
->
-  <span className="text-xs md:text-[14px] uppercase">
-    Request For Loan
-  </span>
-  <span className="font-extralight opacity-50">|</span>
-  <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
-</button>
-
+          <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16  gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+            <span className="text-xs md:text-[14px] uppercase">
+              Request For Loan
+            </span>
+            <span className="font-extralight opacity-50">|</span>
+            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
+          </button>
         </motion.div>
 
         {/* Image Section */}

@@ -212,7 +212,7 @@ const WelcomePage = () => {
               Welcome to BestLoans
             </p>
             <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mt-5">
-              Leading The Best Loan Company
+              Leading The Best Home Loan Company
             </h1>
             <p className="text-gray-600 mt-5">
               {/* We are trusted by many clients from all over the country. Cras non

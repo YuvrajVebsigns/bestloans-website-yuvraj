@@ -147,17 +147,63 @@ const Footer = () => {
         <div className="flex justify-between items-center flex-col md:flex-row">
           {/* Social Section */}
           <div className="flex space-x-6 mb-4 md:mb-0">
-            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
-              <FacebookIcon />
+            <button
+              onClick={() => window.open("https://www.facebook.com", "_blank")}
+              className="p-1 rounded-full bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
+            >
+              <img
+                src="/assets/Icons/FacebookIcon.png"
+                alt="Facebook Icon"
+                className="h-[44px] w-[44px]"
+              />
             </button>
-            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
-              <XIcon />
+
+            <button
+              onClick={() =>
+                window.open(
+                  "https://www.linkedin.com/company/best-loans-india/?originalSubdomain=in",
+                  "_blank"
+                )
+              }
+              className="p-1 rounded-full bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
+            >
+              <img
+                src="/assets/Icons/LinkedinIcon.png"
+                alt="LinkedIn Icon"
+                className="h-[44px] w-[44px]"
+              />
             </button>
-            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
-              <InstagramIcon />
+
+            <button
+              onClick={() =>
+                window.open(
+                  "https://www.instagram.com/_besthomeloans_?igsh=MTByZGlxam44YTA3bQ==",
+                  "_blank"
+                )
+              }
+              className="p-1 bg-transparent rounded-full border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
+            >
+              <img
+                src="/assets/Icons/InstagramIcon.png"
+                alt="Instagram Icon"
+                className="h-[44px] w-[44px]"
+              />
             </button>
-            <button className="p-3 bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110">
-              <YouTubeIcon />
+
+            <button
+              onClick={() =>
+                window.open(
+                  "https://www.google.com/search?q=Best+Loans+by+faceless+loans&stick=H4sIAAAAAAAA_-NgU1I1qDBOSjZKSjM0MDO0MLA0N7S0MqhITjOzNEs0TjMyM0k1MTGwWMQq45RaXKLgk5-YV6yQVKmQlpicmpNaXKyQAxIBABRqP25IAAAA&hl=en&mat=CcsZDTtQ0fzPElcBmzl_pZF7QX7Wpy0pqWpdIIyxy_vKLEip5W25J9YwK7_Su303OLVWaY61_LURfBobIsoMkL4CoX_P-id5EEM4SnzVyabEm6_EP7pYscC02LGsv9QOO10&authuser=0",
+                  "_blank"
+                )
+              }
+              className="p-1 bg-transparent rounded-full border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
+            >
+              <img
+                src="/assets/Icons/GoogleBusiness.png"
+                alt="Google Business Icon"
+                className="h-[44px] w-[44px]"
+              />
             </button>
           </div>
 

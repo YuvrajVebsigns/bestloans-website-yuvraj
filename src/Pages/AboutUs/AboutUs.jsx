@@ -5,8 +5,11 @@ import Footer from "../../Components/Footer";
 import WhyChooseBL from "../HomePage/WhyChooseBL";
 import HomeBanner from "../HomePage/HomeBanner";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const AboutUs = () => {
+  const navigate = useNavigate();
+
   return (
     <div>
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
@@ -36,11 +39,11 @@ const AboutUs = () => {
           <img
             src="/assets/HomePage/Explaining.jpg"
             alt="Professional"
-            className=" h-[550px]"
+            className=" h-[650px]"
           />
 
           {/* Secondary Image */}
-          <div className="absolute bottom-14 right-20 translate-x-10 translate-y-10 animate-slide hidden sm:block">
+          <div className="absolute bottom-14 right-10 translate-x-10 translate-y-10 animate-slide hidden sm:block">
             <img
               src="/assets/HomePage/AboutUs2.jpg"
               alt="Calculator and Piggy Bank"
@@ -66,7 +69,7 @@ const AboutUs = () => {
             }
           `}</style>
 
-          <div className="absolute bottom-64 right-32 animate-up-down hidden sm:block">
+          <div className="absolute bottom-64 right-20 animate-up-down hidden sm:block">
             <img
               src="/assets/AboutUs/AboutStand.png"
               alt="Calculator and Piggy Bank"
@@ -105,46 +108,78 @@ const AboutUs = () => {
             WELCOME TO BESTLOANS
           </p>
           <h2 className="text-4xl font-bold text-gray-800 leading-snug mb-4">
-            Our Loans Will Fill Your Dreams Come True
+            Our Home Loans Will Fill Your Dreams Come True
           </h2>
 
           {/* Description */}
           <p className="text-gray-600 text-base mb-6">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco.
+            At Best Loans, we're more than a financial services provider—we're
+            your partner in achieving life’s most significant milestones.
+            Established to make homeownership accessible to all, our mission is
+            to deliver financial solutions that empower dreams.
           </p>
 
+          <h1 className="font-bold text-4xl text-gray-800 mb-4">Our Vision</h1>
+          <p className="text-gray-700 mb-8">
+            To simplify the lending process and make homeownership a reality for
+            every Indian.
+          </p>
+          <h1 className="font-bold text-4xl text-gray-800 mb-4">Our Mission</h1>
+          <p className="text-gray-700 mb-8">
+            To provide affordable, transparent, and efficient home loan
+            solutions tailored to your needs, leveraging the latest technology
+            and personalized service.
+          </p>
+          <h1 className="font-bold text-4xl text-gray-800 mb-4">
+            What We Stand For
+          </h1>
           {/* Bullet Points */}
           <div className="grid grid-cols-2 gap-4 text-gray-700 text-base mb-6">
             <div className="flex items-center gap-2">
-              <span className="text-[#363674]">
+              <span className="text-[#363674] flex items-center">
                 <CircleCheckBig />
               </span>
-              Quick Loan Process
+              <div className="flex flex-col">
+                <p className="font-bold">Customer-Centric Approach :</p>
+                <p>Your needs come first.</p>
+              </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#363674]">
+              <span className="text-[#363674] flex items-center">
                 <CircleCheckBig />
               </span>
-              Small Business Loan
+              <div className="flex flex-col">
+                <p className="font-bold">Integrity & Transparency :</p>
+                <p>Clear, honest, and upfront in all dealings.</p>
+              </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#363674]">
+              <span className="text-[#363674] flex items-center">
                 <CircleCheckBig />
               </span>
-              Very Low Rates
+              <div className="flex flex-col">
+                <p className="font-bold">Innovation :</p>
+                <p>
+                  A digital-first approach to make loans quick and hassle-free.
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#363674]">
+              <span className="text-[#363674] flex items-center">
                 <CircleCheckBig />
               </span>
-              Studying Abroad Loan
+              <div className="flex flex-col">
+                <p className="font-bold">Empowerment :</p>
+                <p>Helping you build your future, one loan at a time.</p>
+              </div>
             </div>
           </div>
 
           {/* CTA Button */}
-          <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] mt-8 md:mt-16 border-transparent gap-[4px] text-white px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 group transition-all duration-300 shadow-lg hover:shadow-xl">
+          <button
+            onClick={() => navigate("/apply-loan")}
+            className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] mt-8 md:mt-16 border-transparent gap-[4px] text-white px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 group transition-all duration-300 shadow-lg hover:shadow-xl"
+          >
             <span className="text-xs md:text-[14px] uppercase">
               Request For Loan
             </span>
@@ -188,7 +223,7 @@ const AboutUs = () => {
                 LOAN REASONS
               </p>
               <h2 className="text-[45px] font-bold text-[#2B2B5E] leading-snug mb-4">
-                Popular Reasons To Loan
+                Why Choose a Home Loan?
               </h2>
               {/* <div className="relative mt-4">
                 <motion.img
@@ -209,16 +244,24 @@ const AboutUs = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
           {[
             {
-              title: "Home Loan Basics",
-              text: "Understand the fundamentals of a home loan, including how to apply, eligibility criteria, and key factors like interest rates and repayment terms.",
+              title: "Afford Your Dream Home",
+              text: " A home loan bridges the gap between your savings and the cost of your dream house.",
             },
             {
-              title: "Home Loan for Buying Property",
-              text: "Secure a loan to purchase your first home or an investment property. Learn about the different home loan options and how to get the best deal.",
+              title: "Tax Benefits",
+              text: "Save on taxes with deductions on interest and principal repayment under Sections 80C and 24(b) of the Income Tax Act.",
             },
             {
-              title: "Home Loan for Home Improvement",
-              text: "Finance your home improvement projects with a dedicated home loan, whether it's for renovations, repairs, or upgrading your home to increase its value.",
+              title: "Wealth Creation",
+              text: "Owning a home is an asset that appreciates in value over time.",
+            },
+            {
+              title: "Flexible Repayment Options",
+              text: "Manage your budget with EMIs tailored to your financial capacity.",
+            },
+            {
+              title: "Low Interest Rates",
+              text: "With lenders like Best Loans, financing your home is now more affordable than ever.",
             },
           ].map((item, index) => (
             <motion.div
@@ -234,7 +277,7 @@ const AboutUs = () => {
               </h3>
               <p className="text-gray-600 text-sm flex-grow">{item.text}</p>
               <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347]"></div>
-              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -811,7 +811,14 @@
 
 // export default Header;
 
-import { Facebook, Linkedin, MapPin, Search, Youtube } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  MapPin,
+  Search,
+  Youtube,
+} from "lucide-react";
 import React, { useState } from "react";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import CallIcon from "@mui/icons-material/Call";
@@ -889,13 +896,13 @@ const Header = () => {
               <span>Track Your Application</span>
             </a>
             <a
-              href="mailto:customercare@shubham.co"
+              href="mailto:bestloans19@gmail.com"
               className="flex items-center space-x-1"
             >
               <EmailIcon />
               <span>bestloans19@gmail.com</span>
             </a>
-            <a href="tel:18002582225" className="flex items-center space-x-1">
+            <a href="tel:+918976288431" className="flex items-center space-x-1">
               <CallIcon />
               <span>+91 8976288431</span>
             </a>
@@ -914,11 +921,14 @@ const Header = () => {
             >
               <Linkedin />
             </a>
-            <a href="#" className="text-[#33315B]">
+            {/* <a href="#" className="text-[#33315B]">
               <Youtube />
-            </a>
+            </a> */}
             <a href="#" className="text-[#33315B]">
               <Facebook />
+            </a>
+            <a href="#" className="text-[#33315B]">
+              <Instagram />
             </a>
             <a href="#" className="text-[#33315B]" onClick={toggleSearch}>
               <Search />
@@ -934,7 +944,8 @@ const Header = () => {
           <img
             src="/assets/Loader/Loader.png"
             alt="Loan Image"
-            className="w-12 h-12 sm:w-14 sm:h-14"
+            className="w-12 h-12 sm:w-14 sm:h-14 cursor-pointer"
+            onClick={() => (window.location.href = "/")}
           />
 
           {/* Text on the right */}

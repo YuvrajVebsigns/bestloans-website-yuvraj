@@ -222,23 +222,21 @@ const HomeCards = () => {
             </p>
           </motion.div>
 
-          <motion.div
+          {/* <motion.div
             className="relative flex items-center justify-center w-16 h-16 mt-6 md:mt-0"
             variants={buttonVariants}
           >
-            {/* Main Circle */}
             <div className="absolute flex items-center justify-center w-16 h-16 bg-white rounded-full z-10 hover:bg-[#40DAEB] group transition-colors duration-300">
               <span className="text-[20px] text-[#40DAEB] group-hover:text-white transition-colors duration-300">
                 ▶
               </span>
             </div>
 
-            {/* Animated Rings */}
             <div className="absolute w-18 h-18 border border-[#40DAEB] rounded-full animate-ripple"></div>
             <div className="absolute w-20 h-20 border border-[#40DAEB] rounded-full animate-ripple delay-200"></div>
             <div className="absolute w-22 h-22 border border-[#40DAEB] rounded-full animate-ripple delay-400"></div>
             <div className="absolute w-24 h-24 border border-[#40DAEB] rounded-full animate-ripple delay-600"></div>
-          </motion.div>
+          </motion.div> */}
         </div>
 
         {/* Cards Grid */}
