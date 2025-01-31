@@ -168,6 +168,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import { fetchAdminDashboard } from "../../api/api";
 import { toast } from "react-toastify"; // Import toast
+import citiesByState from "./StatesAndCities.json";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -176,13 +177,25 @@ const ContactUs = () => {
     mobile: "",
     message: "",
   });
+  const [selectedState, setSelectedState] = useState("");
+  const [selectedCity, setSelectedCity] = useState("");
 
   const [responseMessage, setResponseMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleStateChange = (e) => {
+    setSelectedState(e.target.value);
+    setSelectedCity(""); // Reset city when state changes
+  };
+
+  const handleCityChange = (e) => {
+    setSelectedCity(e.target.value);
   };
 
   const handleSubmit = async (e) => {
@@ -257,6 +270,7 @@ const ContactUs = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               <div className="mb-4">
+                <h1 className="text-[#33315B] text-4xl font-semibold mb-10">Contact Us</h1>
                 <p className="text-[#33315B] font-semibold">Mailing Address</p>
                 <p className="text-gray-700 text-sm">
                   Office No. 8 & 10, Fourth Floor, Business Square, <br />{" "}
@@ -266,12 +280,12 @@ const ContactUs = () => {
               </div>
               <div className="mb-4">
                 <p className="text-[#33315B] font-semibold">Quick Contact</p>
-                <p className="text-gray-700 text-sm">(+91) 9960718224</p>
+                <p className="text-gray-700 text-sm">(+91) 8976288431</p>
               </div>
               <div>
                 <p className="text-[#33315B] font-semibold">Support Email</p>
                 <p className="text-gray-700 text-sm">
-                  faceless.loans1@gmail.com
+                bestloans19@gmail.com
                 </p>
               </div>
             </motion.div>
@@ -314,9 +328,7 @@ const ContactUs = () => {
                     className="col-span-1 p-3 sm:p-4 w-full text-gray-700"
                     required
                   />
-                </div>
-                <motion.div className="mb-6 sm:mb-10">
-                  <input
+                  <motion.input
                     type="number"
                     name="mobile"
                     placeholder="Your Mobile Number"
@@ -325,7 +337,67 @@ const ContactUs = () => {
                     className="p-3 sm:p-4 w-full text-gray-700"
                     required
                   />
-                </motion.div>
+                  <motion.select
+                    name="employmentType"
+                    value={formData.employmentType || ""} // Ensure default selection
+                    onChange={handleChange}
+                    className="p-3 sm:p-4 w-full text-gray-700"
+                    required
+                  >
+                    <option value="" disabled>
+                      Select Employment Type
+                    </option>
+                    <option value="salaried">Salaried</option>
+                    <option value="non-salaried">Non-Salaried</option>
+                  </motion.select>
+
+                  <motion.input
+                    type="number"
+                    name="loanAmount"
+                    placeholder="Enter Loan Amount"
+                    value={formData.loanAmount}
+                    onChange={handleChange}
+                    className="p-3 sm:p-4 w-full text-gray-700"
+                    required
+                  />
+                  <motion.select
+                    name="state"
+                    value={selectedState}
+                    onChange={handleStateChange}
+                    className="p-3 sm:p-4 w-full text-gray-700"
+                    required
+                  >
+                    <option value="" disabled>
+                      Select State
+                    </option>
+                    {Object.keys(citiesByState).map((state, index) => (
+                      <option key={index} value={state}>
+                        {state}
+                      </option>
+                    ))}
+                  </motion.select>
+
+                  {/* City Dropdown (Filtered by Selected State) */}
+                  <motion.select
+                    name="city"
+                    value={selectedCity}
+                    onChange={handleCityChange}
+                    className="p-3 sm:p-4 w-full text-gray-700"
+                    required
+                    disabled={!selectedState} // Disable if no state is selected
+                  >
+                    <option value="" disabled>
+                      Select City
+                    </option>
+                    {selectedState &&
+                      citiesByState[selectedState].map((city, index) => (
+                        <option key={index} value={city}>
+                          {city}
+                        </option>
+                      ))}
+                  </motion.select>
+                </div>
+                <motion.div className="mb-6 sm:mb-10"></motion.div>
                 <motion.div className="mb-6 sm:mb-10">
                   <textarea
                     name="message"
