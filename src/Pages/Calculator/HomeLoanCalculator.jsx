@@ -293,52 +293,191 @@
 // export default HomeLoanCalculator;
 
 import { ChevronsRight } from "lucide-react";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 import { motion } from "framer-motion";
+import CreditDonutChart from "../CreditDonutChart/CreditDonutChart";
+import { toast } from "react-toastify";
+import { Doughnut } from "react-chartjs-2";
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+ChartJS.register(ArcElement, Tooltip, Legend);
+
+import "chart.js/auto";
 
 const HomeLoanCalculator = () => {
+  // const [applicantType, setApplicantType] = useState("justMe");
+  // const [coApplicantIncome, setCoApplicantIncome] = useState(0);
+  // const [grossIncome, setGrossIncome] = useState(0);
+  // const [existingEMI, setExistingEMI] = useState(0);
+  // const [coApplicantEMI, setCoApplicantEMI] = useState(0);
+  // const [loanTerm, setLoanTerm] = useState(20);
+  // const [interestRate, setInterestRate] = useState(8.6);
+  // const [maxLoanAmount, setMaxLoanAmount] = useState(0);
+  // const [monthlyPayment, setMonthlyPayment] = useState(0);
+
+  // const calculateLoanEligibility = () => {
+  //   const FOIR = 0.6;
+  //   let totalIncome = grossIncome;
+  //   let totalExistingEMI = existingEMI;
+
+  //   if (applicantType === "meAndCoApplicant") {
+  //     totalIncome += coApplicantIncome;
+  //     totalExistingEMI += coApplicantEMI;
+  //   }
+
+  //   const maxAllowableEMI = totalIncome * FOIR - totalExistingEMI;
+
+  //   if (maxAllowableEMI <= 0) {
+  //     setMaxLoanAmount(0);
+  //     setMonthlyPayment(0);
+  //     return;
+  //   }
+
+  //   const monthlyRate = interestRate / 100 / 12;
+  //   const termInMonths = loanTerm * 12;
+
+  //   const loanAmount =
+  //     (maxAllowableEMI * (Math.pow(1 + monthlyRate, termInMonths) - 1)) /
+  //     (monthlyRate * Math.pow(1 + monthlyRate, termInMonths));
+
+  //   const calculatedEMI = maxAllowableEMI.toFixed(2);
+
+  //   setMaxLoanAmount(loanAmount.toFixed(2));
+  //   setMonthlyPayment(calculatedEMI);
+  // };
+
+  // const data = {
+  //   labels: ["Loan Amount", "Total Interest"],
+  //   datasets: [
+  //     {
+  //       data: [100000, 3832],
+  //       backgroundColor: ["#FFA500", "#7B61FF"],
+  //       hoverBackgroundColor: ["#FFA500", "#7B61FF"],
+  //     },
+  //   ],
+  // };
+
+  // const options = {
+  //   cutout: "70%",
+  //   plugins: {
+  //     legend: {
+  //       display: false,
+  //     },
+  //   },
+  // };
   const [applicantType, setApplicantType] = useState("justMe");
   const [coApplicantIncome, setCoApplicantIncome] = useState(0);
   const [grossIncome, setGrossIncome] = useState(0);
   const [existingEMI, setExistingEMI] = useState(0);
   const [coApplicantEMI, setCoApplicantEMI] = useState(0);
   const [loanTerm, setLoanTerm] = useState(20);
-  const [interestRate, setInterestRate] = useState(8.6);
+  const [interestRate, setInterestRate] = useState(8.35);
   const [maxLoanAmount, setMaxLoanAmount] = useState(0);
   const [monthlyPayment, setMonthlyPayment] = useState(0);
+  const [totalInterest, setTotalInterest] = useState(0);
+  const [totalPayableAmount, setTotalPayableAmount] = useState(0);
+
+  // Recalculate chart data when maxLoanAmount or totalInterest changes
+  const [chartData, setChartData] = useState({
+    labels: ["Loan Amount", "Total Interest"],
+    datasets: [
+      {
+        data: [maxLoanAmount, totalInterest],
+        backgroundColor: ["#FFA500", "#7B61FF"],
+        hoverBackgroundColor: ["#FFA500", "#7B61FF"],
+      },
+    ],
+  });
+
+  // useEffect to update chart data when state changes
+  useEffect(() => {
+    setChartData({
+      labels: ["Loan Amount", "Total Interest"],
+      datasets: [
+        {
+          data: [maxLoanAmount, totalInterest], // Using the updated state values
+          backgroundColor: ["#FFA500", "#7B61FF"],
+          hoverBackgroundColor: ["#FFA500", "#7B61FF"],
+        },
+      ],
+    });
+  }, [maxLoanAmount, totalInterest]); // Recalculate chart data when maxLoanAmount or totalInterest changes
 
   const calculateLoanEligibility = () => {
     const FOIR = 0.6;
     let totalIncome = grossIncome;
     let totalExistingEMI = existingEMI;
 
+    console.log("Before Calculation:");
+    console.log("Gross Income:", grossIncome);
+    console.log("Existing EMI:", existingEMI);
+
+    // Adjust for co-applicant
     if (applicantType === "meAndCoApplicant") {
       totalIncome += coApplicantIncome;
       totalExistingEMI += coApplicantEMI;
     }
 
+    // Calculate max allowable EMI
     const maxAllowableEMI = totalIncome * FOIR - totalExistingEMI;
 
+    console.log("Calculated maxAllowableEMI:", maxAllowableEMI);
+
+    // Check if the maxAllowableEMI is valid
     if (maxAllowableEMI <= 0) {
+      // Improved error message
+      toast.error(
+        "Your income and existing EMI obligations are too high. Please check the details or reduce your existing EMIs."
+      );
       setMaxLoanAmount(0);
       setMonthlyPayment(0);
+      setTotalInterest(0);
+      setTotalPayableAmount(0);
       return;
     }
 
-    const monthlyRate = interestRate / 100 / 12;
-    const termInMonths = loanTerm * 12;
+    try {
+      const monthlyRate = interestRate / 100 / 12;
+      const termInMonths = loanTerm * 12;
 
-    const loanAmount =
-      (maxAllowableEMI * (Math.pow(1 + monthlyRate, termInMonths) - 1)) /
-      (monthlyRate * Math.pow(1 + monthlyRate, termInMonths));
+      const loanAmount =
+        (maxAllowableEMI * (Math.pow(1 + monthlyRate, termInMonths) - 1)) /
+        (monthlyRate * Math.pow(1 + monthlyRate, termInMonths));
 
-    const calculatedEMI = maxAllowableEMI.toFixed(2);
+      const calculatedEMI = maxAllowableEMI.toFixed(2); // Round to 2 decimal places
 
-    setMaxLoanAmount(loanAmount.toFixed(2));
-    setMonthlyPayment(calculatedEMI);
+      // Total Payable Amount = EMI * Term in months
+      const totalPayableAmount = (calculatedEMI * termInMonths).toFixed(2);
+
+      // Total Interest = Total Payable Amount - Loan Amount
+      const totalInterest = (totalPayableAmount - loanAmount).toFixed(2);
+
+      console.log("Loan Amount:", loanAmount);
+      console.log("Calculated EMI:", calculatedEMI);
+      console.log("Total Payable Amount:", totalPayableAmount);
+      console.log("Total Interest:", totalInterest);
+
+      // Update states with calculated values
+      setMaxLoanAmount(loanAmount.toFixed(2));
+      setMonthlyPayment(calculatedEMI);
+      setTotalInterest(totalInterest);
+      setTotalPayableAmount(totalPayableAmount);
+    } catch (error) {
+      toast.error("An error occurred while calculating your loan eligibility.");
+      console.error("Error in loan calculation: ", error);
+    }
+  };
+
+  // Default chart data for Loan Amount and Total Interest (Calculated on render)
+  const options = {
+    cutout: "70%",
+    plugins: {
+      legend: {
+        display: false,
+      },
+    },
   };
 
   return (
@@ -366,15 +505,61 @@ const HomeLoanCalculator = () => {
       <div className="bg-white py-8 px-4 md:px-8 font-helvetica mt-32">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
           {/* Left Section - Image */}
-          <div className="pl-8 flex justify-center items-center mb-6 md:mb-0">
-            <motion.img
-              src="/assets/Calculator/Calculate.jpg"
-              alt="Loan Representative"
-              className="h-[45vh] md:h-[130vh] w-full md:w-[590px] object-cover"
-              initial={{ opacity: 0, x: -100 }} // Starts off-screen to the left
-              animate={{ opacity: 1, x: 0 }} // Moves to its original position
-              transition={{ duration: 0.8, ease: "easeOut" }} // Smooth transition effect
-            />
+          <div className="pl-8 flex justify-center items-center mb-6 md:mb-0 w-full">
+            <div className="bg-blue-50 w-full max-w-lg mx-auto px-6 py-6 rounded-lg">
+              <div className="flex flex-col items-center">
+                {/* Donut Chart Section */}
+                <div className="flex flex-col justify-center items-center mb-6 w-full">
+                  <div className="relative w-[250px] h-[250px] md:w-[300px] md:h-[300px] flex items-center justify-center">
+                    <Doughnut
+                      data={chartData} // This data should now be updated with the correct values (Loan Amount, Total Interest, Total Payable Amount)
+                      options={options}
+                      className="w-full h-full"
+                    />
+                    {/* Centered Text Inside Donut */}
+                    <div className="absolute inset-0 flex flex-col justify-center items-center">
+                      <span className="text-lg font-bold">
+                        ₹ {maxLoanAmount}
+                      </span>{" "}
+                      {/* Showing Loan Amount inside the donut */}
+                    </div>
+                  </div>
+
+                  {/* Text Under Donut */}
+                  <div className="mt-4 text-center">
+                    <p className="text-lg font-semibold text-gray-800">
+                      Total Payable Amount
+                    </p>
+                    <p className="text-xl font-bold text-[#33315B]">
+                      ₹ {totalPayableAmount}{" "}
+                      {/* Dynamic Total Payable Amount */}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Loan Details Section */}
+                <div className="w-full text-center mt-8">
+                  <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                    Your Monthly Loan EMI
+                  </h2>
+                  <p className="text-xl text-[#33315B] font-bold mb-6">
+                    ₹ {monthlyPayment} {/* Dynamic Monthly Payment */}
+                  </p>
+                  <ul className="text-gray-700 space-y-2 mb-6">
+                    <li className="flex items-center justify-center">
+                      <span className="w-4 h-4 rounded-full bg-orange-500 mr-2"></span>
+                      <span>Loan Amount: ₹ {maxLoanAmount}</span>{" "}
+                      {/* Dynamic Loan Amount */}
+                    </li>
+                    <li className="flex items-center justify-center">
+                      <span className="w-4 h-4 rounded-full bg-purple-500 mr-2"></span>
+                      <span>Total Interest: ₹ {totalInterest}</span>{" "}
+                      {/* Dynamic Total Interest */}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Right Section - Calculator */}

@@ -1012,14 +1012,14 @@ const Header = () => {
               <Link to="/about-us" className="text-[#33315B]">
                 About Us
               </Link>
-              <Link to="/faqs" className="text-[#33315B]">
-                FAQ's
-              </Link>
               <Link to="/contact-us" className="text-[#33315B]">
                 Contact Us
               </Link>
               <Link to="/loan-calculator" className="text-[#33315B]">
                 Calculator
+              </Link>
+              <Link to="/blogs" className="text-[#33315B]">
+                News Letters/Blogs
               </Link>
               <Link to="/login" className="text-[#33315B]">
                 Login

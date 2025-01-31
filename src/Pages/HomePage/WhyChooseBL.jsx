@@ -140,13 +140,7 @@ const WhyChooseBL = () => {
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
         {/* Text Content */}
-        <motion.div
-          className="md:w-1/2 mb-10 md:mb-0"
-          variants={textVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.8 }} // Trigger animation when 80% of the element is in view
-        >
+        <div className="md:w-1/2 mb-10 md:mb-0">
           {/* Heading */}
           <p className="text-[#00CDE5] font-semibold tracking-wide uppercase">
             What We're Doing
@@ -173,10 +167,14 @@ const WhyChooseBL = () => {
               unique needs and goals.
             </li>
             <li className="mt-2">
-              <b>Trust & Transparency:</b> <br /> No hidden fees, no surprises—just honest, reliable service.
+              <b>Trust & Transparency:</b> <br /> No hidden fees, no
+              surprises—just honest, reliable service.
             </li>
           </ul>
-          <h1 className="mb-3 font-bold text-2xl">Let us be your partner in turning your dream of homeownership into reality.</h1>
+          <h1 className="mb-3 font-bold text-2xl">
+            Let us be your partner in turning your dream of homeownership into
+            reality.
+          </h1>
 
           {/* Features */}
           <div className="border-[#9696B7] border-[0.5px] mb-8"></div>
@@ -221,7 +219,7 @@ const WhyChooseBL = () => {
             <span className="font-extralight opacity-50">|</span>
             <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
           </button>
-        </motion.div>
+        </div>
 
         {/* Image Section */}
         <motion.div
