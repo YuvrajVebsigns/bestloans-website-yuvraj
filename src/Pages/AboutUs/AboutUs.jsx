@@ -11,7 +11,7 @@ const AboutUs = () => {
   const navigate = useNavigate();
 
   return (
-    <div>
+    <div className="text-[18px]">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
@@ -107,7 +107,7 @@ const AboutUs = () => {
           </h2>
 
           {/* Description */}
-          <p className="text-gray-600 text-base mb-6">
+          <p className="text-gray-600 text-[18px] mb-6">
             At Best Loans, we're more than a financial services provider—we're
             your partner in achieving life’s most significant milestones.
             Established to make homeownership accessible to all, our mission is
@@ -129,7 +129,7 @@ const AboutUs = () => {
             What We Stand For
           </h1>
           {/* Bullet Points */}
-          <div className="grid grid-cols-2 gap-4 text-gray-700 text-base mb-6">
+          <div className="grid grid-cols-2 gap-4 text-gray-700 text-[18px] mb-6">
             <div className="flex items-center gap-2">
               <span className="text-[#363674] flex items-center">
                 <CircleCheckBig />
@@ -236,7 +236,7 @@ const AboutUs = () => {
         </div>
 
         {/* Cards Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+        <div className="grid grid-cols-1 text-[18px] md:grid-cols-3 gap-8 mt-8">
           {[
             {
               title: "Afford Your Dream Home",
@@ -270,7 +270,7 @@ const AboutUs = () => {
               <h3 className="text-xl font-semibold text-[#2B2B5E] mb-3">
                 {item.title}
               </h3>
-              <p className="text-gray-600 text-sm flex-grow">{item.text}</p>
+              <p className="text-gray-600 text-base flex-grow">{item.text}</p>
               <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347]"></div>
             </motion.div>
           ))}

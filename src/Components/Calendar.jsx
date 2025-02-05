@@ -76,7 +76,7 @@ const Calendar = ({ onDateSelect }) => {
   return (
     <div className="w-80 h-auto bg-white border rounded-md shadow-md p-4 font-helvetica">
       {/* Header */}
-      <div className="flex justify-between items-center mb-4 bg-[#00CDE5] px-3 py-2">
+      <div className="flex justify-between items-center mb-4 bg-[#33315B] px-3 py-2">
         <button
           onClick={handlePrev}
           className="p-2 bg-white h-8 w-8 flex items-center justify-center hover:bg-gray-300"
@@ -134,8 +134,8 @@ const Calendar = ({ onDateSelect }) => {
                     key={index}
                     className={`p-2 cursor-pointer transition-all duration-300 ease-in-out ${
                       isToday
-                        ? "bg-[#00CDE5] text-white"
-                        : "hover:bg-[#00CDE5] text-gray-800 bg-gray-400 border-2 border-white hover:text-white"
+                        ? "bg-[#33315B] text-white"
+                        : "hover:bg-[#33315B] text-gray-800 bg-gray-400 border-2 border-white hover:text-white"
                     }`}
                     onClick={() => handleDateClick(day)}
                   >
@@ -152,7 +152,7 @@ const Calendar = ({ onDateSelect }) => {
             {Array.from({ length: 12 }).map((_, index) => (
               <div
                 key={index}
-                className="p-2 text-center cursor-pointer hover:bg-[#00CDE5] hover:text-white rounded"
+                className="p-2 text-center cursor-pointer hover:bg-[#33315B] hover:text-white rounded"
                 onClick={() => handleMonthClick(index)}
               >
                 {new Date(0, index).toLocaleString("default", {
@@ -168,7 +168,7 @@ const Calendar = ({ onDateSelect }) => {
             {Array.from({ length: 10 }).map((_, index) => (
               <div
                 key={index}
-                className="p-2 text-center cursor-pointer hover:bg-[#00CDE5] hover:text-white rounded"
+                className="p-2 text-center cursor-pointer hover:bg-[#33315B] hover:text-white rounded"
                 onClick={() =>
                   handleYearClick(currentYear - (currentYear % 10) + index)
                 }

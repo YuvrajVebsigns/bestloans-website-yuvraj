@@ -886,10 +886,10 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-helvetica">
+    <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-helvetica text-[18px]">
       {/* Top Section */}
       <div className="flex justify-end w-full">
-        <div className="bg-white text-[#33315B] py-2 mr-24 text-sm px-4 w-[1024px] gap-[30px]  justify-center items-center rounded-b-lg md:flex hidden">
+        <div className="bg-white text-[#33315B] py-2 mr-24 text-base px-4 w-[1024px] gap-[30px]  justify-center items-center rounded-b-lg md:flex hidden">
           <div className="flex items-center space-x-4">
             <a href="" className="flex items-center space-x-1">
               <MapPin />

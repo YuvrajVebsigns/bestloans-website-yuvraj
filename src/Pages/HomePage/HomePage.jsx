@@ -219,7 +219,7 @@ const HomePage = () => {
   };
 
   return (
-    <div className="font-helvetica">
+    <div className="font-helvetica text-[18px]">
       <Header />
       <div className="relative h-[110vh] mt-[175px]">
         <video

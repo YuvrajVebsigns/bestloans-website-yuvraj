@@ -481,7 +481,7 @@ const HomeLoanCalculator = () => {
   };
 
   return (
-    <div>
+    <div className="text-[18px]">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* <div

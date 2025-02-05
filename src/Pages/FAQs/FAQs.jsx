@@ -325,7 +325,7 @@ const FAQs = () => {
   );
 
   return (
-    <div>
+    <div className="text-[18px]">
       {/* <Header style={{ backgroundColor: "#ffffff", color: "black" }} /> */}
       {/* Hero Section */}
       {/* <div

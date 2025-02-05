@@ -228,7 +228,7 @@ const ContactUs = () => {
   };
 
   return (
-    <div>
+    <div className="text-[18px]">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
@@ -271,8 +271,8 @@ const ContactUs = () => {
             >
               <div className="mb-4">
                 <h1 className="text-[#33315B] text-4xl font-semibold mb-10">Contact Us</h1>
-                <p className="text-[#33315B] font-semibold">Mailing Address</p>
-                <p className="text-gray-700 text-sm">
+                <p className="text-[#33315B]  font-semibold">Mailing Address</p>
+                <p className="text-gray-700 text-base">
                   Office No. 8 & 10, Fourth Floor, Business Square, <br />{" "}
                   Baner-Pashan Link Road Opposite Fortune Square, <br /> Baner,
                   Pune, Maharashtra 411021.
@@ -280,11 +280,11 @@ const ContactUs = () => {
               </div>
               <div className="mb-4">
                 <p className="text-[#33315B] font-semibold">Quick Contact</p>
-                <p className="text-gray-700 text-sm">(+91) 8976288431</p>
+                <p className="text-gray-700 text-base">(+91) 8976288431</p>
               </div>
               <div>
                 <p className="text-[#33315B] font-semibold">Support Email</p>
-                <p className="text-gray-700 text-sm">
+                <p className="text-gray-700 text-base">
                 bestloans19@gmail.com
                 </p>
               </div>

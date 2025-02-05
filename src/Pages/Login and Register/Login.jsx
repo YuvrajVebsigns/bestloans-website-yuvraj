@@ -268,7 +268,7 @@ const Login = () => {
   };
 
   return (
-    <div className="font-helvetica">
+    <div className="font-helvetica text-[18px]">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Header Section */}
@@ -327,7 +327,7 @@ const Login = () => {
             <div className="flex mb-6">
               <button
                 onClick={() => setIsRegister(false)}
-                className={`flex-1 py-2 text-sm sm:text-base ${
+                className={`flex-1 py-2 text-sm sm:text-lg ${
                   !isRegister
                     ? "bg-[#33315B] text-white"
                     : "border border-[#33315B] text-[#33315B]"
@@ -337,7 +337,7 @@ const Login = () => {
               </button>
               <button
                 onClick={() => setIsRegister(true)}
-                className={`flex-1 py-2 text-sm sm:text-base ${
+                className={`flex-1 py-2 text-sm sm:text-lg ${
                   isRegister
                     ? "bg-[#33315B] text-white"
                     : "border border-[#33315B] text-[#33315B]"
@@ -416,15 +416,15 @@ const Login = () => {
 
               {/* Remember Me & Forgot Password (Only for Login) */}
               {!isRegister && (
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-lg">
                   <label className="inline-flex items-center">
                     <input
                       type="checkbox"
                       className="text-[#33315B] border-gray-300 rounded focus:ring-[#33315B]"
                     />
-                    <span className="ml-2 text-gray-600">Remember Me</span>
+                    <span className="ml-2 text-gray-600 text-base">Remember Me</span>
                   </label>
-                  <a href="#" className="text-[#33315B] hover:underline">
+                  <a href="#" className="text-[#33315B] text-base hover:underline">
                     Forgot Password?
                   </a>
                 </div>

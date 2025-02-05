@@ -169,7 +169,7 @@ const BlogSection = () => {
   ];
 
   return (
-    <div>
+    <div className="text-[18px]">
       <Header />
       <div className="bg-gray-50 py-10 mt-32">
         <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-helvetica">
@@ -190,7 +190,7 @@ const BlogSection = () => {
                 <h3 className="text-lg font-bold text-gray-800 mb-2">
                   {blog.title}
                 </h3>
-                <p className="text-gray-600 text-sm mb-4">{blog.description}</p>
+                <p className="text-gray-600 text-base mb-4">{blog.description}</p>
                 <a
                   href={blog.link}
                   className="text-[#33315B] font-medium hover:underline"

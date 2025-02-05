@@ -94,7 +94,7 @@ const ApplyLoan = () => {
   };
 
   return (
-    <div className="font-helvetica">
+    <div className="font-helvetica text-[18px]">
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
@@ -477,10 +477,10 @@ const ApplyLoan = () => {
         </div>
 
         <div className="flex justify-start w-full max-w-[1100px] mb-10">
-          <button className="bg-[#00CDE5] gap-[4px] text-white px-6 py-2 font-semibold hover:bg-[#00c3e3] h-[55px] w-[198px] flex items-center justify-start space-x-2">
+          <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] gap-[4px] text-[#33315B] px-6 py-2 font-semibold hover:bg-gradient-to-r hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[198px] flex items-center justify-start space-x-2">
             <span className="text-[14px] uppercase">Submit Now</span>
             <span className="font-extralight opacity-50">|</span>
-            <ChevronsRight className="w-5 h-5 text-white" />
+            <ChevronsRight className="w-5 h-5 text-[#33315B]" />
           </button>
         </div>
       </div>

@@ -23,11 +23,11 @@ const Footer = () => {
               <h1 className="text-2xl font-bold text-transparent bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] bg-clip-text">
                 Best Loans
               </h1>
-              <p className="text-white text-sm">Ab LOAN Lena Ho Asaan!</p>
+              <p className="text-white text-base">Ab LOAN Lena Ho Asaan!</p>
             </div>
           </div>
 
-          <p className="text-sm mb-6 text-[#c5c5c5]">
+          <p className="text-base mb-6 text-[#c5c5c5]">
             Simplifying home loans with easy approvals, low-interest rates, and
             expert guidance.
           </p>
@@ -58,8 +58,8 @@ const Footer = () => {
 
         {/* Explore Section */}
         <div className="pl-10 md:pl-[100px] mb-6 md:mb-0">
-          <h2 className="text-lg font-bold mb-4">Explore</h2>
-          <ul className="space-y-2 text-base text-[#c5c5c5]">
+          <h2 className="text-xl font-bold mb-4">Explore</h2>
+          <ul className="space-y-2 text-[18px] text-[#c5c5c5]">
             {[
               "About Us",
               "Our Services",
@@ -82,8 +82,8 @@ const Footer = () => {
 
         {/* Loan Services */}
         <div className="pl-10 mb-6 md:mb-0">
-          <h2 className="text-lg font-bold mb-4">Loan Services</h2>
-          <ul className="space-y-2 text-base text-[#c5c5c5]">
+          <h2 className="text-xl font-bold mb-4">Loan Services</h2>
+          <ul className="space-y-2 text-[18px]] text-[#c5c5c5]">
             {[
               // "Bike Loan",
               "Home Loan",
@@ -106,10 +106,10 @@ const Footer = () => {
 
         {/* Contact Section */}
         <div className="pl-10 mb-6 md:mb-0">
-          <h2 className="text-lg font-bold mb-4">Get InTouch</h2>
+          <h2 className="text-xl font-bold mb-4">Get InTouch</h2>
 
           {/* Address Section */}
-          <p className="relative group text-base mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
+          <p className="relative group text-[18px] mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
             Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link
             Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
             <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
@@ -208,7 +208,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright Section */}
-          <div className="text-sm text-gray-400 mt-4 md:mt-0">
+          <div className="text-base text-gray-400 mt-4 md:mt-0">
             © Copyright 2025 By Best Loans.
           </div>
         </div>

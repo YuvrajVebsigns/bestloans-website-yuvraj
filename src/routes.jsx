@@ -38,6 +38,7 @@ import InstantApproval from "./Pages/ServicesPages/InstantApproval";
 import PersonalizedGuidance from "./Pages/ServicesPages/PersonalizedGuidance";
 import FlexibleRepaymentPlans from "./Pages/ServicesPages/FlexibleRepaymentPlans";
 import BlogSection from "./Pages/Blogs/BlogSection";
+import CibilForm from "./Pages/KnowYourCIBIL/CibilForm";
 
 const AppRoutes = () => {
   const [loading, setLoading] = useState(false);
@@ -66,6 +67,7 @@ const AppRoutes = () => {
         <Route path="/personalized-guidance" element={<PersonalizedGuidance />} />
         <Route path="/flexible-repayment-plans" element={<FlexibleRepaymentPlans />} />
         <Route path="/blogs" element={<BlogSection />} />
+        <Route path="/know-your-cibil" element={<CibilForm />} />
       </Routes>
     </>
   );
