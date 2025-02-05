@@ -547,12 +547,12 @@ const HomeLoanCalculator = () => {
                   </p>
                   <ul className="text-gray-700 space-y-2 mb-6">
                     <li className="flex items-center justify-center">
-                      <span className="w-4 h-4 rounded-full bg-orange-500 mr-2"></span>
+                      <span className="w-4 h-4 rounded-full bg-[#FFA500] mr-2"></span>
                       <span>Loan Amount: ₹ {maxLoanAmount}</span>{" "}
                       {/* Dynamic Loan Amount */}
                     </li>
                     <li className="flex items-center justify-center">
-                      <span className="w-4 h-4 rounded-full bg-purple-500 mr-2"></span>
+                      <span className="w-4 h-4 rounded-full bg-[#7B61FF] mr-2"></span>
                       <span>Total Interest: ₹ {totalInterest}</span>{" "}
                       {/* Dynamic Total Interest */}
                     </li>
@@ -772,11 +772,11 @@ const HomeLoanCalculator = () => {
                 {/* Calculate Button */}
                 <button
                   onClick={calculateLoanEligibility}
-                  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-6 py-2 font-semibold hover:opacity-90 transition-all duration-300 h-[55px] w-full flex items-center justify-center space-x-2"
+                  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#2A2A5C] px-6 py-2 font-semibold hover:opacity-90 transition-all duration-300 h-[55px] w-full flex items-center justify-center space-x-2"
                 >
                   <span className="text-[14px] uppercase mr-5">Calculate</span>
                   <span className="font-extralight opacity-50">|</span>
-                  <ChevronsRight className="w-5 h-5 text-white" />
+                  <ChevronsRight className="w-5 h-5 text-[#2A2A5C]" />
                 </button>
               </div>
             </div>

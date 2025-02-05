@@ -410,7 +410,7 @@ const ContactUs = () => {
                 </motion.div>
                 <motion.button
                   type="submit"
-                  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-4 py-2 sm:px-6 sm:py-3 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition w-full sm:w-auto shadow-lg hover:shadow-xl"
+                  className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#2A2A5C] px-4 py-2 sm:px-6 sm:py-3 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition w-full sm:w-auto shadow-lg hover:shadow-xl"
                 >
                   Send Message
                 </motion.button>

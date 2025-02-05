@@ -34,64 +34,59 @@ const AboutUs = () => {
       {/* Main Content */}
       <div className="flex flex-col md:flex-row mt-32 items-center justify-between gap-8 bg-white px-24 py-14 font-helvetica">
         {/* Left Section */}
-        <div className="relative md:w-1/2">
+        <div className="relative flex justify-center items-center w-full max-w-2xl mx-auto">
           {/* Main Image */}
           <img
             src="/assets/HomePage/Explaining.jpg"
             alt="Professional"
-            className=" h-[650px]"
+            className="h-[650px] w-full mr-24 max-w-lg object-cover"
           />
 
-          {/* Secondary Image */}
-          <div className="absolute bottom-14 right-10 translate-x-10 translate-y-10 animate-slide hidden sm:block">
+          {/* Secondary Image (Bottom Right) */}
+          {/* Secondary Image (Bottom Right) - Hidden on Mobile */}
+          <div className="absolute bottom-14 right-10 hidden sm:block">
             <img
               src="/assets/HomePage/AboutUs2.jpg"
               alt="Calculator and Piggy Bank"
-              className="border-8 border-white h-[200px]"
+              className="border-8 border-white h-[200px] w-auto animate-slide"
             />
           </div>
 
+          {/* Floating Image (Above Right) - Hidden on Mobile */}
+          <div className="absolute bottom-64 right-20 hidden sm:block">
+            <img
+              src="/assets/AboutUs/AboutStand.png"
+              alt="Standing Figure"
+              className="h-[150px] w-auto animate-up-down"
+            />
+          </div>
+
+          {/* Animations */}
           <style jsx>{`
             @keyframes slide {
-              0% {
+              0%,
+              100% {
                 transform: translateX(0);
               }
               50% {
                 transform: translateX(10px);
               }
-              100% {
-                transform: translateX(0);
-              }
             }
-
             .animate-slide {
               animation: slide 2s ease-in-out infinite;
             }
-          `}</style>
 
-          <div className="absolute bottom-64 right-20 animate-up-down hidden sm:block">
-            <img
-              src="/assets/AboutUs/AboutStand.png"
-              alt="Calculator and Piggy Bank"
-              className=""
-            />
-          </div>
-
-          <style jsx>{`
             @keyframes up-down {
-              0% {
-                transform: translateY(0); /* Starting position */
+              0%,
+              100% {
+                transform: translateY(0);
               }
               50% {
-                transform: translateY(-10px); /* Move up 20px */
-              }
-              100% {
-                transform: translateY(0); /* Back to starting position */
+                transform: translateY(-10px);
               }
             }
-
             .animate-up-down {
-              animation: up-down 2s ease-in-out infinite; /* 2s cycle, infinite loop */
+              animation: up-down 2s ease-in-out infinite;
             }
           `}</style>
         </div>
@@ -178,13 +173,13 @@ const AboutUs = () => {
           {/* CTA Button */}
           <button
             onClick={() => navigate("/apply-loan")}
-            className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] mt-8 md:mt-16 border-transparent gap-[4px] text-white px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 group transition-all duration-300 shadow-lg hover:shadow-xl"
+            className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] mt-8 md:mt-16 border-transparent gap-[4px] text-[#2A2A5C] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 group transition-all duration-300 shadow-lg hover:shadow-xl"
           >
             <span className="text-xs md:text-[14px] uppercase">
               Request For Loan
             </span>
             <span className="font-extralight opacity-50">|</span>
-            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white transition-colors duration-300" />
+            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-[#2A2A5C] transition-colors duration-300" />
           </button>
         </motion.div>
       </div>

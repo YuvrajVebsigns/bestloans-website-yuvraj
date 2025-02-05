@@ -279,10 +279,10 @@ const WelcomePage = () => {
           >
             <div className="flex items-center gap-6">
               <Link to="/about-us">
-                <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-6 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[230px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-                  <span className="text-[14px]">KNOW ABOUT US</span>
+                <button className="bg-gradient-to-r  from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#2A2A5C] px-6 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[230px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                  <span className="text-[14px] ">KNOW ABOUT US</span>
                   <span className="font-extralight opacity-50">|</span>
-                  <ChevronsRight className="w-5 h-5 text-white" />
+                  <ChevronsRight className="w-5 h-5 text-[#2A2A5C]" />
                 </button>
               </Link>
 

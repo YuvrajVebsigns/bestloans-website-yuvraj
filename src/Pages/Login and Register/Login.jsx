@@ -434,7 +434,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white py-2 text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="w-full font-semibold bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#2A2A5C] py-2 text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 {loading ? "Processing..." : isRegister ? "Register" : "Log In"}
               </button>
