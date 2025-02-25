@@ -277,23 +277,31 @@ const WelcomePage = () => {
               },
             }}
           >
-            <div className="flex items-center gap-6">
-              <Link to="/about-us">
-                <button className="bg-gradient-to-r  from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#2A2A5C] px-6 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[230px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-                  <span className="text-[14px] ">KNOW ABOUT US</span>
+            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6">
+              {/* Button */}
+              <Link to="/about-us" className="w-full sm:w-auto">
+                <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#2A2A5C] px-6 py-2 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[48px] sm:h-[55px] w-full sm:w-[230px] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                  <span className="text-[12px] sm:text-[14px]">
+                    KNOW ABOUT US
+                  </span>
                   <span className="font-extralight opacity-50">|</span>
-                  <ChevronsRight className="w-5 h-5 text-[#2A2A5C]" />
+                  <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#2A2A5C]" />
                 </button>
               </Link>
 
+              {/* Director Image */}
               <img
                 src="/assets/HomePage/Director.png"
-                alt=""
-                className="h-[55px] w-[55px] object-cover rounded-full"
+                alt="Director"
+                className="w-12 h-12 sm:w-[55px] sm:h-[55px] object-cover rounded-full"
               />
-              <div className="text-left">
-                <p className="text-sm font-medium text-gray-800">Director</p>
-                <p className="font-semibold text-[#2A2A5C] text-[18px]">
+
+              {/* Text Section */}
+              <div className="text-center sm:text-left">
+                <p className="text-xs sm:text-sm font-medium text-gray-800">
+                  Director
+                </p>
+                <p className="font-semibold text-[#2A2A5C] text-[16px] sm:text-[18px]">
                   BestLoans
                 </p>
               </div>

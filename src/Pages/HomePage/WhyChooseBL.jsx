@@ -108,6 +108,8 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const WhyChooseBL = () => {
+  const Wrapper = window.innerWidth >= 768 ? motion.div : "div"; // Use motion.div for desktop, div for mobile
+
   // Animation variants
   const textVariants = {
     hidden: { opacity: 0, y: 100 },
@@ -222,12 +224,14 @@ const WhyChooseBL = () => {
         </div>
 
         {/* Image Section */}
-        <motion.div
+        <Wrapper
           className="relative flex justify-center items-center md:w-1/2"
-          variants={imageVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.8 }} // Trigger animation when 80% of the element is in view
+          {...(window.innerWidth >= 768 && {
+            variants: imageVariants,
+            initial: "hidden",
+            whileInView: "visible",
+            viewport: { once: true, amount: 0.8 },
+          })}
         >
           {/* Rotating Image */}
           <img
@@ -246,7 +250,7 @@ const WhyChooseBL = () => {
               />
             </div>
           </div>
-        </motion.div>
+        </Wrapper>
       </div>
     </div>
   );

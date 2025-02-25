@@ -175,76 +175,66 @@ const OurWorkingProcess = () => {
 
         {/* Steps */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {steps.map((step, index) => (
-            <motion.div
-              key={step.id}
-              className="text-center relative"
-              variants={stepVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.8 }} // Trigger animation when 80% of the element is in view
-              transition={{ delay: index * 0.3 }} // Sequential delay based on index
-            >
-              {/* Step Number */}
-              <span className="text-sm font-bold text-white bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] px-3 py-1 rounded-full absolute top-10 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                {step.step}
-              </span>
-              {/* Image */}
-              <div className="relative z-20 w-32 h-32 mx-auto mt-10">
-                <img
-                  src={step.image}
-                  alt={step.title}
-                  className="w-full h-full rounded-full object-cover z-20 absolute top-[30px] left-1/2 transform -translate-x-1/2"
-                />
-              </div>
-              <div className="relative z-10 mx-auto mb-4">
-                <div
-                  className="relative z-0 left-[70px] md:left-0 lg:left-6"
-                  dangerouslySetInnerHTML={{
-                    __html: `
-      <svg width="242" height="67" viewBox="0 0 242 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#BA8F40" />
-            <stop offset="50%" stop-color="#F4DA99" />
-            <stop offset="100%" stop-color="#C69347" />
-          </linearGradient>
-        </defs>
-        <path d="M239.497 33.8939L207.961 65.4318H4L35.5698 33.8939L4 2.35596H207.961L239.497 33.8939Z" stroke="url(#goldGradient)" stroke-width="3"/>
-      </svg>
-    `,
-                  }}
-                />
-                {/* <div
-                  className="relative z-0 left-[70px] md:left-0 lg:left-6"
-                  dangerouslySetInnerHTML={{
-                    __html: `
-      <svg width="242" height="67" viewBox="0 0 242 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M239.497 33.8939L207.961 65.4318H4L35.5698 33.8939L4 2.35596H207.961L239.497 33.8939Z" stroke="#33315B" stroke-width="3"/>
-      </svg>
-    `,
-                  }}
-                /> */}
+          {steps.map((step, index) => {
+            const isDesktop = window.innerWidth >= 768; // Only apply motion on md+
 
-                <div
-                  className="absolute left-1/2 -translate-x-1/2 top-[20px] z-0 opacity-30"
-                  dangerouslySetInnerHTML={{
-                    __html: `
-                      <svg width="136" height="32" viewBox="0 0 136 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M67.9555 0.758301C105.486 0.758301 135.894 7.52133 135.894 15.8938C135.894 24.2491 105.469 31.0292 67.9555 31.0292C30.425 31.0292 7.21871e-06 24.2491 7.21871e-06 15.8938C-0.0171143 7.53845 30.425 0.758301 67.9555 0.758301Z" fill="#000000" opacity="0.1"/>
-                      </svg>
-                    `,
-                  }}
-                />
-              </div>
+            const StepWrapper = isDesktop ? motion.div : "div"; // Conditionally use motion.div
 
-              {/* Content */}
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                {step.title}
-              </h3>
-              <p className="text-gray-500">{step.description}</p>
-            </motion.div>
-          ))}
+            return (
+              <StepWrapper
+                key={step.id}
+                className="text-center relative"
+                {...(isDesktop && {
+                  variants: stepVariants,
+                  initial: "hidden",
+                  whileInView: "visible",
+                  viewport: { once: true, amount: 0.8 },
+                  transition: { delay: index * 0.3 },
+                })}
+              >
+                {/* Step Number */}
+                <span className="text-sm font-bold text-white bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] px-3 py-1 rounded-full absolute top-10 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                  {step.step}
+                </span>
+
+                {/* Image */}
+                <div className="relative z-20 w-32 h-32 mx-auto mt-10">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="w-full h-full rounded-full object-cover z-20 absolute top-[30px] left-1/2 transform -translate-x-1/2"
+                  />
+                </div>
+
+                {/* SVG Icon */}
+                <div className="relative z-10 mx-auto mb-4 flex justify-center">
+                  <div
+                    className="relative z-0"
+                    dangerouslySetInnerHTML={{
+                      __html: `
+                <svg width="200" height="50" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto; display: block; margin: auto;">
+                  <defs>
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#BA8F40" />
+                      <stop offset="50%" stop-color="#F4DA99" />
+                      <stop offset="100%" stop-color="#C69347" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M195 25L170 50H5L30 25L5 0H170L195 25Z" stroke="url(#goldGradient)" stroke-width="3"/>
+                </svg>
+              `,
+                    }}
+                  />
+                </div>
+
+                {/* Content */}
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-gray-500">{step.description}</p>
+              </StepWrapper>
+            );
+          })}
         </div>
       </div>
     </div>

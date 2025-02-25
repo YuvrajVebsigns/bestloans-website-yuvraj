@@ -1,3 +1,68 @@
+// import { CheckCheck, ChevronsRight } from "lucide-react";
+// import React from "react";
+// import { motion } from "framer-motion";
+// import { useNavigate } from "react-router-dom";
+
+// const CreditReport = () => {
+//   const navigate = useNavigate();
+
+//   return (
+//     <div className="bg-blue-50 py-10">
+//       <div className="container mx-auto flex flex-col md:flex-row items-center">
+//         {/* Left Section: Image */}
+//         <div className="md:w-1/2 flex justify-center">
+//           <img
+//             src="/assets/HomePage/CreditImage.gif" // Replace with the actual path to the left-side image
+//             alt="Credit Report App Screenshot"
+//             className="w-3/4  md:w-[500px] mb-[-40px]"
+//           />
+//         </div>
+
+//         {/* Right Section: Content */}
+//         <motion.div
+//           className="md:w-1/2 mt-8 md:mt-0 md:pl-10"
+//           initial={{ opacity: 0, y: 50 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true, amount: 0.2 }}
+//           transition={{ duration: 0.8, ease: "easeOut" }}
+//         >
+//           <h2 className="text-3xl font-bold text-gray-800 mb-4">
+//             Get your latest FREE Credit Report
+//           </h2>
+//           <ul className="text-gray-700 space-y-2 mb-6">
+//             <li className="flex items-center">
+//               <CheckCheck className="text-blue-500" />
+//               <span className="ml-3">
+//                 <span className="font-bold text-yellow-500">2 CRORE+</span>{" "}
+//                 people have got their Credit Scores for FREE!
+//               </span>
+//             </li>
+//             <li className="flex items-center">
+//               <CheckCheck className="text-blue-500" />
+//               <span className="ml-3">Improve chances of bank approval</span>
+//             </li>
+//           </ul>
+//           <motion.button
+//             onClick={() => navigate("/know-your-cibil")}
+//             className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[300px] flex items-center justify-center space-x-2"
+//             initial={{ opacity: 0, scale: 0.9 }}
+//             whileInView={{ opacity: 1, scale: 1 }}
+//             viewport={{ once: true }}
+//             transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+//           >
+//             <span className="text-[12px] sm:text-[14px]">
+//               Check your FREE Credit Score
+//             </span>
+//             <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
+//           </motion.button>
+//         </motion.div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default CreditReport;
+
 import { CheckCheck, ChevronsRight } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
@@ -7,44 +72,48 @@ const CreditReport = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-blue-50 py-10">
+    <div className="bg-blue-50 py-10 px-4">
       <div className="container mx-auto flex flex-col md:flex-row items-center">
         {/* Left Section: Image */}
         <div className="md:w-1/2 flex justify-center">
           <img
-            src="/assets/HomePage/CreditImage.gif" // Replace with the actual path to the left-side image
+            src="/assets/HomePage/CreditImage.gif"
             alt="Credit Report App Screenshot"
-            className="w-3/4  md:w-[500px] mb-[-40px]"
+            className="w-3/4 md:w-1/2 lg:w-[500px] mb-[-20px] md:mb-[-40px]"
           />
         </div>
 
         {/* Right Section: Content */}
         <motion.div
-          className="md:w-1/2 mt-8 md:mt-0 md:pl-10"
+          className="md:w-1/2 mt-6 md:mt-0 md:pl-10 text-center md:text-left"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4">
             Get your latest FREE Credit Report
           </h2>
-          <ul className="text-gray-700 space-y-2 mb-6">
-            <li className="flex items-center">
-              <CheckCheck className="text-blue-500" />
-              <span className="ml-3">
+
+          <ul className="text-gray-700 space-y-3 mb-6">
+            <li className="flex items-start space-x-3">
+              <CheckCheck className="text-blue-500 min-w-[20px] sm:min-w-[24px]" />
+              <span className="text-sm sm:text-base">
                 <span className="font-bold text-yellow-500">2 CRORE+</span>{" "}
                 people have got their Credit Scores for FREE!
               </span>
             </li>
-            <li className="flex items-center">
-              <CheckCheck className="text-blue-500" />
-              <span className="ml-3">Improve chances of bank approval</span>
+            <li className="flex items-start space-x-3">
+              <CheckCheck className="text-blue-500 min-w-[20px] sm:min-w-[24px]" />
+              <span className="text-sm sm:text-base">
+                Improve chances of bank approval
+              </span>
             </li>
           </ul>
+
           <motion.button
-            onClick={() => navigate("/apply-loan")}
-            className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[300px] flex items-center justify-center space-x-2"
+            onClick={() => navigate("/know-your-cibil")}
+            className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-full sm:w-[300px] flex items-center justify-center space-x-2 mx-auto md:mx-0"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}

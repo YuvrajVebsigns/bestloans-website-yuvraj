@@ -1,11 +1,25 @@
 import React from "react";
 import { MoveRight } from "lucide-react"; // ✅ Correct way to import
+import { Link, useNavigate } from "react-router-dom";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import XIcon from "@mui/icons-material/X";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 
 const Footer = () => {
+  const navigate = useNavigate();
+
+  const handleServiceClick = () => {
+    sessionStorage.setItem("skipScrollToTop", "true"); // Set flag
+    navigate("/"); // Navigate to Home
+    setTimeout(() => {
+      const element = document.getElementById("home-cards");
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 100); // Delay to ensure navigation happens first
+  };
+
   return (
     <footer className="bg-[#33315b] text-white py-12 font-helvetica">
       <div className="container mx-auto px-6 md:px-20 grid grid-cols-1 md:grid-cols-4 gap-10">
@@ -61,22 +75,31 @@ const Footer = () => {
           <h2 className="text-xl font-bold mb-4">Explore</h2>
           <ul className="space-y-2 text-[18px] text-[#c5c5c5]">
             {[
-              "About Us",
-              "Our Services",
-              "Meet The Team",
-              "Recent News",
-              "Contact",
+              { label: "About Us", path: "/about-us" },
+              // { label: "Meet The Team", path: "/team" },
+              { label: "Recent News", path: "/blogs" },
+              { label: "Contact", path: "/contact-us" },
             ].map((item) => (
               <li
-                key={item}
+                key={item.label}
                 className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] block"
               >
-                <span className="relative inline-block">
-                  {item}
+                <Link to={item.path} className="relative inline-block">
+                  {item.label}
                   <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
-                </span>
+                </Link>
               </li>
             ))}
+            {/* Special case for "Our Services" */}
+            <li
+              className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] block"
+              onClick={handleServiceClick}
+            >
+              <span className="relative inline-block">
+                Our Services
+                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+              </span>
+            </li>
           </ul>
         </div>
 
@@ -120,7 +143,7 @@ const Footer = () => {
             <span className="text-[#00CEE5]">
               <i className="fa fa-paper-plane" aria-hidden="true"></i>
             </span>
-            <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
+            <p className="relative group cursor-pointer transition-colors text-lg duration-300 hover:text-[#00CEE5]">
               bestloans19@gmail.com
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
             </p>
@@ -131,7 +154,7 @@ const Footer = () => {
             <span className="text-[#00CEE5]">
               <i className="fa fa-phone" aria-hidden="true"></i>
             </span>
-            <p className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
+            <p className="relative group cursor-pointer text-lg transition-colors duration-300 hover:text-[#00CEE5]">
               +91 8976288431
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
             </p>
@@ -144,71 +167,47 @@ const Footer = () => {
         <div className="border-t border-white-700"></div>
       </div>
       <div className="mt-10 pt-6 px-[135px]">
-        <div className="flex justify-between items-center flex-col md:flex-row">
+        <div className="flex flex-col md:flex-row justify-between items-center w-full">
           {/* Social Section */}
-          <div className="flex space-x-6 mb-4 md:mb-0">
-            <button
-              onClick={() => window.open("https://www.facebook.com", "_blank")}
-              className="p-1 rounded-full bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
-            >
-              <img
-                src="/assets/Icons/FacebookIcon.png"
-                alt="Facebook Icon"
-                className="h-[44px] w-[44px]"
-              />
-            </button>
-
-            <button
-              onClick={() =>
-                window.open(
-                  "https://www.linkedin.com/company/best-loans-india/?originalSubdomain=in",
-                  "_blank"
-                )
-              }
-              className="p-1 rounded-full bg-transparent border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
-            >
-              <img
-                src="/assets/Icons/LinkedinIcon.png"
-                alt="LinkedIn Icon"
-                className="h-[44px] w-[44px]"
-              />
-            </button>
-
-            <button
-              onClick={() =>
-                window.open(
-                  "https://www.instagram.com/_besthomeloans_?igsh=MTByZGlxam44YTA3bQ==",
-                  "_blank"
-                )
-              }
-              className="p-1 bg-transparent rounded-full border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
-            >
-              <img
-                src="/assets/Icons/InstagramIcon.png"
-                alt="Instagram Icon"
-                className="h-[44px] w-[44px]"
-              />
-            </button>
-
-            <button
-              onClick={() =>
-                window.open(
-                  "https://www.google.com/search?q=Best+Loans+by+faceless+loans&stick=H4sIAAAAAAAA_-NgU1I1qDBOSjZKSjM0MDO0MLA0N7S0MqhITjOzNEs0TjMyM0k1MTGwWMQq45RaXKLgk5-YV6yQVKmQlpicmpNaXKyQAxIBABRqP25IAAAA&hl=en&mat=CcsZDTtQ0fzPElcBmzl_pZF7QX7Wpy0pqWpdIIyxy_vKLEip5W25J9YwK7_Su303OLVWaY61_LURfBobIsoMkL4CoX_P-id5EEM4SnzVyabEm6_EP7pYscC02LGsv9QOO10&authuser=0",
-                  "_blank"
-                )
-              }
-              className="p-1 bg-transparent rounded-full border border-[gray] hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
-            >
-              <img
-                src="/assets/Icons/GoogleBusiness.png"
-                alt="Google Business Icon"
-                className="h-[44px] w-[44px]"
-              />
-            </button>
+          <div className="flex flex-nowrap justify-center md:justify-start gap-x-4 mb-4 md:mb-0">
+            {[
+              {
+                link: "https://www.facebook.com/share/18mbYKfhWv/?mibextid=wwXIfr",
+                icon: "FacebookIcon.png",
+                alt: "Facebook Icon",
+              },
+              {
+                link: "https://www.linkedin.com/company/best-loans-india/?originalSubdomain=in",
+                icon: "LinkedinIcon.png",
+                alt: "LinkedIn Icon",
+              },
+              {
+                link: "https://www.instagram.com/_besthomeloans_?igsh=MTByZGlxam44YTA3bQ==",
+                icon: "InstagramIcon.png",
+                alt: "Instagram Icon",
+              },
+              {
+                link: "https://www.google.com/search?q=Best+Loans+by+faceless+loans&stick=H4sIAAAAAAAA_-NgU1I1qDBOSjZKSjM0MDO0MLA0N7S0MqhITjOzNEs0TjMyM0k1MTGwWMQq45RaXKLgk5-YV6yQVKmQlpicmpNaXKyQAxIBABRqP25IAAAA&hl=en&mat=CcsZDTtQ0fzPElcBmzl_pZF7QX7Wpy0pqWpdIIyxy_vKLEip5W25J9YwK7_Su303OLVWaY61_LURfBobIsoMkL4CoX_P-id5EEM4SnzVyabEm6_EP7pYscC02LGsv9QOO10&authuser=0",
+                icon: "GoogleBusiness.png",
+                alt: "Google Business Icon",
+              },
+            ].map((item, index) => (
+              <button
+                key={index}
+                onClick={() => window.open(item.link, "_blank")}
+                className="w-[44px] h-[44px] flex items-center justify-center rounded-full bg-transparent border border-gray-400 hover:bg-[#00CEE5] transform transition-transform duration-300 hover:scale-110"
+              >
+                <img
+                  src={`/assets/Icons/${item.icon}`}
+                  alt={item.alt}
+                  className="w-[35px] h-[35px]" // Adjust the icon size inside the button
+                />
+              </button>
+            ))}
           </div>
 
           {/* Copyright Section */}
-          <div className="text-base text-gray-400 mt-4 md:mt-0">
+          <div className="text-sm sm:text-base text-gray-400 mt-4 md:mt-0">
             © Copyright 2025 By Best Loans.
           </div>
         </div>

@@ -31,10 +31,16 @@ const Calendar = ({ onDateSelect }) => {
 
   const handleDateClick = (day) => {
     const selectedDate = new Date(currentYear, currentMonth, day);
+  
+    // ✅ Fix: Get local YYYY-MM-DD format instead of UTC shifted date
+    const formattedDate = selectedDate.toLocaleDateString("en-CA");
+  
     if (onDateSelect) {
-      onDateSelect(selectedDate);
+      onDateSelect(formattedDate); // Pass formatted date
     }
   };
+  
+  
 
   const handleNext = (e) => {
     e.preventDefault(); // Prevent default form submission or reload

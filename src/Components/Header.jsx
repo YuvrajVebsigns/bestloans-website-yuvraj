@@ -823,9 +823,10 @@ import React, { useState } from "react";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import CallIcon from "@mui/icons-material/Call";
 import EmailIcon from "@mui/icons-material/Email";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Header = () => {
+  const navigate = useNavigate();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0); // New state for scroll progress
@@ -885,6 +886,23 @@ const Header = () => {
     }
   };
 
+  // Check if tokens exist in localStorage
+  const isLoggedIn =
+    localStorage.getItem("jwt_token") &&
+    localStorage.getItem("public_id") &&
+    localStorage.getItem("refresh_token");
+
+  const handleLogout = () => {
+    // Remove tokens from localStorage
+    localStorage.removeItem("jwt_token");
+    localStorage.removeItem("public_id");
+    localStorage.removeItem("refresh_token");
+    localStorage.removeItem("co_applicant_id");
+
+    // Redirect to home or login page
+    navigate("/");
+  };
+
   return (
     <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-helvetica text-[18px]">
       {/* Top Section */}
@@ -924,10 +942,16 @@ const Header = () => {
             {/* <a href="#" className="text-[#33315B]">
               <Youtube />
             </a> */}
-            <a href="#" className="text-[#33315B]">
+            <a
+              href="https://www.facebook.com/share/18mbYKfhWv/?mibextid=wwXIfr"
+              className="text-[#33315B]"
+            >
               <Facebook />
             </a>
-            <a href="#" className="text-[#33315B]">
+            <a
+              href="https://www.instagram.com/_besthomeloans_/?igsh=MTByZGlxam44YTA3bQ%3D%3D#"
+              className="text-[#33315B]"
+            >
               <Instagram />
             </a>
             <a href="#" className="text-[#33315B]" onClick={toggleSearch}>
@@ -973,8 +997,8 @@ const Header = () => {
             About Us
           </Link>
           {/* <Link to="/faqs" className="hover:text-blue-700">
-            FAQ's
-          </Link> */}
+        FAQ's
+      </Link> */}
           <Link to="/contact-us" className="hover:text-blue-700">
             Contact Us
           </Link>
@@ -984,9 +1008,20 @@ const Header = () => {
           <Link to="/blogs" className="hover:text-blue-700">
             News Letters/Blogs
           </Link>
-          <Link to="/login" className="hover:text-blue-700">
-            Login
-          </Link>
+
+          {isLoggedIn ? (
+            <button
+              onClick={handleLogout}
+              className="hover:text-red-700 transition-all duration-300"
+            >
+              <Link to="/">Logout</Link>
+            </button>
+          ) : (
+            <Link to="/login" className="hover:text-blue-700">
+              Login
+            </Link>
+          )}
+
           <Link to="/know-your-cibil">
             <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-4 py-2 rounded font-semibold hover:bg-gradient-to-r hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition-all duration-300">
               Know Your CIBIL
@@ -1006,26 +1041,66 @@ const Header = () => {
               &times;
             </button>
             <nav className="flex flex-col space-y-4">
-              <Link to="/" className="text-[#33315B]">
+              <Link to="/" className="text-[#33315B]" onClick={toggleDrawer}>
                 Home
               </Link>
-              <Link to="/about-us" className="text-[#33315B]">
+              <Link
+                to="/about-us"
+                className="text-[#33315B]"
+                onClick={toggleDrawer}
+              >
                 About Us
               </Link>
-              <Link to="/contact-us" className="text-[#33315B]">
+              <Link
+                to="/contact-us"
+                className="text-[#33315B]"
+                onClick={toggleDrawer}
+              >
                 Contact Us
               </Link>
-              <Link to="/loan-calculator" className="text-[#33315B]">
+              <Link
+                to="/loan-calculator"
+                className="text-[#33315B]"
+                onClick={toggleDrawer}
+              >
                 Calculator
               </Link>
-              <Link to="/blogs" className="text-[#33315B]">
+              <Link
+                to="/blogs"
+                className="text-[#33315B]"
+                onClick={toggleDrawer}
+              >
                 News Letters/Blogs
               </Link>
-              <Link to="/login" className="text-[#33315B]">
-                Login
-              </Link>
-              <Link to="/know-your-cibil">
-                <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-4 py-2 rounded font-semibold">
+
+              {localStorage.getItem("jwt_token") &&
+              localStorage.getItem("public_id") &&
+              localStorage.getItem("refresh_token") ? (
+                <button
+                  onClick={() => {
+                    localStorage.removeItem("jwt_token");
+                    localStorage.removeItem("public_id");
+                    localStorage.removeItem("refresh_token");
+                    localStorage.removeItem("co_applicant_id");
+                    toggleDrawer();
+                    navigate("/"); // Redirect to home page
+                  }}
+                  className="text-[#33315B] text-left"
+                >
+                  Logout
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  className="text-[#33315B]"
+                  onClick={toggleDrawer}
+                >
+                  Login
+                </Link>
+              )}
+
+              <Link to="/know-your-cibil" onClick={toggleDrawer}>
+                <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] px-4 py-2 rounded font-semibold">
                   Know Your CIBIL
                 </button>
               </Link>
@@ -1033,6 +1108,7 @@ const Header = () => {
           </div>
         </div>
       )}
+
       {/* Scroll Progress Bar */}
       <div
         className="fixed bottom-0 left-0 w-full sm:left-0 sm:right-auto"
@@ -1054,7 +1130,7 @@ const Header = () => {
         <div
           id="search-overlay"
           className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center transition-opacity duration-500 ease-out"
-          onClick={handleOutsideClick}
+          onClick={handleOutsideClick} // This will close the modal when clicking outside
           style={{
             zIndex: 9999,
             opacity: isSearchOpen ? 1 : 0, // Fade in the overlay
@@ -1067,6 +1143,7 @@ const Header = () => {
               transform: isSearchOpen ? "scale(1)" : "scale(0.9)", // Add scale animation to popup
               opacity: isSearchOpen ? 1 : 0, // Fade in the popup
             }}
+            onClick={(e) => e.stopPropagation()} // ⬅️ This stops clicks inside the popup from closing it
           >
             {/* Close Button */}
             <button
@@ -1078,20 +1155,11 @@ const Header = () => {
             </button>
 
             {/* Search Input */}
-            <div
-              className="flex items-center border border-gray-300 rounded-md overflow-hidden transition-all duration-300 ease-in-out"
-              style={{
-                transform: isSearchOpen ? "scale(1)" : "scale(0.95)", // Animate the input field
-              }}
-            >
+            <div className="flex items-center border border-gray-300 rounded-md overflow-hidden transition-all duration-300 ease-in-out">
               <input
                 type="text"
-                className="w-full p-3 outline-none text-sm sm:text-base"
+                className="w-full p-3 outline-none text-sm sm:text-base text-black" // ✅ Ensures text is visible
                 placeholder="Search..."
-                style={{
-                  opacity: isSearchOpen ? 1 : 0, // Fade in the input field
-                  transform: isSearchOpen ? "scale(1)" : "scale(0.95)", // Slightly scale up the input field
-                }}
               />
               <button className="bg-[#00CDE5] text-white px-4 py-3 text-sm sm:text-base">
                 <i className="fa fa-search"></i>

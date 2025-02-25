@@ -221,8 +221,8 @@ const HomePage = () => {
   return (
     <div className="font-helvetica text-[18px]">
       <Header />
-      <div className="relative h-[110vh] mt-[175px]">
-        <video
+      <div className="relative h-[110vh] mt-[80px] sm:mt-[120px] md:mt-[175px]">
+      <video
           autoPlay
           loop
           muted

@@ -204,6 +204,7 @@ const HomeCards = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
+      id="home-cards"
     >
       <motion.div className="max-w-7xl mx-auto" variants={containerVariants}>
         {/* Heading */}

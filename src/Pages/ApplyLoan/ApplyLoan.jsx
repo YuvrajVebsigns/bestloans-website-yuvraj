@@ -1,19 +1,82 @@
-import { ChevronsRight, Search } from "lucide-react";
 import React, { useState } from "react";
-import Header from "../../Components/Header";
-import Footer from "../../Components/Footer";
 import Calendar from "../../Components/Calendar";
+import { authenticateApplicant } from "../../api/api";
+import { toast } from "react-toastify";
 
-const ApplyLoan = () => {
+const ApplyLoan = ({
+  formData,
+  onFormChange,
+  applicantType,
+  setApplicantType,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [rerender, setRerender] = useState(false);
   const [isMartialStatusOpen, setIsMartialStatusOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState("Loan Years");
   const [selectedOptionMartialStatus, setSelectedOptionMartialStatus] =
     useState("Martial Status");
+  const [isMartialStatusOpenCoApplicant, setIsMartialStatusOpenCoApplicant] =
+    useState(false);
+  const [
+    selectedOptionMartialStatusCoApplicant,
+    setSelectedOptionMartialStatusCoApplicant,
+  ] = useState("Select Marital Status");
+  const [loading, setLoading] = useState(false);
+
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isCalendarOpenCoApplicant, setIsCalendarOpenCoApplicant] =
+    useState(false);
+  const [selectedDateCoApplicant, setSelectedDateCoApplicant] = useState(null);
   const [selectedState, setSelectedState] = useState("Select State");
   const [isDropdownOpenState, setIsDropdownOpenState] = useState(false);
+  // const [applicantType, setApplicantType] = useState("justMe");
+  const [isdCode, setIsdCode] = useState("+91");
+  const [isGenderOpen, setIsGenderOpen] = useState(false);
+  const [selectedOptionGender, setSelectedOptionGender] = useState("Gender");
+  const [isCoApplicantGenderOpen, setIsCoApplicantGenderOpen] = useState(false);
+  const [selectedOptionCoApplicantGender, setSelectedOptionCoApplicantGender] =
+    useState("Gender");
+  const [formDataApplicant, setFormDataApplicant] = useState({
+    applicant_first_name: "",
+    applicant_middle_name: "",
+    applicant_last_name: "",
+    applicant_gender: "",
+    applicant_marital_status: "",
+    dependent: "",
+    applicant_father_first_name: "",
+    applicant_father_middle_name: "",
+    applicant_father_last_name: "",
+    applicant_residence: "",
+    applicant_DOB: "",
+    applicant_qualification: "",
+    applicant_pan_number: "",
+    monthly_income: "",
+    monthly_emi: "",
+    loan_amount: "",
+    bank_with_partner: "",
+  });
+
+  const [formDataCoApplicant, setFormDataCoApplicant] = useState({
+    co_applicant_first_name: "",
+    co_applicant_middle_name: "",
+    co_applicant_last_name: "",
+    co_applicant_gender: "",
+    co_applicant_marital_status: "",
+    co_applicant_relationship: "",
+    co_applicant_father_first_name: "",
+    co_applicant_father_middle_name: "",
+    co_applicant_father_last_name: "",
+    co_applicant_residence: "",
+    co_applicant_DOB: "",
+    co_applicant_qualification: "",
+    co_applicant_pan_number: "",
+    monthly_income: "",
+    monthly_emi: "",
+    co_applicant_mobile: "",
+    co_applicant_isd_code: "+91",
+    co_applicant_email: "",
+  });
 
   const options = Array.from(
     { length: 25 },
@@ -58,6 +121,20 @@ const ApplyLoan = () => {
   ];
 
   const toggleDropdown = () => setIsOpen(!isOpen);
+  const toggleDropdownGender = () => setIsGenderOpen(!isGenderOpen);
+  const toggleDropdownCoApplicantGender = () =>
+    setIsCoApplicantGenderOpen(!isCoApplicantGenderOpen);
+
+  const handleStatusClickGender = (genderStatusOptions) => {
+    setSelectedOptionGender(genderStatusOptions);
+    setIsMartialStatusOpen(false);
+  };
+  const handleStatusClickCoApplicantGender = (
+    genderStatusCoApplicantOptions
+  ) => {
+    setSelectedOptionCoApplicantGender(genderStatusCoApplicantOptions);
+  };
+
   const toggleDropdownMartial = () =>
     setIsMartialStatusOpen(!isMartialStatusOpen);
 
@@ -73,11 +150,33 @@ const ApplyLoan = () => {
     setSelectedDate(date);
     setIsCalendarOpen(false); // Close the popup after selecting a date
   };
+  const handleDateSelectCoApplicant = (date) => {
+    setSelectedDateCoApplicant(date);
+    setIsCalendarOpenCoApplicant(false);
+  };
 
   const formatDate = (date) => {
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
-    const year = date.getFullYear();
+    if (!date) return "DD/MM/YYYY"; // Default placeholder
+
+    let parsedDate;
+
+    if (typeof date === "string") {
+      const [year, month, day] = date.split("-").map(Number);
+      parsedDate = new Date(year, month - 1, day);
+    } else {
+      parsedDate = new Date(date);
+    }
+
+    if (isNaN(parsedDate.getTime())) {
+      console.error("Invalid date:", date);
+      return "Invalid Date";
+    }
+
+    // ✅ Ensure IST is used
+    const day = String(parsedDate.getDate()).padStart(2, "0");
+    const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
+    const year = parsedDate.getFullYear();
+
     return `${day}/${month}/${year}`;
   };
 
@@ -93,9 +192,73 @@ const ApplyLoan = () => {
     setIsDropdownOpenState(false);
   };
 
+  const handleISDChange = (e) => {
+    let value = e.target.value;
+    if (!value.startsWith("+91")) {
+      value = "+91"; // Ensure the value always starts with +91
+    }
+    setIsdCode(value);
+  };
+
+  const toggleDropdownMartialCoApplicant = () => {
+    setIsMartialStatusOpenCoApplicant(!isMartialStatusOpenCoApplicant);
+  };
+
+  const handleStatusClickCoApplicant = (status) => {
+    setSelectedOptionMartialStatusCoApplicant(status);
+    setIsMartialStatusOpenCoApplicant(false);
+  };
+
+  const handleInputChange = (e) => {
+    let name, value;
+
+    if (typeof e === "string") {
+      name = "applicant_DOB";
+      value = e;
+    } else if (e?.target) {
+      ({ name: name, value: value } = e.target);
+    } else {
+      console.error("handleInputChange received invalid input:", e);
+      return;
+    }
+
+    setFormDataApplicant((prevData) => {
+      const updatedData = { ...prevData, [name]: value };
+      console.log("Updated Form Data:", updatedData);
+      return updatedData;
+    });
+
+    setRerender((prev) => !prev); // Force UI update
+    onFormChange({ [name]: value });
+  };
+
+  const handleCoApplicantInputChange = (e, setRerender, onFormChange) => {
+    let name, value;
+
+    if (typeof e === "string") {
+      name = "co_applicant_DOB";
+      value = e;
+    } else if (e?.target) {
+      ({ name: name, value: value } = e.target);
+    } else {
+      console.error("handleCoApplicantInputChange received invalid input:", e);
+      return;
+    }
+
+    setFormDataCoApplicant((prevData) => {
+      const updatedData = { ...prevData, [name]: value };
+      console.log("Updated Co-Applicant Form Data:", updatedData);
+      return updatedData;
+    });
+    console.log("Event Name:", name, "Value:", value);
+
+    setRerender((prev) => !prev); // Force UI update
+    onFormChange({ [name]: value });
+  };
+
   return (
     <div className="font-helvetica text-[18px]">
-      <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
+      {/* <Header style={{ backgroundColor: "#ffffff", color: "black" }} /> */}
 
       {/* Hero Section */}
       {/* <div
@@ -115,71 +278,116 @@ const ApplyLoan = () => {
       </div> */}
 
       {/* Main Content */}
-      <div className="flex flex-col justify-center items-center min-h-screen mt-32 bg-white">
+      <div className="flex flex-col justify-center items-center min-h-screen  bg-white">
         {/* Loan Details Section */}
+        <div className="flex justify-center items-center mb-2 space-x-4 mt-10">
+          <label className="flex items-center space-x-2">
+            <input
+              type="radio"
+              name="applicantType"
+              value="justMe"
+              checked={applicantType === "justMe"}
+              onChange={(e) => setApplicantType(e.target.value)}
+              className="w-5 h-5 appearance-none border-2 border-[#33315B] rounded-full checked:bg-[#33315B] checked:border-[#33315B] cursor-pointer"
+            />
+            <span className="text-lg font-medium">Just Me</span>
+          </label>
+          <label className="flex items-center space-x-2">
+            <input
+              type="radio"
+              name="applicantType"
+              value="meAndCoApplicant"
+              checked={applicantType === "meAndCoApplicant"}
+              onChange={(e) => setApplicantType(e.target.value)}
+              className="w-5 h-5 appearance-none border-2 border-[#33315B] rounded-full checked:bg-[#33315B] checked:border-[#33315B] cursor-pointer"
+            />
+            <span className="text-lg font-medium">Me & Co-Applicant</span>
+          </label>
+        </div>
         <div className="bg-gray-100 w-full max-w-[1100px] p-6 mt-10 mb-8">
+          {/* Radio Buttons Section */}
           <h2 className="text-4xl font-semibold text-gray-800 mb-4">
-            Loan Details
+            Applicant Details
           </h2>
           <div className="border mb-10"></div>
-          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Loan Amount */}
             <div className="col-span-1">
-              <label htmlFor="loanAmount" className="block font-medium mb-2">
-                Loan Amount*
+              <label
+                htmlFor="applicant_first_name"
+                className="block font-medium mb-2"
+              >
+                Applicant First Name*
               </label>
               <input
-                id="loanAmount"
+                id="applicant_first_name"
                 type="text"
-                placeholder="Enter Loan Amount"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
+                name="applicant_first_name"
+                placeholder="Enter First Name"
+                value={formDataApplicant.applicant_first_name}
+                onChange={handleInputChange}
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#BA8F40]"
               />
             </div>
 
             {/* Monthly Income */}
             <div className="col-span-1">
-              <label htmlFor="monthlyIncome" className="block font-medium mb-2">
-                Monthly Income*
+              <label
+                htmlFor="applicant_middle_name"
+                className="block font-medium mb-2"
+              >
+                Applicant Middle Name*
               </label>
               <input
-                id="monthlyIncome"
+                id="applicant_middle_name"
                 type="text"
-                placeholder="Enter Monthly Income"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
+                name="applicant_middle_name"
+                placeholder="Enter Middle Name"
+                value={formDataApplicant?.applicant_middle_name || ""}
+                onChange={handleInputChange}
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#BA8F40]"
               />
             </div>
 
             {/* Purpose of Loan */}
             <div className="col-span-1">
               <label
-                htmlFor="purposeOfLoan"
-                className="block text-gray-700 font-medium mb-2"
+                htmlFor="applicant_last_name"
+                className="block font-medium mb-2"
               >
-                Purpose of Loan*
+                Applicant Last Name*
               </label>
-              <div className="w-full p-4 bg-white h-[67px] flex items-center">
-                <span className="text-gray-700">Home Loan</span>
-              </div>
+              <input
+                id="applicant_last_name"
+                type="text"
+                name="applicant_last_name"
+                placeholder="Enter Last Name"
+                value={formDataApplicant?.applicant_last_name || ""}
+                onChange={handleInputChange}
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#BA8F40]"
+              />
             </div>
 
-            {/* Loan Years */}
+            {/* Gender */}
+
             <div className="col-span-1">
               <label
-                htmlFor="loanYears"
+                htmlFor="gender"
                 className="block text-gray-700 font-medium mb-2"
               >
-                Loan Years*
+                Gender*
               </label>
               <div className="relative w-full">
-                {/* Dropdown Header */}
                 <div
-                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center"
-                  onClick={toggleDropdown}
+                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                  onClick={() => setIsGenderOpen(!isGenderOpen)}
                 >
-                  <span className="text-gray-700">{selectedOption}</span>
+                  <span className="text-gray-700">
+                    {formDataApplicant?.applicant_gender || "Select Gender"}
+                  </span>
                   <svg
                     className={`w-5 h-5 text-gray-500 transform transition-transform ${
-                      isOpen ? "rotate-180" : ""
+                      isGenderOpen ? "rotate-180" : ""
                     }`}
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
@@ -193,72 +401,24 @@ const ApplyLoan = () => {
                   </svg>
                 </div>
 
-                {/* Dropdown Menu */}
-                {isOpen && (
+                {isGenderOpen && (
                   <ul className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg max-h-60 overflow-y-auto">
-                    {options.map((option, index) => (
+                    {["MALE", "FEMALE", "OTHER"].map((gender, index) => (
                       <li
                         key={index}
-                        onClick={() => handleOptionClick(option)}
+                        onClick={() =>
+                          handleInputChange({
+                            target: { name: "applicant_gender", value: gender },
+                          })
+                        }
                         className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
                       >
-                        {option}
+                        {gender}
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-            </div>
-          </form>
-        </div>
-
-        {/* Personal Details Section */}
-        <div className="bg-gray-100 w-full max-w-[1100px] p-6 mb-10">
-          <h2 className="text-4xl font-semibold text-gray-800 mb-4">
-            Personal Details
-          </h2>
-          <div className="border mb-10"></div>
-          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Full Name */}
-            <div className="col-span-1">
-              <label htmlFor="fullName" className="block font-medium mb-2">
-                Full Name*
-              </label>
-              <input
-                id="fullName"
-                type="text"
-                placeholder="Enter Full Name"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
-              />
-            </div>
-
-            {/* Email */}
-            <div className="col-span-1">
-              <label htmlFor="Email" className="block font-medium mb-2">
-                Email*
-              </label>
-              <input
-                id="Email"
-                type="email"
-                placeholder="Enter Email"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
-              />
-            </div>
-
-            {/* Mobile Number */}
-            <div className="col-span-1">
-              <label
-                htmlFor="mobileNumber"
-                className="block text-gray-700 font-medium mb-2"
-              >
-                Mobile Number*
-              </label>
-              <input
-                id="mobileNumber"
-                type="number"
-                placeholder="Enter Mobile Number"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
-              />
             </div>
 
             {/* Marital Status */}
@@ -272,15 +432,16 @@ const ApplyLoan = () => {
               <div className="relative w-full">
                 {/* Dropdown Header */}
                 <div
-                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center"
-                  onClick={toggleDropdownMartial}
+                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                  onClick={() => setIsMartialStatusOpen(!isMartialStatusOpen)}
                 >
                   <span className="text-gray-700">
-                    {selectedOptionMartialStatus}
+                    {formDataApplicant?.applicant_marital_status ||
+                      "Select Marital Status"}
                   </span>
                   <svg
                     className={`w-5 h-5 text-gray-500 transform transition-transform ${
-                      isOpen ? "rotate-180" : ""
+                      isMartialStatusOpen ? "rotate-180" : ""
                     }`}
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
@@ -298,17 +459,24 @@ const ApplyLoan = () => {
                 {isMartialStatusOpen && (
                   <ul className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg max-h-60 overflow-y-auto">
                     {[
-                      "Single",
-                      "Married",
-                      "Divorced",
-                      "Widowed",
-                      "Separated",
-                      "Engaged",
-                      "In a Relationship",
+                      "SINGLE",
+                      "MARRIED",
+                      "DIVORCED",
+                      "WIDOWED",
+                      "SEPARATED",
+                      "ENGAGED",
+                      "IN A RELATIONSHIP",
                     ].map((status, index) => (
                       <li
                         key={index}
-                        onClick={() => handleStatusClick(status)}
+                        onClick={() =>
+                          handleInputChange({
+                            target: {
+                              name: "applicant_marital_status",
+                              value: status,
+                            },
+                          })
+                        }
                         className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
                       >
                         {status}
@@ -317,6 +485,90 @@ const ApplyLoan = () => {
                   </ul>
                 )}
               </div>
+            </div>
+
+            <div className="col-span-1">
+              <label htmlFor="dependent" className="block font-medium mb-2">
+                Number of Members Dependent*
+              </label>
+              <input
+                id="dependent"
+                type="number"
+                name="dependent"
+                placeholder="Members Dependent"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                value={formDataApplicant?.dependent || ""}
+                onChange={handleInputChange}
+              />
+            </div>
+
+            <div className="col-span-1">
+              <label
+                htmlFor="fatherFirstName"
+                className="block font-medium mb-2"
+              >
+                Applicant Father First Name*
+              </label>
+              <input
+                id="fatherFirstName"
+                type="text"
+                name="applicant_father_first_name"
+                placeholder="Enter Father First Name"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                value={formDataApplicant?.applicant_father_first_name || ""}
+                onChange={handleInputChange}
+              />
+            </div>
+
+            <div className="col-span-1">
+              <label
+                htmlFor="fatherMiddleName"
+                className="block font-medium mb-2"
+              >
+                Applicant Father Middle Name*
+              </label>
+              <input
+                id="fatherMiddleName"
+                type="text"
+                name="applicant_father_middle_name"
+                placeholder="Enter Father Middle Name"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                value={formDataApplicant?.applicant_father_middle_name || ""}
+                onChange={handleInputChange}
+              />
+            </div>
+
+            <div className="col-span-1">
+              <label
+                htmlFor="fatherLastName"
+                className="block font-medium mb-2"
+              >
+                Applicant Father Last Name*
+              </label>
+              <input
+                id="fatherLastName"
+                type="text"
+                name="applicant_father_last_name"
+                placeholder="Enter Father Last Name"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                value={formDataApplicant?.applicant_father_last_name || ""}
+                onChange={handleInputChange}
+              />
+            </div>
+
+            <div className="col-span-1">
+              <label htmlFor="residence" className="block font-medium mb-2">
+                Applicant Residence (Nationality)*
+              </label>
+              <input
+                id="residence"
+                type="text"
+                name="applicant_residence"
+                placeholder="Enter Residence (Nationality)"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                value={formDataApplicant?.applicant_residence || ""}
+                onChange={handleInputChange}
+              />
             </div>
 
             {/* Birth Date */}
@@ -330,12 +582,21 @@ const ApplyLoan = () => {
               <div className="relative w-full">
                 {/* Input Field to Trigger Calendar */}
                 <div
-                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center"
+                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
                   onClick={() => setIsCalendarOpen(!isCalendarOpen)}
                 >
                   <span className="text-gray-700">
-                    {selectedDate ? formatDate(selectedDate) : "DD/MM/YYYY"}
+                    {console.log(
+                      "Formatted Date Debug:",
+                      formDataApplicant?.applicant_DOB,
+                      "->",
+                      formatDate(formDataApplicant?.applicant_DOB)
+                    )}
+                    {formDataApplicant?.applicant_DOB
+                      ? formatDate(formDataApplicant.applicant_DOB)
+                      : "DD/MM/YYYY"}
                   </span>
+
                   <svg
                     className="w-5 h-5 text-gray-500"
                     xmlns="http://www.w3.org/2000/svg"
@@ -352,140 +613,680 @@ const ApplyLoan = () => {
 
                 {/* Calendar Popup */}
                 {isCalendarOpen && (
-                  <div className="absolute z-10 top-full left-0 w-full mt-2">
-                    <Calendar onDateSelect={(date) => handleDateSelect(date)} />
+                  <div className="absolute z-10 top-full left-0 w-full mt-2 bg-white border border-gray-300 rounded-md shadow-lg">
+                    <Calendar
+                      onDateSelect={(formattedDate) => {
+                        handleInputChange(formattedDate); // Just pass the date directly
+                        setIsCalendarOpen(false);
+                      }}
+                    />
                   </div>
                 )}
               </div>
             </div>
-          </form>
-        </div>
 
-        {/* Address Details Section */}
-        <div className="bg-gray-100 w-full max-w-[1100px] p-6 mb-10">
-          <h2 className="text-4xl font-semibold text-gray-800 mb-4">
-            Address Details
-          </h2>
-          <div className="border mb-10"></div>
-          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* House No/Name */}
             <div className="col-span-1">
-              <label htmlFor="houseName" className="block font-medium mb-2">
-                House No/Name*
+              <label
+                htmlFor="applicantQualification"
+                className="block font-medium mb-2"
+              >
+                Applicant Qualification*
               </label>
               <input
-                id="houseName"
+                id="applicantQualification"
                 type="text"
-                placeholder="House No/Name"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
+                name="applicant_qualification"
+                placeholder="Enter Qualification"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                value={formDataApplicant?.applicant_qualification || ""}
+                onChange={handleInputChange}
               />
             </div>
 
-            {/* Street */}
             <div className="col-span-1">
-              <label htmlFor="Street" className="block font-medium mb-2">
-                Street*
+              <label htmlFor="applicantPAN" className="block font-medium mb-2">
+                Applicant PAN Number*
               </label>
               <input
-                id="Street"
+                id="applicantPAN"
                 type="text"
-                placeholder="Enter Street"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
+                name="applicant_pan_number"
+                placeholder="Enter PAN Number"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] uppercase"
+                value={formDataApplicant?.applicant_pan_number || ""}
+                onChange={handleInputChange}
+                maxLength={10}
+                pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+                title="PAN should be in the format ABCDE1234F"
               />
             </div>
 
-            {/* City */}
             <div className="col-span-1">
               <label
-                htmlFor="city"
-                className="block text-gray-700 font-medium mb-2"
+                htmlFor="applicantMonthlyIncome"
+                className="block font-medium mb-2"
               >
-                City*
+                Applicant Monthly Income*
               </label>
               <input
-                id="city"
+                id="applicantMonthlyIncome"
                 type="text"
-                placeholder="Enter City"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
+                name="monthly_income"
+                placeholder="Enter Monthly Income"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                value={formDataApplicant?.monthly_income || ""}
+                onChange={handleInputChange}
+                min="0"
               />
             </div>
 
-            {/* State */}
             <div className="col-span-1">
               <label
-                htmlFor="state"
-                className="block text-gray-700 font-medium mb-2"
+                htmlFor="applicantMonthlyEMI"
+                className="block font-medium mb-2"
               >
-                State*
-              </label>
-              <div className="relative w-full">
-                {/* Dropdown Header */}
-                <div
-                  className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center"
-                  onClick={toggleDropdownState}
-                >
-                  <span className="text-gray-700">{selectedState}</span>
-                  <svg
-                    className={`w-5 h-5 text-gray-500 transform transition-transform ${
-                      isDropdownOpenState ? "rotate-180" : ""
-                    }`}
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 011.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-
-                {/* Dropdown Menu */}
-                {isDropdownOpenState && (
-                  <ul className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg max-h-60 overflow-y-auto">
-                    {indianStates.map((state, index) => (
-                      <li
-                        key={index}
-                        onClick={() => handleStateClick(state)}
-                        className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
-                      >
-                        {state}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-
-            {/* Pin Code */}
-            <div className="col-span-1">
-              <label
-                htmlFor="city"
-                className="block text-gray-700 font-medium mb-2"
-              >
-                Pin Code*
+                Applicant Monthly EMI*
               </label>
               <input
-                id="city"
+                id="applicantMonthlyEMI"
+                type="text"
+                name="monthly_emi"
+                placeholder="Enter Monthly EMI"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                value={formDataApplicant?.monthly_emi || ""}
+                onChange={handleInputChange}
+                min="0"
+              />
+            </div>
+
+            <div className="col-span-1">
+              <label
+                htmlFor="loanAmountRequired"
+                className="block font-medium mb-2"
+              >
+                Loan Amount Required*
+              </label>
+              <input
+                id="loanAmountRequired"
                 type="number"
-                placeholder="Pin Code"
-                className="w-full bg-white text-gray-700 h-[67px] px-4"
+                name="loan_amount"
+                placeholder="Enter Loan Amount Required"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                value={formDataApplicant?.loan_amount || ""}
+                onChange={handleInputChange} // Uses the centralized function
+                min="0"
+              />
+            </div>
+
+            <div className="col-span-1">
+              <label
+                htmlFor="bankWithPartner"
+                className="block font-medium mb-2"
+              >
+                Partnered Bank*
+              </label>
+              <input
+                id="bankWithPartner"
+                type="text"
+                name="bank_with_partner"
+                placeholder="Enter Partnered Bank"
+                className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                value={formDataApplicant?.bank_with_partner || ""}
+                onChange={handleInputChange} // Uses the centralized function
               />
             </div>
           </form>
         </div>
 
-        <div className="flex justify-start w-full max-w-[1100px] mb-10">
-          <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] gap-[4px] text-[#33315B] px-6 py-2 font-semibold hover:bg-gradient-to-r hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[198px] flex items-center justify-start space-x-2">
-            <span className="text-[14px] uppercase">Submit Now</span>
-            <span className="font-extralight opacity-50">|</span>
-            <ChevronsRight className="w-5 h-5 text-[#33315B]" />
+        {/* Co-Applicant Section */}
+        {applicantType === "meAndCoApplicant" && (
+          <div className="bg-gray-100 w-full max-w-[1100px] p-6 mt-10 mb-8">
+            {/* Radio Buttons Section */}
+            <h2 className="text-4xl font-semibold text-gray-800 mb-4">
+              Co-Applicant Details
+            </h2>
+            <div className="border mb-10"></div>
+            <form className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Loan Amount */}
+              <div className="col-span-1">
+                <label htmlFor="loanAmount" className="block font-medium mb-2">
+                  Co-Applicant First Name*
+                </label>
+                <input
+                  id="co_applicant_first_name"
+                  type="text"
+                  name="co_applicant_first_name"
+                  value={formDataCoApplicant.co_applicant_first_name}
+                  placeholder="Enter First Name"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              {/* Monthly Income */}
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_middle_name"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Middle Name*
+                </label>
+                <input
+                  id="co_applicant_middle_name"
+                  type="text"
+                  name="co_applicant_middle_name"
+                  value={formDataCoApplicant.co_applicant_middle_name}
+                  placeholder="Enter Middle Name"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              {/* Purpose of Loan */}
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_last_name"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Last Name*
+                </label>
+                <input
+                  id="co_applicant_last_name"
+                  type="text"
+                  name="co_applicant_last_name"
+                  value={formDataCoApplicant.co_applicant_last_name}
+                  placeholder="Enter Last Name"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_isd_code"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant ISD Code*
+                </label>
+                <input
+                  id="co_applicant_isd_code"
+                  type="text"
+                  name="co_applicant_isd_code"
+                  value={formDataCoApplicant.co_applicant_isd_code}
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  disabled
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_mobile"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Mobile Number*
+                </label>
+                <input
+                  id="co_applicant_mobile"
+                  type="number"
+                  name="co_applicant_mobile"
+                  value={formDataCoApplicant.co_applicant_mobile}
+                  placeholder="Enter Mobile Number"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_email"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Email*
+                </label>
+                <input
+                  id="co_applicant_email"
+                  type="email"
+                  name="co_applicant_email"
+                  value={formDataCoApplicant.co_applicant_email}
+                  placeholder="Enter Email"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              {/* Gender */}
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_gender"
+                  className="block text-gray-700 font-medium mb-2"
+                >
+                  Gender*
+                </label>
+                <div className="relative w-full">
+                  <div
+                    className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                    onClick={toggleDropdownCoApplicantGender}
+                  >
+                    <span className="text-gray-700">
+                      {formDataCoApplicant.co_applicant_gender ||
+                        "Select Gender"}
+                    </span>
+                    <svg
+                      className={`w-5 h-5 text-gray-500 transform transition-transform ${
+                        isCoApplicantGenderOpen ? "rotate-180" : ""
+                      }`}
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 011.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+
+                  {isCoApplicantGenderOpen && (
+                    <ul className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg max-h-60 overflow-y-auto">
+                      {["MALE", "FEMALE", "OTHER"].map((gender, index) => (
+                        <li
+                          key={index}
+                          onClick={() =>
+                            handleCoApplicantInputChange(
+                              {
+                                target: {
+                                  name: "co_applicant_gender",
+                                  value: gender,
+                                },
+                              },
+                              setRerender,
+                              onFormChange
+                            )
+                          }
+                          className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
+                        >
+                          {gender}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              {/* Marital Status */}
+              <div className="col-span-1">
+                <label
+                  htmlFor="maritalStatusCoApplicant"
+                  className="block text-gray-700 font-medium mb-2"
+                >
+                  Co-Applicant Marital Status*
+                </label>
+                <div className="relative w-full">
+                  {/* Dropdown Header */}
+                  <div
+                    className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                    onClick={() =>
+                      setIsMartialStatusOpenCoApplicant(
+                        !isMartialStatusOpenCoApplicant
+                      )
+                    }
+                  >
+                    <span className="text-gray-700">
+                      {formDataCoApplicant?.co_applicant_marital_status ||
+                        "Select Marital Status"}
+                    </span>
+                    <svg
+                      className={`w-5 h-5 text-gray-500 transform transition-transform ${
+                        isMartialStatusOpenCoApplicant ? "rotate-180" : ""
+                      }`}
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 011.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Dropdown Menu */}
+                  {isMartialStatusOpenCoApplicant && (
+                    <ul className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg max-h-60 overflow-y-auto">
+                      {[
+                        "SINGLE",
+                        "MARRIED",
+                        "DIVORCED",
+                        "WIDOWED",
+                        "SEPARATED",
+                        "ENGAGED",
+                        "IN A RELATIONSHIP",
+                      ].map((status, index) => (
+                        <li
+                          key={index}
+                          onClick={() =>
+                            handleCoApplicantInputChange(
+                              {
+                                target: {
+                                  name: "co_applicant_marital_status",
+                                  value: status,
+                                },
+                              },
+                              setRerender,
+                              onFormChange
+                            )
+                          }
+                          className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
+                        >
+                          {status}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="coApplicantRelation"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Relation With You*
+                </label>
+                <input
+                  id="coApplicantRelation"
+                  name="co_applicant_relationship"
+                  type="text"
+                  placeholder="Enter Relation (e.g., Spouse, Parent, Sibling)"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                  value={formDataCoApplicant?.co_applicant_relationship || ""}
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_father_first_name"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Father First Name*
+                </label>
+                <input
+                  id="co_applicant_father_first_name"
+                  type="text"
+                  name="co_applicant_father_first_name"
+                  value={formDataCoApplicant.co_applicant_father_first_name}
+                  placeholder="Enter Father First Name"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_father_middle_name"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Father Middle Name*
+                </label>
+                <input
+                  id="co_applicant_father_middle_name"
+                  type="text"
+                  name="co_applicant_father_middle_name"
+                  value={formDataCoApplicant.co_applicant_father_middle_name}
+                  placeholder="Enter Father Middle Name"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_father_last_name"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Father Last Name*
+                </label>
+                <input
+                  id="co_applicant_father_last_name"
+                  type="text"
+                  name="co_applicant_father_last_name"
+                  value={formDataCoApplicant.co_applicant_father_last_name}
+                  placeholder="Enter Father Last Name"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_residence"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Residence (Nationality)*
+                </label>
+                <input
+                  id="co_applicant_residence"
+                  type="text"
+                  name="co_applicant_residence"
+                  value={formDataCoApplicant.co_applicant_residence}
+                  placeholder="Enter Residence (Nationality)"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40] appearance-none"
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              {/* Birth Date */}
+              <div className="col-span-1">
+                <label
+                  htmlFor="birthDateCoApplicant"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Birth Date*
+                </label>
+                <div className="relative w-full">
+                  {/* Input Field to Trigger Calendar */}
+                  <div
+                    className="w-full p-4 bg-white h-[67px] cursor-pointer flex justify-between items-center border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                    onClick={() =>
+                      setIsCalendarOpenCoApplicant(!isCalendarOpenCoApplicant)
+                    }
+                  >
+                    <span className="text-gray-700">
+                      {console.log(
+                        "Co-Applicant DOB Debug:",
+                        formDataCoApplicant?.co_applicant_DOB,
+                        "->",
+                        formatDate(formDataCoApplicant?.co_applicant_DOB)
+                      )}
+                      {formDataCoApplicant?.co_applicant_DOB
+                        ? formatDate(formDataCoApplicant.co_applicant_DOB)
+                        : "DD/MM/YYYY"}
+                    </span>
+
+                    <svg
+                      className="w-5 h-5 text-gray-500"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 011.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Calendar Popup */}
+                  {isCalendarOpenCoApplicant && (
+                    <div className="absolute z-10 top-full left-0 w-full mt-2 bg-white border border-gray-300 rounded-md shadow-lg">
+                      <Calendar
+                        onDateSelect={(formattedDate) => {
+                          handleCoApplicantInputChange(
+                            {
+                              target: {
+                                name: "co_applicant_DOB",
+                                value: formattedDate,
+                              },
+                            },
+                            setRerender,
+                            onFormChange
+                          );
+                          setIsCalendarOpenCoApplicant(false);
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="coApplicantQualification"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Qualification*
+                </label>
+                <input
+                  id="coApplicantQualification"
+                  type="text"
+                  name="co_applicant_qualification"
+                  placeholder="Enter Qualification"
+                  value={formDataCoApplicant?.co_applicant_qualification || ""}
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="co_applicant_pan_number"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant PAN Number*
+                </label>
+                <input
+                  id="co_applicant_pan_number"
+                  name="co_applicant_pan_number"
+                  type="text"
+                  placeholder="Enter PAN Number"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                  value={formDataCoApplicant?.co_applicant_pan_number || ""}
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="coApplicantMonthlyIncome"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Monthly Income*
+                </label>
+                <input
+                  id="coApplicantMonthlyIncome"
+                  name="monthly_income"
+                  type="number"
+                  placeholder="Enter Monthly Income"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                  value={formDataCoApplicant?.monthly_income || ""}
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                  min="0"
+                />
+              </div>
+
+              <div className="col-span-1">
+                <label
+                  htmlFor="coApplicantMonthlyEMI"
+                  className="block font-medium mb-2"
+                >
+                  Co-Applicant Monthly EMI*
+                </label>
+                <input
+                  id="coApplicantMonthlyEMI"
+                  name="monthly_emi"
+                  type="number"
+                  placeholder="Enter Monthly EMI"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#BA8F40]"
+                  value={formDataCoApplicant?.monthly_emi || ""}
+                  onChange={(e) =>
+                    handleCoApplicantInputChange(e, setRerender, onFormChange)
+                  }
+                  min="0"
+                />
+              </div>
+
+              {/* <div className="col-span-1">
+                <label htmlFor="loanAmount" className="block font-medium mb-2">
+                  Loan Amount Required*
+                </label>
+                <input
+                  id="loanAmount"
+                  type="number"
+                  placeholder="Enter Loan Amount Required"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4"
+                />
+              </div> */}
+
+              {/* <div className="col-span-1">
+                <label htmlFor="loanAmount" className="block font-medium mb-2">
+                  Partnered Bank*
+                </label>
+                <input
+                  id="loanAmount"
+                  type="text"
+                  placeholder="Enter Partnered Bank"
+                  className="w-full bg-white text-gray-700 h-[67px] px-4"
+                />
+              </div> */}
+            </form>
+          </div>
+        )}
+
+        {/* <div className="flex justify-start w-full max-w-[1100px] mb-10">
+          <button
+            onClick={handleSubmit} // ✅ Call the function instead of referencing it
+            className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] gap-[4px] text-[#33315B] px-6 py-2 font-semibold hover:bg-gradient-to-r hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] h-[55px] w-[198px] flex items-center justify-evenly space-x-2"
+          >
+            <span className="text-[16px] uppercase">Submit</span>
           </button>
-        </div>
+        </div> */}
       </div>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };
