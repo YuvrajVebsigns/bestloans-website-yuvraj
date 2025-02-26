@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion"; // Import motion
 import { useRef } from "react";
 import { useInView } from "framer-motion";
+import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 
 const DigitalService = () => {
   const [selectedService, setSelectedService] = useState("Digital Process");
@@ -137,16 +138,19 @@ const DigitalService = () => {
       </div> */}
 
       {/* Main Section */}
-      <div className="flex flex-row mt-32 bg-white min-h-screen font-helvetica">
+      <div className="flex flex-col sm:flex-row mt-20 sm:mt-32 bg-white min-h-screen font-helvetica">
         {/* Left Section */}
         <motion.div
           ref={sectionRef}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="p-8 ml-16"
+          className="p-4 sm:p-8 sm:ml-16 w-full sm:w-auto"
         >
           {/* Sidebar Services List */}
-          <motion.div variants={listVariants} className="w-[300px] bg-gray-100">
+          <motion.div
+            variants={listVariants}
+            className="w-full sm:w-[300px] bg-gray-100"
+          >
             <motion.ul className="divide-y divide-gray-200">
               {services.map((service) => (
                 <motion.li
@@ -178,25 +182,27 @@ const DigitalService = () => {
             variants={imageVariants}
             src="/assets/Services/DigitalCall.jpg"
             alt="Image for left"
-            className="h-[200px] my-7"
+            className="h-[120px] xs:h-[140px] sm:h-[200px] w-full object-cover my-3 sm:my-7 rounded-md"
           />
 
-          {/* Appointment Form with Staggered Transition */}
+          {/* Appointment Form */}
           <motion.div
             variants={formVariants}
-            className="bg-gray-100 w-full max-w-[1100px] p-6 mb-10"
+            className="bg-gray-100 w-full max-w-full sm:max-w-[1100px] p-4 sm:p-6 mb-10"
           >
-            <h2 className="text-xl font-bold text-gray-800 mb-4">
+            <h2 className="text-lg sm:text-xl font-bold text-gray-800 mb-4 text-center sm:text-left">
               Book an Appointment
             </h2>
-            <div className="border mb-10"></div>
-            <form className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+            <div className="border mb-6 sm:mb-10"></div>
+
+            {/* Responsive Form */}
+            <form className="grid grid-cols-1 gap-4">
               <div className="col-span-1">
                 <input
                   id="Name"
                   type="text"
                   placeholder="Name"
-                  className="w-full bg-white text-gray-700 h-[50px] px-4"
+                  className="w-full bg-white text-gray-700 text-sm sm:text-base h-[45px] sm:h-[50px] px-3 sm:px-4 rounded-md"
                 />
               </div>
               <div className="col-span-1">
@@ -204,7 +210,7 @@ const DigitalService = () => {
                   id="Email"
                   type="email"
                   placeholder="Email"
-                  className="w-full bg-white text-gray-700 h-[50px] px-4"
+                  className="w-full bg-white text-gray-700 text-sm sm:text-base h-[45px] sm:h-[50px] px-3 sm:px-4 rounded-md"
                 />
               </div>
               <div className="col-span-1">
@@ -212,30 +218,34 @@ const DigitalService = () => {
                   id="mobile"
                   type="number"
                   placeholder="Mobile Number"
-                  className="w-full bg-white text-gray-700 h-[50px] px-4"
+                  className="w-full bg-white text-gray-700 text-sm sm:text-base h-[45px] sm:h-[50px] px-3 sm:px-4 rounded-md"
                 />
               </div>
             </form>
-            <div className="flex justify-start w-full max-w-[1100px] mt-5">
+
+            {/* Button Container */}
+            <div className="flex justify-center sm:justify-start w-full mt-4 sm:mt-5">
               <motion.button
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.5, delay: 1.5 }}
-                className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-6 py-2 font-semibold h-[45px] w-[185px] flex items-center justify-start space-x-2 transition-all duration-300"
+                className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white px-4 sm:px-6 py-2 font-semibold h-[40px] sm:h-[45px] w-[160px] sm:w-[185px] flex items-center justify-center space-x-2 transition-all duration-300 rounded-md"
               >
-                <span className="text-[12px] uppercase">Submit Now</span>
+                <span className="text-[11px] sm:text-[12px] uppercase">
+                  Submit Now
+                </span>
                 <span className="font-extralight opacity-50">|</span>
-                <ChevronsRight className="w-5 h-5 text-white" />
+                <ChevronsRight className="w-4 sm:w-5 h-4 sm:h-5 text-white" />
               </motion.button>
             </div>
           </motion.div>
         </motion.div>
 
         {/* Right Section */}
-        <div className="flex-1 p-8 space-y-6 mr-16">
+        <div className="flex-1 p-4 sm:p-8 space-y-6 sm:mr-16 w-full">
           {/* Service Description */}
           <motion.div
-            className="bg-white p-6"
+            className="bg-white p-4 sm:p-6"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.5 }}
@@ -244,17 +254,20 @@ const DigitalService = () => {
               variants={imageVariants}
               src="/assets/Services/DigitalHead.jpg"
               alt="Loan Service"
-              className="w-full h-96 object-cover"
+              className="w-full h-48 sm:h-96 object-cover"
             />
 
             <motion.h2
               variants={textVariants}
-              className="text-4xl font-bold mt-4"
+              className="text-2xl sm:text-4xl font-bold mt-2 sm:mt-4"
             >
               {selectedService}
             </motion.h2>
 
-            <motion.p variants={textVariants} className="mt-2 text-gray-600">
+            <motion.p
+              variants={textVariants}
+              className="mt-2 sm:mt-4 text-gray-600 text-sm sm:text-base"
+            >
               Getting a home loan has never been easier with our fully digital
               process. From application to approval, experience a hassle-free
               journey with minimal paperwork, instant eligibility checks, and
@@ -266,68 +279,13 @@ const DigitalService = () => {
             </motion.p>
 
             {/* Card Section */}
-            <motion.div
-              variants={cardVariants}
-              className="bg-[#F9F9F9] p-4 sm:p-5 mt-10"
-            >
-              <div className="relative text-white bg-white h-auto sm:h-44 flex flex-col sm:flex-row items-center justify-center font-helvetica z-10">
-                {/* Left Section */}
-                <motion.div
-                  className="w-full sm:w-1/2 p-4 sm:p-10 bg-white z-10 text-center sm:text-left"
-                  variants={leftSectionVariants}
-                >
-                  <p className="text-cyan-300 font-semibold text-xs sm:text-sm tracking-wide">
-                    GET A QUICK LOAN
-                  </p>
-                  <h1 className="text-xl sm:text-3xl font-bold text-[#2E2C54] sm:text-left">
-                    Get A Home Loan Quickly
-                  </h1>
-                </motion.div>
-
-                {/* Diagonal Divider (Only for Desktop) */}
-                <div
-                  className="hidden sm:block absolute inset-0 z-20"
-                  style={{
-                    clipPath:
-                      "polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%)",
-                  }}
-                ></div>
-
-                {/* Right Section */}
-                <div className="w-full sm:w-1/2 h-full relative flex flex-col items-center sm:items-start">
-                  {/* Background Image Layer */}
-                  <div
-                    className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-                    style={{
-                      backgroundImage: 'url("/assets/HomePage/LoanBanner.jpg")',
-                    }}
-                  >
-                    <div className="absolute inset-0 bg-[#33315B] opacity-60"></div>
-                  </div>
-
-                  {/* Apply Button */}
-                  <motion.div
-                    className="absolute top-1/2 right-4 sm:right-8 transform -translate-y-1/2 z-30 flex sm:block"
-                    whileHover="hover"
-                    variants={buttonVariants}
-                  >
-                    <button
-                      onClick={() => navigate("/apply-loan")}
-                      className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
-                    >
-                      <span className="text-[12px] sm:text-[14px]">
-                        APPLY FOR LOAN
-                      </span>
-                      <span className="font-extralight opacity-50">|</span>
-                      <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </button>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
+            <div className="mt-6 sm:mt-10">
+              <ApplyLoanBanner />
+            </div>
           </motion.div>
         </div>
       </div>
+
       <Footer />
     </div>
   );

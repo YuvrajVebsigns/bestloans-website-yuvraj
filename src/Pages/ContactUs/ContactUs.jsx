@@ -183,7 +183,6 @@ const ContactUs = () => {
   const [responseMessage, setResponseMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -258,34 +257,40 @@ const ContactUs = () => {
             <motion.img
               src="/assets/ContactUs/Contact.jpg"
               alt="Money Handling"
-              className="w-full "
+              className="w-full h-[345px] sm:h-auto object-cover"
               initial={{ opacity: 0, x: -100 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
+            {/* Dark overlay for mobile */}
+            <div className="absolute inset-0 bg-black bg-opacity-50 sm:bg-opacity-0"></div>
             <motion.div
-              className="absolute bottom-5 sm:bottom-10 left-5 sm:left-10 bg-white p-4 sm:p-6 border-l-4 border-[#33315B]"
+              className="absolute bottom-2 sm:bottom-10 left-3 sm:left-10 bg-white p-3 sm:p-6 border-l-4 border-[#33315B] w-[90%] sm:w-auto"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <div className="mb-4">
-                <h1 className="text-[#33315B] text-4xl font-semibold mb-10">Contact Us</h1>
-                <p className="text-[#33315B]  font-semibold">Mailing Address</p>
-                <p className="text-gray-700 text-base">
-                  Office No. 8 & 10, Fourth Floor, Business Square, <br />{" "}
-                  Baner-Pashan Link Road Opposite Fortune Square, <br /> Baner,
-                  Pune, Maharashtra 411021.
+              <div className="mb-3 sm:mb-4">
+                <h1 className="text-[#33315B] text-2xl sm:text-4xl font-semibold mb-6 sm:mb-10">
+                  Contact Us
+                </h1>
+                <p className="text-[#33315B] font-semibold">Mailing Address</p>
+                <p className="text-gray-700 text-sm sm:text-base">
+                  Office No. 8 & 10, Fourth Floor, Business Square, <br />
+                  Baner-Pashan Link Road Opposite Fortune Square, <br />
+                  Baner, Pune, Maharashtra 411021.
                 </p>
               </div>
-              <div className="mb-4">
+              <div className="mb-3 sm:mb-4">
                 <p className="text-[#33315B] font-semibold">Quick Contact</p>
-                <p className="text-gray-700 text-base">(+91) 8976288431</p>
+                <p className="text-gray-700 text-sm sm:text-base">
+                  (+91) 8976288431
+                </p>
               </div>
               <div>
                 <p className="text-[#33315B] font-semibold">Support Email</p>
-                <p className="text-gray-700 text-base">
-                bestloans19@gmail.com
+                <p className="text-gray-700 text-sm sm:text-base">
+                  bestloans19@gmail.com
                 </p>
               </div>
             </motion.div>

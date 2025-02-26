@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion"; // Import motion
 import { useRef } from "react";
 import { useInView } from "framer-motion";
+import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
 
 const FlexibleRepaymentPlans = () => {
   const [selectedService, setSelectedService] = useState(
@@ -148,16 +149,19 @@ const FlexibleRepaymentPlans = () => {
       </div> */}
 
       {/* Main Section */}
-      <div className="flex flex-row mt-32 bg-white min-h-screen font-helvetica">
+      <div className="flex flex-col lg:flex-row mt-20 sm:mt-32 bg-white min-h-screen font-helvetica">
         {/* Left Section */}
         <motion.div
           ref={sectionRef}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="p-8 ml-16"
+          className="p-4 lg:p-8 lg:ml-16 w-full lg:w-auto"
         >
           {/* Sidebar Services List */}
-          <motion.div variants={listVariants} className="w-[300px] bg-gray-100">
+          <motion.div
+            variants={listVariants}
+            className="w-full lg:w-[300px] bg-gray-100"
+          >
             <motion.ul className="divide-y divide-gray-200">
               {services.map((service) => (
                 <motion.li
@@ -189,7 +193,7 @@ const FlexibleRepaymentPlans = () => {
             variants={imageVariants}
             src="/assets/Services/DigitalCall.jpg"
             alt="Image for left"
-            className="h-[200px] my-7"
+            className="h-[200px] w-full lg:w-auto my-7"
           />
 
           {/* Appointment Form with Staggered Transition */}
@@ -201,7 +205,7 @@ const FlexibleRepaymentPlans = () => {
               Book an Appointment
             </h2>
             <div className="border mb-10"></div>
-            <form className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+            <form className="grid grid-cols-1 gap-4">
               <div className="col-span-1">
                 <input
                   id="Name"
@@ -243,7 +247,7 @@ const FlexibleRepaymentPlans = () => {
         </motion.div>
 
         {/* Right Section */}
-        <div className="flex-1 p-8 space-y-6 mr-16">
+        <div className="flex-1 p-4 lg:p-8 space-y-6 lg:mr-16">
           {/* Service Description */}
           <motion.div
             className="bg-white p-6"
@@ -256,7 +260,7 @@ const FlexibleRepaymentPlans = () => {
             <motion.img
               src="/assets/Services/InstantApproval.jpg"
               alt="Loan Service"
-              className="w-full h-96 object-cover"
+              className="w-full h-60 sm:h-80 lg:h-96 object-cover"
               variants={imageVariants}
               initial="hidden"
               whileInView="visible"
@@ -264,12 +268,18 @@ const FlexibleRepaymentPlans = () => {
             />
 
             {/* Heading */}
-            <motion.h2 className="text-4xl font-bold mt-4" variants={fadeInUp}>
+            <motion.h2
+              className="text-2xl sm:text-3xl lg:text-4xl font-bold mt-4"
+              variants={fadeInUp}
+            >
               {selectedService}
             </motion.h2>
 
             {/* Description */}
-            <motion.p className="mt-2 text-gray-600" variants={fadeInUp}>
+            <motion.p
+              className="mt-2 text-gray-600 text-sm sm:text-base"
+              variants={fadeInUp}
+            >
               Our flexible repayment plans are designed to fit your financial
               situation, making it easier for you to manage your home loan. With
               a variety of options for repayment terms, interest rates, and
@@ -281,65 +291,13 @@ const FlexibleRepaymentPlans = () => {
               flexibility to repay on your terms.
             </motion.p>
 
-            {/* Loan Banner Section */}
-            <motion.div
-              className="bg-[#F9F9F9] p-4 sm:p-5 mt-10"
-              variants={fadeInUp}
-            >
-              <div className="relative text-white bg-white h-auto sm:h-44 flex flex-col sm:flex-row items-center justify-center font-helvetica z-10">
-                {/* Left Section (Text) */}
-                <motion.div
-                  className="w-full sm:w-1/2 p-4 sm:p-10 bg-white z-10 text-center sm:text-left"
-                  variants={fadeInUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.8 }}
-                >
-                  <p className="text-cyan-300 font-semibold text-xs sm:text-sm tracking-wide">
-                    GET A QUICK LOAN
-                  </p>
-                  <h1 className="text-xl sm:text-3xl font-bold text-[#2E2C54]">
-                    Get A Home Loan Quickly
-                  </h1>
-                </motion.div>
-
-                {/* Right Section (Background & Button) */}
-                <div className="w-full sm:w-1/2 h-full relative flex flex-col items-center sm:items-start">
-                  {/* Background Image Layer */}
-                  <div
-                    className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-                    style={{
-                      backgroundImage: 'url("/assets/HomePage/LoanBanner.jpg")',
-                    }}
-                  >
-                    {/* Overlay */}
-                    <div className="absolute inset-0 bg-[#33315B] opacity-60"></div>
-                  </div>
-
-                  {/* Apply Button with Animation */}
-                  <motion.div
-                    className="absolute top-1/2 right-4 sm:right-8 transform -translate-y-1/2 z-30 flex sm:block"
-                    variants={buttonVariants}
-                    whileHover="hover"
-                    whileTap="tap"
-                  >
-                    <button
-                      onClick={() => navigate("/apply-loan")}
-                      className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
-                    >
-                      <span className="text-[12px] sm:text-[14px]">
-                        APPLY FOR LOAN
-                      </span>
-                      <span className="font-extralight opacity-50">|</span>
-                      <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </button>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
+            <div className="mt-6 sm:mt-10">
+              <ApplyLoanBanner />
+            </div>
           </motion.div>
         </div>
       </div>
+
       <Footer />
     </div>
   );

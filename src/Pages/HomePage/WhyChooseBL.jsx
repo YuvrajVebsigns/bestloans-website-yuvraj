@@ -106,6 +106,7 @@
 import { ChevronsRight, BadgeIndianRupee, HandCoins } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const WhyChooseBL = () => {
   const Wrapper = window.innerWidth >= 768 ? motion.div : "div"; // Use motion.div for desktop, div for mobile
@@ -214,13 +215,15 @@ const WhyChooseBL = () => {
           </div>
 
           {/* Button */}
-          <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16  gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-            <span className="text-xs md:text-[14px] uppercase">
-              Request For Loan
-            </span>
-            <span className="font-extralight opacity-50">|</span>
-            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
-          </button>
+          <Link to="/apply-loan">
+            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16 gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+              <span className="text-xs md:text-[14px] uppercase">
+                Request For Loan
+              </span>
+              <span className="font-extralight opacity-50">|</span>
+              <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
+            </button>
+          </Link>
         </div>
 
         {/* Image Section */}
