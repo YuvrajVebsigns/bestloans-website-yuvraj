@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import SEO from "./SEO";
 
 const Calendar = ({ onDateSelect }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
@@ -81,6 +82,13 @@ const Calendar = ({ onDateSelect }) => {
 
   return (
     <div className="w-80 h-auto bg-white border rounded-md shadow-md p-4 font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* Header */}
       <div className="flex justify-between items-center mb-4 bg-[#33315B] px-3 py-2">
         <button

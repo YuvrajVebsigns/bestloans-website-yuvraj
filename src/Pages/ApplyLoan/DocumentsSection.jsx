@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import SEO from "../../Components/SEO";
 
 const DocumentsSection = ({ applicantType, onFormChange }) => {
   // State for documents (Primary Applicant)
@@ -87,6 +88,13 @@ const DocumentsSection = ({ applicantType, onFormChange }) => {
 
   return (
     <div className="font-helvetica text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* Main Content */}
       <div className="flex flex-col justify-center items-center min-h-screen  bg-white">
         <div className="flex justify-center items-center mb-2 space-x-4 mt-10">

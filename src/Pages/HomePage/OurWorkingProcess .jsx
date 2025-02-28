@@ -107,6 +107,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import SEO from "../../Components/SEO";
 
 // Data for steps
 const steps = [
@@ -162,6 +163,13 @@ const OurWorkingProcess = () => {
 
   return (
     <div className="bg-white py-16 px-6">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <div className="text-center mb-12">

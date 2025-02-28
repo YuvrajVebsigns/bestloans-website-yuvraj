@@ -157,6 +157,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import "./Testimonial.css";
+import SEO from "../../Components/SEO";
 
 const Testimonial = () => {
   const sliderRef = useRef(null);
@@ -216,6 +217,13 @@ const Testimonial = () => {
 
   return (
     <div className="bg-white py-16 px-4 md:px-8 font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="max-w-7xl mx-auto text-center">
         <div className="flex items-center justify-between mt-4 mb-8 mx-4 md:mx-10">
           <button

@@ -127,6 +127,7 @@ import BanksSlider from "../../Components/BanksSlider";
 import ComparisonCharts from "./ComparisionCharts";
 import CreditReport from "./CreditReport";
 import BLBlogSection from "./BLBlogSection";
+import SEO from "../../Components/SEO";
 
 const HomePage = () => {
   const [currentText, setCurrentText] = useState(0);
@@ -220,9 +221,16 @@ const HomePage = () => {
 
   return (
     <div className="font-helvetica text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <Header />
       <div className="relative h-[110vh] mt-[80px] sm:mt-[120px] md:mt-[175px]">
-      <video
+        <video
           autoPlay
           loop
           muted
@@ -264,10 +272,10 @@ const HomePage = () => {
         </div>
       </div>
       <WelcomePage />
-      <CreditReport/>
+      <CreditReport />
       <HomeBanner />
       <HomeCards />
-      <BLBlogSection/>
+      <BLBlogSection />
       <OurWorkingProcess />
       <WhyChooseBL />
       <Testimonial />

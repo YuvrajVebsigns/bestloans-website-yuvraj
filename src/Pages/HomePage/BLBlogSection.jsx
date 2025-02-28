@@ -2,6 +2,7 @@ import { ChevronsRight } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import SEO from "../../Components/SEO";
 
 const BLBlogSection = () => {
   const navigate = useNavigate();
@@ -11,6 +12,13 @@ const BLBlogSection = () => {
       className="relative bg-blue-100 py-10 px-4 sm:px-6 bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: "url('/assets/HomePage/BlogBG.png')" }}
     >
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="container mx-auto flex flex-col md:flex-row items-center">
         {/* Left Section: Illustration */}
         <div className="md:w-1/2 flex justify-center">

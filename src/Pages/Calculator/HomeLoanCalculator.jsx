@@ -305,6 +305,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 import "chart.js/auto";
+import SEO from "../../Components/SEO";
 
 const HomeLoanCalculator = () => {
   // const [applicantType, setApplicantType] = useState("justMe");
@@ -482,6 +483,13 @@ const HomeLoanCalculator = () => {
 
   return (
     <div className="text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* <div
@@ -620,23 +628,30 @@ const HomeLoanCalculator = () => {
                           </label>
                           <input
                             type="number"
-                            value={grossIncome}
-                            onChange={(e) =>
-                              setGrossIncome(Number(e.target.value))
-                            }
+                            value={grossIncome === 0 ? "" : grossIncome} // Show empty input instead of 0
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              setGrossIncome(value === "" ? "" : Number(value)); // Allow empty input
+                            }}
                             className="w-full mt-2 border border-gray-300 p-2 rounded-md"
                           />
                         </div>
+
                         <div className="flex-1">
                           <label className="block text-sm sm:text-lg font-medium text-black">
                             Co-App.
                           </label>
                           <input
                             type="number"
-                            value={coApplicantIncome}
-                            onChange={(e) =>
-                              setCoApplicantIncome(Number(e.target.value))
-                            }
+                            value={
+                              coApplicantIncome === 0 ? "" : coApplicantIncome
+                            } // Show empty input instead of 0
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              setCoApplicantIncome(
+                                value === "" ? "" : Number(value)
+                              ); // Allow empty input
+                            }}
                             className="w-full mt-2 border border-gray-300 p-2 rounded-md"
                           />
                         </div>
@@ -645,10 +660,11 @@ const HomeLoanCalculator = () => {
                       <div className="flex-1">
                         <input
                           type="number"
-                          value={grossIncome}
-                          onChange={(e) =>
-                            setGrossIncome(Number(e.target.value))
-                          }
+                          value={grossIncome === 0 ? "" : grossIncome} // Allow empty input
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setGrossIncome(value === "" ? "" : Number(value)); // Handle empty input
+                          }}
                           className="w-full mt-2 border border-gray-300 p-2 rounded-md"
                         />
                       </div>
@@ -670,23 +686,28 @@ const HomeLoanCalculator = () => {
                           </label>
                           <input
                             type="number"
-                            value={existingEMI}
-                            onChange={(e) =>
-                              setExistingEMI(Number(e.target.value))
-                            }
+                            value={existingEMI === 0 ? "" : existingEMI} // Show empty input instead of 0
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              setExistingEMI(value === "" ? "" : Number(value)); // Allow empty input
+                            }}
                             className="w-full mt-2 border border-gray-300 p-2 rounded-md"
                           />
                         </div>
+
                         <div className="flex-1">
                           <label className="block text-sm sm:text-lg font-medium text-black">
                             Co-App.
                           </label>
                           <input
                             type="number"
-                            value={coApplicantEMI}
-                            onChange={(e) =>
-                              setCoApplicantEMI(Number(e.target.value))
-                            }
+                            value={coApplicantEMI === 0 ? "" : coApplicantEMI} // Show empty input instead of 0
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              setCoApplicantEMI(
+                                value === "" ? "" : Number(value)
+                              ); // Allow empty input
+                            }}
                             className="w-full mt-2 border border-gray-300 p-2 rounded-md"
                           />
                         </div>
@@ -695,10 +716,11 @@ const HomeLoanCalculator = () => {
                       <div className="flex-1">
                         <input
                           type="number"
-                          value={existingEMI}
-                          onChange={(e) =>
-                            setExistingEMI(Number(e.target.value))
-                          }
+                          value={existingEMI === 0 ? "" : existingEMI} // Show empty input instead of 0
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setExistingEMI(value === "" ? "" : Number(value)); // Allow empty input
+                          }}
                           className="w-full mt-2 border border-gray-300 p-2 rounded-md"
                         />
                       </div>

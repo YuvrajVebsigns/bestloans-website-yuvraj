@@ -7,6 +7,7 @@ import { motion } from "framer-motion"; // Import motion
 import { useRef } from "react";
 import { useInView } from "framer-motion";
 import ApplyLoanBanner from "../../Components/ApplyLoanBanner";
+import SEO from "../../Components/SEO";
 
 const PersonalizedGuidance = () => {
   const [selectedService, setSelectedService] = useState(
@@ -126,6 +127,13 @@ const PersonalizedGuidance = () => {
 
   return (
     <div className="text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}

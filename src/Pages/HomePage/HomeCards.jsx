@@ -130,6 +130,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import SEO from "../../Components/SEO";
 
 // Data for cards
 const cards = [
@@ -206,6 +207,13 @@ const HomeCards = () => {
       viewport={{ once: true }}
       id="home-cards"
     >
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <motion.div className="max-w-7xl mx-auto" variants={containerVariants}>
         {/* Heading */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-10">

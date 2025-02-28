@@ -824,6 +824,7 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import CallIcon from "@mui/icons-material/Call";
 import EmailIcon from "@mui/icons-material/Email";
 import { Link, useNavigate } from "react-router-dom";
+import SEO from "./SEO";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -905,6 +906,13 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 w-full z-50 bg-[#33315B] text-white shadow-md font-helvetica text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* Top Section */}
       <div className="flex justify-end w-full">
         <div className="bg-white text-[#33315B] py-2 mr-24 text-base px-4 w-[1024px] gap-[30px]  justify-center items-center rounded-b-lg md:flex hidden">
@@ -968,7 +976,7 @@ const Header = () => {
           <img
             src="/assets/Loader/Loader.png"
             alt="Loan Image"
-            className="w-12 h-12 sm:w-14 sm:h-14 cursor-pointer"
+            className="w-14 h-12 sm:w-16 sm:h-14 cursor-pointer"
             onClick={() => (window.location.href = "/")}
           />
 

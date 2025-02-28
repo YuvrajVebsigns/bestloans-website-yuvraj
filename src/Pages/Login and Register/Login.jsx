@@ -6,6 +6,7 @@ import { authenticateApplicant } from "../../api/api";
 import { toast } from "react-toastify"; // Import toast
 import OTPModal from "./OTPVerification";
 import ForgotPasswordModal from "./ForgotPassword";
+import SEO from "../../Components/SEO";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -230,6 +231,13 @@ const Login = () => {
 
   return (
     <div className="font-helvetica text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Login/Register Section */}

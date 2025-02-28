@@ -69,9 +69,10 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import SEO from "./SEO";
 
 const WhatsappButton = ({
-  phoneNumber = "918976288431",
+  phoneNumber = "918484032156",
   message = "Hello, I need help with your services.",
 }) => {
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
@@ -80,6 +81,13 @@ const WhatsappButton = ({
 
   return (
     <div className="fixed right-5 lg:right-8 top-1/2 transform -translate-y-1/2 flex flex-col items-center space-y-4 z-50 mt-6 lg:mt-12">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* WhatsApp Button */}
       <a
         href={whatsappLink}

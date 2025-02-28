@@ -5,6 +5,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 import 'chart.js/auto';
+import SEO from '../../Components/SEO';
 
 const CreditDonutChart = () => {
   const data = {
@@ -29,6 +30,13 @@ const CreditDonutChart = () => {
 
   return (
     <div className="bg-blue-50 py-10">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="container mx-auto flex flex-col md:flex-row items-center">
         {/* Left Section - Chart */}
         <div className="pl-8 flex justify-center items-center mb-6 md:mb-0">

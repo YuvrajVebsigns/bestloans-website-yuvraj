@@ -45,6 +45,7 @@ import BankSection from "./BankSection";
 import PropertySection from "./PropertySection";
 import DocumentsSection from "./DocumentsSection";
 import PreviewForm from "./PreviewForm";
+import SEO from "../../Components/SEO";
 
 const steps = [
   "Personal Details",
@@ -656,6 +657,13 @@ export default function LoanApplicationStepper() {
 
   return (
     <div className="font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       <div className="max-w-7xl mx-auto p-6 mt-32">

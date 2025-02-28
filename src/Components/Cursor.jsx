@@ -1,5 +1,3 @@
-
-
 // import { useState, useEffect } from "react";
 
 // function Cursor() {
@@ -101,9 +99,8 @@
 
 // export default Cursor;
 
-
-
 import { useState, useEffect } from "react";
+import SEO from "./SEO";
 
 function Cursor() {
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
@@ -177,6 +174,13 @@ function Cursor() {
 
   return (
     <>
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* Outer circle */}
       <div
         style={{
@@ -190,7 +194,7 @@ function Cursor() {
           border: "2px solid rgba(178, 240, 247, 1)",
           pointerEvents: "none", // Allow interactions with underlying elements
           transform: "translate(-50%, -50%)",
-          zIndex:"9999"
+          zIndex: "9999",
         }}
       />
 
@@ -207,7 +211,7 @@ function Cursor() {
           transform: "translate(-50%, -50%)",
           transition: "width 0.3s ease, height 0.3s ease",
           pointerEvents: "none", // Allow interactions with underlying elements
-          zIndex:"9999"
+          zIndex: "9999",
         }}
       />
     </>

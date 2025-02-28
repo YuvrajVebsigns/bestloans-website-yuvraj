@@ -121,6 +121,7 @@
 import React, { useState, useRef } from "react";
 import { authenticateApplicant } from "../../api/api";
 import { toast } from "react-toastify";
+import SEO from "../../Components/SEO";
 
 const OTPModal = ({
   isOpen,
@@ -246,6 +247,13 @@ const OTPModal = ({
 
   return (
     <div className="fixed inset-0 flex mt-32 items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm z-10">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="bg-white p-8 rounded-2xl shadow-2xl w-[550px] h-auto transition-transform transform">
         <h2 className="text-2xl font-semibold text-center text-gray-900 mb-4">
           {authType === "SIGN_UP"

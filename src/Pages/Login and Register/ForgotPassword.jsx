@@ -53,6 +53,7 @@
 // }
 
 import { useState } from "react";
+import SEO from "../../Components/SEO";
 
 export default function ForgotPasswordModal({ isOpen, setIsOpen, forgotPasswordOTP }) {
   const [mobile, setMobile] = useState("");
@@ -77,6 +78,13 @@ export default function ForgotPasswordModal({ isOpen, setIsOpen, forgotPasswordO
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="bg-white p-6 rounded-lg shadow-lg w-80">
         <h2 className="text-xl font-semibold mb-4">Forgot Password</h2>
         <p className="text-gray-600 text-sm mb-2">

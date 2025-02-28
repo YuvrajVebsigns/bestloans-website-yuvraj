@@ -137,6 +137,7 @@ import { ChevronsRight, BadgeIndianRupee } from "lucide-react";
 import { motion } from "framer-motion";
 import React from "react";
 import { Link } from "react-router-dom";
+import SEO from "../../Components/SEO";
 
 const WelcomePage = () => {
   const fadeUp = {
@@ -146,6 +147,13 @@ const WelcomePage = () => {
 
   return (
     <section className="bg-white py-12 px-6 md:px-20 font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <motion.div
         className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-10"
         initial="hidden"

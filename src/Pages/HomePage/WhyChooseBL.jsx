@@ -107,6 +107,7 @@ import { ChevronsRight, BadgeIndianRupee, HandCoins } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import SEO from "../../Components/SEO";
 
 const WhyChooseBL = () => {
   const Wrapper = window.innerWidth >= 768 ? motion.div : "div"; // Use motion.div for desktop, div for mobile
@@ -141,6 +142,13 @@ const WhyChooseBL = () => {
         backgroundColor: "#1B1B3A", // Ensures the background color stays
       }}
     >
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
         {/* Text Content */}
         <div className="md:w-1/2 mb-10 md:mb-0">

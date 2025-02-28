@@ -5,6 +5,7 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import XIcon from "@mui/icons-material/X";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import SEO from "./SEO";
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -22,6 +23,13 @@ const Footer = () => {
 
   return (
     <footer className="bg-[#33315b] text-white py-12 font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="container mx-auto px-6 md:px-20 grid grid-cols-1 md:grid-cols-4 gap-10">
         {/* Logo and Description */}
         <div className="mb-6 md:mb-0">
@@ -30,7 +38,7 @@ const Footer = () => {
               <img
                 src="/assets/Loader/Loader.png"
                 alt="White Logo"
-                className="rounded-full h-20 w-24"
+                className=" h-20 w-24"
               />
             </div>
             <div>
@@ -207,7 +215,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright Section */}
-          <div className="text-sm sm:text-base text-gray-400 mt-4 md:mt-0">
+          <div className="text-sm sm:text-base text-gray-400 mt-4 md:mt-0 text-center md:text-left whitespace-nowrap">
             © Copyright 2025 By Best Loans.
           </div>
         </div>

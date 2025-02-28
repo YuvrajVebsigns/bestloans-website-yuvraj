@@ -120,6 +120,7 @@
 import React, { useRef } from "react";
 import CountUp from "react-countup";
 import { motion, useInView } from "framer-motion";
+import SEO from "../../Components/SEO";
 
 const HomeBanner = () => {
   const ref = useRef(null);
@@ -140,6 +141,13 @@ const HomeBanner = () => {
       style={{ backgroundImage: "url('/assets/HomePage/BannerNew.png')" }}
       ref={ref}
     >
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* Overlay Text */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-center font-bold w-full px-4">
         {/* Desktop Layout */}

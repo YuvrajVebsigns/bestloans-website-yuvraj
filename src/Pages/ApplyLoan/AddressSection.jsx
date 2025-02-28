@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Calendar from "../../Components/Calendar";
 import { authenticateApplicant } from "../../api/api";
 import { toast } from "react-toastify";
+import SEO from "../../Components/SEO";
 
 const AddressSection = ({
   formData,
@@ -74,7 +75,6 @@ const AddressSection = ({
     road: "",
     state: "",
   });
-  
 
   const options = Array.from(
     { length: 25 },
@@ -256,6 +256,13 @@ const AddressSection = ({
 
   return (
     <div className="font-helvetica text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       {/* Hero Section */}
       {/* <div
         className="relative font-helvetica bg-cover bg-center bg-no-repeat h-[200px] sm:h-[312px] mt-24 flex items-center justify-center"
@@ -306,10 +313,7 @@ const AddressSection = ({
           <div className="border mb-10"></div>
           <form className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="col-span-1">
-              <label
-                htmlFor="address_type"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="address_type" className="block font-medium mb-2">
                 Applicant Address Type*
               </label>
               <div className="relative w-full">
@@ -318,8 +322,7 @@ const AddressSection = ({
                   onClick={() => setIsAddressTypeOpen(!isAddressTypeOpen)}
                 >
                   <span className="text-gray-700">
-                    {formDataApplicant?.address_type ||
-                      "Select Address Type"}
+                    {formDataApplicant?.address_type || "Select Address Type"}
                   </span>
                   <svg
                     className={`w-5 h-5 text-gray-500 transform transition-transform ${
@@ -428,10 +431,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="flat_door_no"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="flat_door_no" className="block font-medium mb-2">
                 Applicant Flat No*
               </label>
               <input
@@ -446,10 +446,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="building_name"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="building_name" className="block font-medium mb-2">
                 Applicant Building Name*
               </label>
               <input
@@ -464,10 +461,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="road"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="road" className="block font-medium mb-2">
                 Applicant Road Name*
               </label>
               <input
@@ -482,10 +476,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="city"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="city" className="block font-medium mb-2">
                 Applicant City*
               </label>
               <input
@@ -500,10 +491,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="district"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="district" className="block font-medium mb-2">
                 Applicant District*
               </label>
               <input
@@ -518,10 +506,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="state"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="state" className="block font-medium mb-2">
                 Applicant State*
               </label>
               <input
@@ -536,10 +521,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="country"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="country" className="block font-medium mb-2">
                 Applicant Country*
               </label>
               <input
@@ -554,10 +536,7 @@ const AddressSection = ({
             </div>
 
             <div className="col-span-1">
-              <label
-                htmlFor="pin_code"
-                className="block font-medium mb-2"
-              >
+              <label htmlFor="pin_code" className="block font-medium mb-2">
                 Applicant Pin Code*
               </label>
               <input
@@ -740,10 +719,7 @@ const AddressSection = ({
               </div>
 
               <div className="col-span-1">
-                <label
-                  htmlFor="road"
-                  className="block font-medium mb-2"
-                >
+                <label htmlFor="road" className="block font-medium mb-2">
                   Co-Applicant Road Name*
                 </label>
                 <input
@@ -758,10 +734,7 @@ const AddressSection = ({
               </div>
 
               <div className="col-span-1">
-                <label
-                  htmlFor="city"
-                  className="block font-medium mb-2"
-                >
+                <label htmlFor="city" className="block font-medium mb-2">
                   Co-Applicant City*
                 </label>
                 <input
@@ -776,10 +749,7 @@ const AddressSection = ({
               </div>
 
               <div className="col-span-1">
-                <label
-                  htmlFor="district"
-                  className="block font-medium mb-2"
-                >
+                <label htmlFor="district" className="block font-medium mb-2">
                   Co-Applicant District*
                 </label>
                 <input
@@ -794,10 +764,7 @@ const AddressSection = ({
               </div>
 
               <div className="col-span-1">
-                <label
-                  htmlFor="state"
-                  className="block font-medium mb-2"
-                >
+                <label htmlFor="state" className="block font-medium mb-2">
                   Co-Applicant State*
                 </label>
                 <input
@@ -812,10 +779,7 @@ const AddressSection = ({
               </div>
 
               <div className="col-span-1">
-                <label
-                  htmlFor="country"
-                  className="block font-medium mb-2"
-                >
+                <label htmlFor="country" className="block font-medium mb-2">
                   Co-Applicant Country*
                 </label>
                 <input
@@ -830,10 +794,7 @@ const AddressSection = ({
               </div>
 
               <div className="col-span-1">
-                <label
-                  htmlFor="pin_code"
-                  className="block font-medium mb-2"
-                >
+                <label htmlFor="pin_code" className="block font-medium mb-2">
                   Co-Applicant Pin Code*
                 </label>
                 <input

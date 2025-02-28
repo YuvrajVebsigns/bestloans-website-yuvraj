@@ -1,5 +1,6 @@
 import { IndianRupee } from "lucide-react";
 import React, { useEffect } from "react";
+import SEO from "../../Components/SEO";
 
 const PreviewForm = ({
   applicantDetails,
@@ -49,6 +50,13 @@ const PreviewForm = ({
 
   return (
     <div className="max-w-5xl mx-auto p-8 bg-white shadow-xl rounded-lg">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">
         Loan Application Preview
       </h2>

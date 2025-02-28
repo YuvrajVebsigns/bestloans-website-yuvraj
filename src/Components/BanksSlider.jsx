@@ -77,6 +77,7 @@ import React, { useRef } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import SEO from "./SEO";
 
 const BanksSlider = () => {
   const sliderRef = useRef(null);
@@ -117,6 +118,13 @@ const BanksSlider = () => {
 
   return (
     <div className="bg-[#F9F9F9] py-10 font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="max-w-7xl mx-auto text-center">
         <div className="flex items-center justify-center px-4 mb-6">
           <h2 className="text-xl md:text-2xl font-bold text-[#1B1B3A]">
@@ -143,4 +151,3 @@ const BanksSlider = () => {
 };
 
 export default BanksSlider;
-

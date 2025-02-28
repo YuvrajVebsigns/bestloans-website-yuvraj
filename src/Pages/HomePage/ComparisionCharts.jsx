@@ -1,11 +1,19 @@
 import React from "react";
 import { Link, useNavigate  } from "react-router-dom";
+import SEO from "../../Components/SEO";
 
 const ComparisonCharts = () => {
   const navigate = useNavigate(); // Hook for navigation
 
   return (
     <div className="overflow-x-auto px-4 py-8 md:px-10 lg:p-16 font-helvetica">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <div className="flex justify-center items-center">
         <Link to="/know-your-cibil">
           <img

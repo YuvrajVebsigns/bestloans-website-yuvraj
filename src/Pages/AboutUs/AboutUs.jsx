@@ -6,12 +6,20 @@ import WhyChooseBL from "../HomePage/WhyChooseBL";
 import HomeBanner from "../HomePage/HomeBanner";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import SEO from "../../Components/SEO";
 
 const AboutUs = () => {
   const navigate = useNavigate();
 
   return (
     <div className="text-[18px]">
+      {/* ✅ Add SEO Component */}
+      <SEO
+        title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+        description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+        keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+        canonical="https://bestloans.co.in/"
+      />
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
 
       {/* Hero Section */}
