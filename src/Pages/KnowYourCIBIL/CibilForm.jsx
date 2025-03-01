@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import { toast } from "react-toastify";
-import {fetchAdminDashboard} from "../../api/api"; // Assuming this function exists
+import { fetchAdminDashboard } from "../../api/api"; // Assuming this function exists
 import SEO from "../../Components/SEO";
 
 const CibilForm = () => {
@@ -13,6 +13,7 @@ const CibilForm = () => {
     email: "",
     consent: "N", // Default to "N"
   });
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = (e) => {
     const { id, value } = e.target;
@@ -36,8 +37,13 @@ const CibilForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!formData.name || !formData.mobile || !formData.pan || !formData.email) {
+
+    if (
+      !formData.name ||
+      !formData.mobile ||
+      !formData.pan ||
+      !formData.email
+    ) {
       toast.error("All fields are required!");
       return;
     }
@@ -57,15 +63,21 @@ const CibilForm = () => {
       return;
     }
 
+    setLoading(true);
+
     try {
       const response = await fetchAdminDashboard(
         "/admin/dashboard/credit-score",
         "post",
         formData
       );
-      toast.success("CIBIL Score request submitted successfully! Please check your email for the credit report.");
+      toast.success(
+        "CIBIL Score request submitted successfully! Please check your email for the credit report."
+      );
     } catch (error) {
       toast.error("Error submitting request. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -185,9 +197,37 @@ const CibilForm = () => {
           <div className="flex justify-center items-center">
             <button
               type="submit"
-              className="w-[500px] font-semibold text-[20px] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] py-2 px-4 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition-all"
+              className="w-[500px] font-semibold text-[20px] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] py-2 px-4 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition-all flex justify-center items-center"
+              onClick={handleSubmit}
+              disabled={loading}
             >
-              SUBMIT
+              {loading ? (
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="animate-spin h-5 w-5 text-[#33315B]"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v2a6 6 0 00-6 6H4z"
+                    ></path>
+                  </svg>
+                  <span>Loading...</span>
+                </div>
+              ) : (
+                "SUBMIT"
+              )}
             </button>
           </div>
         </form>

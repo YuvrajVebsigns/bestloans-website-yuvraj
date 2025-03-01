@@ -113,34 +113,34 @@ import SEO from "../../Components/SEO";
 const steps = [
   {
     id: 1,
-    title: "Application Submit",
+    title: "Application Submission",
     description:
-      "In a free hour, when our power of choice is untrammelled and when nothing prevents.",
-    image: "/assets/HomePage/Application.png", // Replace with actual image URL
+      "Start your home loan journey by submitting your application with the required documents for initial assessment.",
+    image: "/assets/HomePage/Application.png",
     step: "Step 01",
   },
   {
     id: 2,
     title: "Review & Verification",
     description:
-      "Back to the drawing-board show grit, for we should have a meeting to discuss the details.",
-    image: "/assets/HomePage/Verify.jpg", // Replace with actual image URL
+      "Our team carefully reviews your application, verifies your documents, and assesses your creditworthiness.",
+    image: "/assets/HomePage/Verify.jpg",
     step: "Step 02",
   },
   {
     id: 3,
     title: "Loan Approval",
     description:
-      "Hit the ground running, do I have consent to record this meeting quick sync helicopter view.",
-    image: "/assets/HomePage/Approval.jpg", // Replace with actual image URL
+      "Once verified, we process your loan application and provide approval based on eligibility and financial assessment.",
+    image: "/assets/HomePage/Approval.jpg",
     step: "Step 03",
   },
   {
     id: 4,
     title: "Loan Disbursement",
     description:
-      "Radical candor upsell this is a no-brainer no need to talk to users, just base it on the facts.",
-    image: "/assets/HomePage/Disburst.jpg", // Replace with actual image URL
+      "After approval, the loan amount is disbursed to your account, helping you secure your dream home hassle-free.",
+    image: "/assets/HomePage/Disburst.jpg",
     step: "Step 04",
   },
 ];

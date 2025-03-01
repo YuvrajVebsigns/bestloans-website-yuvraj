@@ -197,12 +197,11 @@ const WhyChooseBL = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-lg md:text-xl mb-2">
-                  Lower Rates
+                  Lower Interest Rates
                 </h3>
                 <p className="text-gray-400 text-sm md:text-base">
-                  Radical Candor Upsell
-                  <br />
-                  This Is A No-Brainer
+                  Get affordable home loans with competitive interest rates and
+                  flexible repayment options.
                 </p>
               </div>
             </div>
@@ -213,10 +212,11 @@ const WhyChooseBL = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-lg md:text-xl mb-2">
-                  Quick And Easy
+                  Quick and Easy Process
                 </h3>
                 <p className="text-gray-400 text-sm md:text-base">
-                  Back To The Drawing-Board Show Grit
+                  Hassle-free home loan application with minimal paperwork and
+                  fast approvals.
                 </p>
               </div>
             </div>
