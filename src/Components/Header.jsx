@@ -981,12 +981,12 @@ const Header = () => {
           />
 
           {/* Text on the right */}
-          <div className="flex flex-col">
+          <Link to="/" className="flex flex-col">
             <div className="text-2xl font-bold text-transparent bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] bg-clip-text">
               Best Loans
             </div>
             <p className="text-xs sm:text-sm">Ab LOAN Lena Ho Asaan!</p>
-          </div>
+          </Link>
         </div>
 
         {/* Hamburger Menu for Mobile */}
