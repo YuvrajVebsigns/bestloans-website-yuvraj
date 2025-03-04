@@ -937,7 +937,7 @@ const Header = () => {
               className="flex items-center space-x-1"
             >
               <WhatsAppIcon />
-              <span>+91 8976288431</span>
+              <span>+91 8484032156</span>
             </a>
           </div>
           <div className="flex items-center space-x-4">
