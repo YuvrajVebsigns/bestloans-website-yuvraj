@@ -414,11 +414,12 @@ const ApplyLoan = ({
                     {["MALE", "FEMALE", "OTHER"].map((gender, index) => (
                       <li
                         key={index}
-                        onClick={() =>
+                        onClick={() => {
                           handleInputChange({
                             target: { name: "applicant_gender", value: gender },
-                          })
-                        }
+                          });
+                          setIsGenderOpen(false); // Close dropdown after selection
+                        }}
                         className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
                       >
                         {gender}
@@ -477,14 +478,15 @@ const ApplyLoan = ({
                     ].map((status, index) => (
                       <li
                         key={index}
-                        onClick={() =>
+                        onClick={() => {
                           handleInputChange({
                             target: {
                               name: "applicant_marital_status",
                               value: status,
                             },
-                          })
-                        }
+                          });
+                          setIsMartialStatusOpen(false); // Close dropdown after selection
+                        }}
                         className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
                       >
                         {status}
@@ -914,7 +916,7 @@ const ApplyLoan = ({
                       {["MALE", "FEMALE", "OTHER"].map((gender, index) => (
                         <li
                           key={index}
-                          onClick={() =>
+                          onClick={() => {
                             handleCoApplicantInputChange(
                               {
                                 target: {
@@ -924,8 +926,9 @@ const ApplyLoan = ({
                               },
                               setRerender,
                               onFormChange
-                            )
-                          }
+                            );
+                            setIsCoApplicantGenderOpen(false); // Close dropdown after selection
+                          }}
                           className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
                         >
                           {gender}
@@ -988,7 +991,7 @@ const ApplyLoan = ({
                       ].map((status, index) => (
                         <li
                           key={index}
-                          onClick={() =>
+                          onClick={() => {
                             handleCoApplicantInputChange(
                               {
                                 target: {
@@ -998,8 +1001,9 @@ const ApplyLoan = ({
                               },
                               setRerender,
                               onFormChange
-                            )
-                          }
+                            );
+                            setIsMartialStatusOpenCoApplicant(false); // Close dropdown after selection
+                          }}
                           className="p-4 text-gray-700 hover:bg-gray-100 cursor-pointer"
                         >
                           {status}

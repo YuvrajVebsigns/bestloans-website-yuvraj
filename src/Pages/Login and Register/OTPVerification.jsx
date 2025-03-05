@@ -120,6 +120,7 @@
 
 import React, { useState, useRef } from "react";
 import { authenticateApplicant } from "../../api/api";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import SEO from "../../Components/SEO";
 
@@ -136,6 +137,7 @@ const OTPModal = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const navigate = useNavigate();
   const inputRefs = useRef([]);
 
   const handleChange = (value, index) => {
@@ -229,6 +231,7 @@ const OTPModal = ({
             localStorage.removeItem("refresh_token");
             window.location.reload(); // Refresh to force re-login
           }, sessionTimeout);
+          navigate("/"); // Redirect to home page
         }
 
         closeModal();
@@ -245,8 +248,88 @@ const OTPModal = ({
 
   if (!isOpen) return null;
 
+  // return (
+  //   <div className="fixed inset-0 flex mt-32 items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm z-10">
+  //     {/* ✅ Add SEO Component */}
+  //     <SEO
+  //       title="Best Home Loans in India - Compare & Apply Online | BestLoans"
+  //       description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."
+  //       keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
+  //       canonical="https://bestloans.co.in/"
+  //     />
+  //     <div className="bg-white p-8 rounded-2xl shadow-2xl w-[550px] h-auto transition-transform transform">
+  //       <h2 className="text-2xl font-semibold text-center text-gray-900 mb-4">
+  //         {authType === "SIGN_UP"
+  //           ? "Register Your Account"
+  //           : authType === "FORGOT_PASSWORD"
+  //           ? "Reset Your Password"
+  //           : "Verify Your Login"}
+  //       </h2>
+  //       <p className="text-center text-gray-600 mb-6">
+  //         Please enter the 6-digit OTP sent to your registered mobile number.
+  //       </p>
+
+  //       <div className="flex justify-center space-x-4 mb-4">
+  //         {otp.map((digit, index) => (
+  //           <input
+  //             key={index}
+  //             type="text"
+  //             maxLength="1"
+  //             value={digit}
+  //             onChange={(e) => handleChange(e.target.value, index)}
+  //             onKeyDown={(e) => handleKeyDown(e, index)}
+  //             ref={(el) => (inputRefs.current[index] = el)}
+  //             className="w-12 h-12 text-2xl font-semibold text-gray-800 text-center border-2 border-gray-300 rounded-lg focus:ring-4 focus:ring-blue-400 focus:outline-none transition-all duration-200 transform focus:scale-105"
+  //           />
+  //         ))}
+  //       </div>
+
+  //       {authType === "FORGOT_PASSWORD" && (
+  //         <input
+  //           type="password"
+  //           placeholder="Enter New Password"
+  //           value={newPassword}
+  //           onChange={(e) => setNewPassword(e.target.value)}
+  //           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none mb-4"
+  //         />
+  //       )}
+
+  //       {error && <p className="text-red-500 text-center mb-4">{error}</p>}
+
+  //       <div className="justify-center mt-6 space-y-4">
+  //         <button
+  //           onClick={handleVerifyOTP}
+  //           className={`w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] font-semibold py-3 rounded-lg shadow-md transition duration-200 ease-in-out transform ${
+  //             loading ? "opacity-50 cursor-not-allowed" : "hover:scale-105"
+  //           }`}
+  //           disabled={loading}
+  //         >
+  //           {loading
+  //             ? "Verifying..."
+  //             : authType === "SIGN_UP"
+  //             ? "Complete Registration"
+  //             : "Verify OTP"}
+  //         </button>
+
+  //         <button
+  //           onClick={closeModal}
+  //           className="w-full text-[#33315B] py-2 rounded-lg"
+  //         >
+  //           Close
+  //         </button>
+  //       </div>
+
+  //       <p className="text-sm text-center text-gray-500 mt-4">
+  //         Didn’t receive the OTP?{" "}
+  //         <a href="#" className="text-blue-500 hover:underline">
+  //           Resend OTP
+  //         </a>
+  //       </p>
+  //     </div>
+  //   </div>
+  // );
   return (
-    <div className="fixed inset-0 flex mt-32 items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm z-10">
+    <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm z-10 p-4">
       {/* ✅ Add SEO Component */}
       <SEO
         title="Best Home Loans in India - Compare & Apply Online | BestLoans"
@@ -254,19 +337,21 @@ const OTPModal = ({
         keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
         canonical="https://bestloans.co.in/"
       />
-      <div className="bg-white p-8 rounded-2xl shadow-2xl w-[550px] h-auto transition-transform transform">
-        <h2 className="text-2xl font-semibold text-center text-gray-900 mb-4">
+  
+      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md md:max-w-lg lg:w-[550px] h-auto transition-transform transform">
+        <h2 className="text-xl sm:text-2xl font-semibold text-center text-gray-900 mb-4">
           {authType === "SIGN_UP"
             ? "Register Your Account"
             : authType === "FORGOT_PASSWORD"
             ? "Reset Your Password"
             : "Verify Your Login"}
         </h2>
-        <p className="text-center text-gray-600 mb-6">
+        <p className="text-center text-gray-600 mb-4 sm:mb-6">
           Please enter the 6-digit OTP sent to your registered mobile number.
         </p>
-
-        <div className="flex justify-center space-x-4 mb-4">
+  
+        {/* ✅ OTP Inputs - Now responsive */}
+        <div className="flex justify-center space-x-2 sm:space-x-4 mb-4">
           {otp.map((digit, index) => (
             <input
               key={index}
@@ -276,24 +361,25 @@ const OTPModal = ({
               onChange={(e) => handleChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               ref={(el) => (inputRefs.current[index] = el)}
-              className="w-12 h-12 text-2xl font-semibold text-gray-800 text-center border-2 border-gray-300 rounded-lg focus:ring-4 focus:ring-blue-400 focus:outline-none transition-all duration-200 transform focus:scale-105"
+              className="w-10 h-10 sm:w-12 sm:h-12 text-xl sm:text-2xl font-semibold text-gray-800 text-center border-2 border-gray-300 rounded-lg focus:ring-4 focus:ring-blue-400 focus:outline-none transition-all duration-200 transform focus:scale-105"
             />
           ))}
         </div>
-
+  
         {authType === "FORGOT_PASSWORD" && (
           <input
             type="password"
             placeholder="Enter New Password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none mb-4"
+            className="w-full px-4 py-3 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none mb-4"
           />
         )}
-
+  
         {error && <p className="text-red-500 text-center mb-4">{error}</p>}
-
-        <div className="justify-center mt-6 space-y-4">
+  
+        {/* ✅ Buttons - Full Width & Mobile Friendly */}
+        <div className="justify-center mt-4 sm:mt-6 space-y-3 sm:space-y-4">
           <button
             onClick={handleVerifyOTP}
             className={`w-full bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] font-semibold py-3 rounded-lg shadow-md transition duration-200 ease-in-out transform ${
@@ -307,7 +393,7 @@ const OTPModal = ({
               ? "Complete Registration"
               : "Verify OTP"}
           </button>
-
+  
           <button
             onClick={closeModal}
             className="w-full text-[#33315B] py-2 rounded-lg"
@@ -315,7 +401,7 @@ const OTPModal = ({
             Close
           </button>
         </div>
-
+  
         <p className="text-sm text-center text-gray-500 mt-4">
           Didn’t receive the OTP?{" "}
           <a href="#" className="text-blue-500 hover:underline">
@@ -325,6 +411,7 @@ const OTPModal = ({
       </div>
     </div>
   );
+  
 };
 
 export default OTPModal;

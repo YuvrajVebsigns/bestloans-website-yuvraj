@@ -115,6 +115,7 @@ const Login = () => {
         toast.success("OTP sent successfully!");
         setAuthType("SIGN_IN"); // ✅ Set type before opening modal
         setIsModalOpen(true);
+        
       } else {
         toast.error(response.data.message || "Failed to send OTP.");
       }
@@ -397,9 +398,11 @@ const Login = () => {
                     {/* Eye Icon to Show Password on Hold */}
                     <span
                       className="absolute inset-y-0 right-4 flex items-center text-gray-500 cursor-pointer"
-                      onMouseDown={() => setShowPassword(true)} // Show password while holding
-                      onMouseUp={() => setShowPassword(false)} // Hide password when released
-                      onMouseLeave={() => setShowPassword(false)} // Hide if cursor leaves the button
+                      onMouseDown={() => setShowPassword(true)} // Desktop: Show password while holding
+                      onMouseUp={() => setShowPassword(false)} // Desktop: Hide password when released
+                      onMouseLeave={() => setShowPassword(false)} // Desktop: Hide if cursor leaves the button
+                      onTouchStart={() => setShowPassword(true)} // Mobile: Show password while touching
+                      onTouchEnd={() => setShowPassword(false)} // Mobile: Hide password when touch is released
                     >
                       👁️
                     </span>
