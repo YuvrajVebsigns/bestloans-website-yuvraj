@@ -125,7 +125,7 @@ const BlogSection = () => {
       title: "How to Choose the Right Home Loan: Tips from Best Loans",
       description:
         "Choosing the right home loan can be overwhelming. Here’s a guide to help you make an informed decision based on your needs and financial situation.",
-      image: "/assets/Blog/Blog1.jpg",
+      image: "/assets/blogs and news/1200x 800 1-01.png",
     },
     {
       id: 2,
@@ -133,7 +133,7 @@ const BlogSection = () => {
       title: "Tips for Managing Your Home Loan Repayments Effectively",
       description:
         "Managing loan repayments efficiently is key to avoiding financial stress. Here’s how you can plan your repayments and stay on track.",
-      image: "/assets/Blog/Blog2.jpg",
+      image: "/assets/blogs and news/1200x 800 2-01.png",
     },
     {
       id: 3,
@@ -141,7 +141,7 @@ const BlogSection = () => {
       title: "How Interest Rates Impact Your Home Loan: What You Need to Know",
       description:
         "Understanding how interest rates affect your home loan can save you thousands in the long run. Learn how to secure the best rates.",
-      image: "/assets/Blog/Blog3.jpg",
+      image: "/assets/blogs and news/1200x 800 3-01.png",
     },
     {
       id: 4,
@@ -149,7 +149,7 @@ const BlogSection = () => {
       title: "Top Questions Answered About Home Loans at Best Loans",
       description:
         "We’ve compiled answers to the most frequently asked questions about home loans. Get clarity on terms, processes, and eligibility.",
-      image: "/assets/Blog/Blog4.jpg",
+      image: "/assets/blogs and news/1200x 800 4-01.png",
     },
     {
       id: 5,
@@ -157,7 +157,7 @@ const BlogSection = () => {
       title: "Best Loans Home Loan Products for First-Time Buyers",
       description:
         "If you’re a first-time homebuyer, this guide will help you navigate our best loan products and find the one that suits you the most.",
-      image: "/assets/Blog/Blog5.jpg",
+      image: "/assets/blogs and news/1200x 800 5-01.png",
     },
     {
       id: 6,
@@ -165,7 +165,7 @@ const BlogSection = () => {
       title: "Quick Home Loan Approvals with Best Loans: How We Do It",
       description:
         "At Best Loans, we focus on making home loan approvals fast and easy. Here’s how we streamline the process for you.",
-      image: "/assets/Blog/Blog6.jpg",
+      image: "/assets/blogs and news/1200x 800 6-01.png",
     },
   ];
 
@@ -190,7 +190,7 @@ const BlogSection = () => {
               <img
                 src={blog.image}
                 alt={blog.title}
-                className="w-full h-40 sm:h-48 md:h-56 object-cover"
+                className="w-full h-40 sm:h-48 md:h-56 object-contain"
               />
               <div className="p-4 sm:p-5 md:p-6">
                 <p className="text-transparent bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] bg-clip-text font-medium text-sm sm:text-base md:text-lg mb-2">

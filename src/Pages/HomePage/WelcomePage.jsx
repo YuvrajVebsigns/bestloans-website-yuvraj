@@ -165,30 +165,30 @@ const WelcomePage = () => {
           <div className="relative grid grid-cols-1 gap-4">
             {/* Professional Image */}
             <motion.img
-              src="/assets/HomePage/PersonImage.jpg"
+              src="/assets/HOME PAGE/825X800-01.png"
               alt="Professional"
-              className="h-[597px] w-[570px] object-cover mx-auto md:mx-0"
+              className="h-[597px] w-[570px] object-contain mx-auto md:mx-0"
               variants={fadeUp}
             />
 
             {/* Piggy Bank Image */}
-            <motion.img
+            {/* <motion.img
               src="/assets/HomePage/HomeKey.jpg"
               alt="Home with Keys"
               className="absolute top-0 right-6 h-[185px] w-[268px] object-cover border-[15px] border-white border-t-0 border-r-0 hidden md:block"
               variants={fadeUp}
               transition={{ delay: 0.2 }}
-            />
+            /> */}
 
             {/* Years of Experience Section */}
-            <motion.div
+            {/* <motion.div
               className="absolute bottom-0 left-0 bg-[#2A2A5C] text-white flex items-center justify-start p-0 w-[270px] h-[170px] border-[15px] border-white border-b-0 border-l-0"
               variants={fadeUp}
               transition={{ delay: 0.4 }}
             >
-              {/* Outer Container */}
+              
               <div className="flex w-full h-full">
-                {/* Left Side */}
+                
                 <div className="flex items-center justify-center w-[87px] h-[203px]">
                   <div className="text-left transform rotate-[-90deg] bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] p-[31px] w-[190px] h-[87px] mb-[48px]">
                     <p className="text-sm uppercase">
@@ -198,12 +198,12 @@ const WelcomePage = () => {
                   </div>
                 </div>
 
-                {/* Right Side */}
+                
                 <div className="ml-auto mt-[34px] flex items-center justify-center w-[203px] h-[87px]">
                   <p className="text-6xl font-bold text-white">10+</p>
                 </div>
               </div>
-            </motion.div>
+            </motion.div> */}
           </div>
         </motion.div>
 
@@ -266,7 +266,7 @@ const WelcomePage = () => {
                   </p>
                 </div>
                 <img
-                  src="/assets/HomePage/RightSection.jpg"
+                  src="/assets/HOME PAGE/1200X800-01.png"
                   alt=""
                   className="mt-4 h-[130px] md:mt-0"
                 />

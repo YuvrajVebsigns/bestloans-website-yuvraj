@@ -1,5 +1,5 @@
 import React from "react";
-import { MoveRight } from "lucide-react"; // ✅ Correct way to import
+import { MapPin, MoveRight } from "lucide-react"; // ✅ Correct way to import
 import { Link, useNavigate } from "react-router-dom";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import XIcon from "@mui/icons-material/X";
@@ -118,9 +118,9 @@ const Footer = () => {
             {[
               // "Bike Loan",
               "Home Loan",
-              // "Abroad Study Loan",
-              // "Business Loan",
-              // "Personal Loan",
+              "Loan Against Property",
+              "Lease Rental Discounting",
+              "Unsecured Loans",
             ].map((item) => (
               <li
                 key={item}
@@ -140,11 +140,18 @@ const Footer = () => {
           <h2 className="text-xl font-bold mb-4">Get InTouch</h2>
 
           {/* Address Section */}
-          <p className="relative group text-[18px] mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]">
-            Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link
-            Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
-            <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
-          </p>
+          <p className="relative group text-[18px] mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] flex items-start">
+  <span className="text-[#00CEE5] mt-1">
+    <MapPin />
+  </span>
+  <span className="ml-2">
+    Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link
+    Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
+  </span>
+  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+</p>
+
+
 
           {/* Email Section */}
           <div className="flex items-center space-x-4 mb-2 text-[#c5c5c5] text-base">

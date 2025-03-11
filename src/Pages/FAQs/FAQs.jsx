@@ -390,9 +390,9 @@ const FAQs = () => {
           {/* Left Section - Image */}
           <div className="w-full lg:w-1/2">
             <img
-              src="/assets/FAQ's/Talking.jpg"
+              src="/assets/blogs and news/f a q on blogs-01.png"
               alt="Professional Woman"
-              className="w-full h-auto object-cover"
+              className="w-full h-[700px] object-contain"
             />
           </div>
 

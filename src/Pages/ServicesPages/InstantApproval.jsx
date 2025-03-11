@@ -188,9 +188,9 @@ const InstantApproval = () => {
           {/* Image with Transition */}
           <motion.img
             variants={imageVariants}
-            src="/assets/Services/DigitalCall.jpg"
+            src="/assets/Services/corner image-01.png"
             alt="Image for left"
-            className="h-[120px] sm:h-[150px] lg:h-[200px] my-4 sm:my-6 lg:my-7 w-full object-cover rounded-md"
+            className="h-[200px] w-full lg:w-auto my-7"
           />
 
           {/* Appointment Form with Staggered Transition */}
@@ -257,9 +257,9 @@ const InstantApproval = () => {
           >
             {/* Image with Animation */}
             <motion.img
-              src="/assets/Services/InstantApproval.jpg"
+              src="/assets/Services/Instant Approval-01.png"
               alt="Loan Service"
-              className="w-full h-[180px] sm:h-[250px] lg:h-96 object-cover rounded-md"
+              className="w-full h-[180px] sm:h-[250px] lg:h-96 object-contain rounded-md"
               variants={imageVariants}
               initial="hidden"
               whileInView="visible"

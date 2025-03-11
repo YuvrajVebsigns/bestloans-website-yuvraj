@@ -138,31 +138,31 @@ const cards = [
     id: 1,
     title: "Digital Process",
     desc: "Apply for a home loan from the comfort of your home with our paperless, end-to-end digital process.",
-    image: "/assets/HomePage/DigitalProcess.jpg",
+    image: "/assets/HOME PAGE/1200X800 - DIGITAL PROCESS-01.png",
     url: "/digital-process",
   },
   {
     id: 2,
     title: "Low Interest Rates",
-    image: "/assets/HomePage/LowIR.jpg",
+    image: "/assets/HOME PAGE/1200X800 - LOW INTEREST RATE-01.png",
     url: "/low-interest-rates",
   },
   {
     id: 3,
     title: "Instant Approval",
-    image: "/assets/HomePage/Instant.jpg",
+    image: "/assets/HOME PAGE/1200X800 - Instant Approval-01.png",
     url: "/instant-approval",
   },
   {
     id: 4,
     title: "Personalized Guidance",
-    image: "/assets/HomePage/Guide.jpg",
+    image: "/assets/HOME PAGE/1200X800 - Personalized Guidance-01.png",
     url: "/personalized-guidance",
   },
   {
     id: 5,
     title: "Flexible Repayment Plans",
-    image: "/assets/HomePage/Flexible.jpg",
+    image: "/assets/HOME PAGE/1200X800 -Flexible Repayment Plans-01.png",
     url: "/flexible-repayment-plans",
   },
 ];
@@ -273,7 +273,7 @@ const HomeCards = () => {
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="w-[550px] h-[350px] sm:h-[250px] object-cover"
+                  className="w-[550px] h-[350px] sm:h-[250px] object-contain"
                 />
                 <div className="p-5">
                   <div className="flex justify-between items-center">
@@ -307,7 +307,7 @@ const HomeCards = () => {
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="w-full h-[200px] sm:h-[250px] object-cover"
+                  className="w-full h-[200px] sm:h-[250px] object-contain"
                 />
                 <div className="p-5">
                   <div className="flex justify-between items-center">

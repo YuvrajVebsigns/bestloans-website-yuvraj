@@ -162,7 +162,7 @@ const WhyChooseBL = () => {
           </h2>
           <ul className="list-disc pl-7 text-white mb-6">
             <li>
-              <b>Unmatched Interest Rates:</b> <br /> Starting at 8.35%, we
+              <b>Unmatched Interest Rates:</b> <br /> Starting at 8.15%, we
               offer one of the lowest rates in the market.
             </li>
             <li className="mt-2">
@@ -245,19 +245,19 @@ const WhyChooseBL = () => {
           })}
         >
           {/* Rotating Image */}
-          <img
+          {/* <img
             src="/assets/HomePage/RotatingImg.png"
             alt="Round Image"
             className="absolute md:right-[100px] md:top-[50px] w-[70px] h-[70px] md:w-[90px] md:h-[90px] object-cover rounded-full animate-rotate"
-          />
+          /> */}
 
           {/* Meeting Image */}
           <div className="relative ml-10 mt-10 md:mt-0 z-10">
-            <div className="rounded-l-full border-4 border-[#00CDE5] overflow-hidden">
+            <div className="  overflow-hidden">
               <img
-                src="/assets/HomePage/Meeting.jpg"
+                src="/assets/HOME PAGE/1200X800 NEW-01.png"
                 alt="Team Meeting"
-                className="w-[300px] h-[200px] md:w-[600px] md:h-[350px] object-cover"
+                className="w-[300px] h-[200px] md:w-[600px] md:h-[350px] object-contain"
               />
             </div>
           </div>

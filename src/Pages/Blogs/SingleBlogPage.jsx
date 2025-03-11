@@ -11,7 +11,7 @@ const blogs = [
     title: "How to Choose the Right Home Loan: Tips from Best Loans",
     description:
       "Choosing the right home loan can be overwhelming. Here’s a guide to help you make an informed decision based on your needs and financial situation.",
-    image: "/assets/Blog/Blog1.jpg",
+    image: "/assets/blogs and news/1200x 800 1-01.png",
     content: `
         <p>Choosing the right home loan can be overwhelming, but with the right approach, you can make a well-informed decision that suits your financial situation and long-term goals. Here are some key factors to consider:</p>
         
@@ -85,7 +85,7 @@ const BlogSingle = () => {
         <img
           src={blog.image}
           alt={blog.title}
-          className="w-full h-48 sm:h-56 md:h-64 object-cover rounded-lg mb-5"
+          className="w-full h-48 sm:h-56 md:h-64 object-contain rounded-lg mb-5"
         />
 
         {/* Blog Content */}

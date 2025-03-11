@@ -85,7 +85,7 @@ const CreditReport = () => {
         {/* Left Section: Image */}
         <div className="md:w-1/2 flex justify-center">
           <img
-            src="/assets/HomePage/CreditImage.gif"
+            src="/assets/HOME PAGE/441X344-01.png"
             alt="Credit Report App Screenshot"
             className="w-3/4 md:w-1/2 lg:w-[500px] mb-[-20px] md:mb-[-40px]"
           />

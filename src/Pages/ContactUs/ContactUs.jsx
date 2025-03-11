@@ -263,13 +263,14 @@ const ContactUs = () => {
           {/* Left Section */}
           <div className="relative">
             <motion.img
-              src="/assets/ContactUs/Contact.jpg"
+              src="/assets/contact us/1090x1200-01.png"
               alt="Money Handling"
-              className="w-full h-[345px] sm:h-auto object-cover"
+              className="w-[400px] h-[345px] sm:h-auto object-cover ml-0 lg:ml-16"
               initial={{ opacity: 0, x: -100 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
+
             {/* Dark overlay for mobile */}
             <div className="absolute inset-0 bg-black bg-opacity-50 sm:bg-opacity-0"></div>
             <motion.div

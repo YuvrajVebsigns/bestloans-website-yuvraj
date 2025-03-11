@@ -374,7 +374,7 @@ const HomeLoanCalculator = () => {
   const [existingEMI, setExistingEMI] = useState(0);
   const [coApplicantEMI, setCoApplicantEMI] = useState(0);
   const [loanTerm, setLoanTerm] = useState(20);
-  const [interestRate, setInterestRate] = useState(8.35);
+  const [interestRate, setInterestRate] = useState(8.15);
   const [maxLoanAmount, setMaxLoanAmount] = useState(0);
   const [monthlyPayment, setMonthlyPayment] = useState(0);
   const [totalInterest, setTotalInterest] = useState(0);

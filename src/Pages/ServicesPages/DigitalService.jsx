@@ -188,9 +188,9 @@ const DigitalService = () => {
           {/* Image with Transition */}
           <motion.img
             variants={imageVariants}
-            src="/assets/Services/DigitalCall.jpg"
+            src="/assets/Services/corner image-01.png"
             alt="Image for left"
-            className="h-[120px] xs:h-[140px] sm:h-[200px] w-full object-cover my-3 sm:my-7 rounded-md"
+            className="h-[200px] w-full lg:w-auto my-7"
           />
 
           {/* Appointment Form */}
@@ -260,9 +260,9 @@ const DigitalService = () => {
           >
             <motion.img
               variants={imageVariants}
-              src="/assets/Services/DigitalHead.jpg"
+              src="/assets/Services/digital process-01.png"
               alt="Loan Service"
-              className="w-full h-48 sm:h-96 object-cover"
+              className="w-full h-48 sm:h-96 object-contain"
             />
 
             <motion.h2

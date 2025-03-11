@@ -7,6 +7,7 @@ import { toast } from "react-toastify"; // Import toast
 import OTPModal from "./OTPVerification";
 import ForgotPasswordModal from "./ForgotPassword";
 import SEO from "../../Components/SEO";
+import { sendMetaEvent } from "../../../utils/metaEvent";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -57,6 +58,41 @@ const Login = () => {
     setIsRegister(false); // Switch to login section
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   setLoading(true);
+
+  //   console.log("Form Data Before Submission:", formData); // Debugging log
+
+  //   const requestData = {
+  //     ...formData,
+  //     isd_code: "+91", // Ensure it's included in the request data
+  //   };
+
+  //   try {
+  //     const response = await authenticateApplicant(
+  //       requestData,
+  //       "/applicant/auth/sign_up",
+  //       "post"
+  //     );
+
+  //     console.log("Response Data:", response); // Log the response for debugging
+
+  //     if (response.data.success) {
+  //       toast.success("OTP sent successfully!");
+  //       setAuthType("SIGN_UP"); // ✅ Set type before opening modal
+  //       setIsModalOpen(true);
+  //     } else {
+  //       toast.error(response.data.message || "Something went wrong.");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     toast.error("Error connecting to server. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -81,6 +117,16 @@ const Login = () => {
         toast.success("OTP sent successfully!");
         setAuthType("SIGN_UP"); // ✅ Set type before opening modal
         setIsModalOpen(true);
+
+        // ✅ Send Meta CAPI event after successful sign-up
+        sendMetaEvent(
+          "User Signup",
+          formData.applicant_email,
+          formData.applicant_mobile
+        );
+        // Save email and mobile in localStorage
+        localStorage.setItem("applicant_email", formData.applicant_email);
+        localStorage.setItem("applicant_mobile", formData.applicant_mobile);
       } else {
         toast.error(response.data.message || "Something went wrong.");
       }
@@ -91,6 +137,41 @@ const Login = () => {
       setLoading(false);
     }
   };
+
+  // const handleOTPLogin = async (e) => {
+  //   e.preventDefault();
+  //   if (loginMethod !== "mobile") return; // Only allow OTP login when mobile is active
+  //   setLoading(true);
+
+  //   const requestData = {
+  //     type: "OTP",
+  //     applicant_mobile: formData.applicant_mobile,
+  //     applicant_isd_code: formData.applicant_isd_code,
+  //   };
+
+  //   try {
+  //     const response = await authenticateApplicant(
+  //       requestData,
+  //       "/applicant/auth/sign_in/otp",
+  //       "post"
+  //     );
+
+  //     console.log("OTP Response:", response);
+  //     if (response.data.success) {
+  //       toast.success("OTP sent successfully!");
+  //       setAuthType("SIGN_IN"); // ✅ Set type before opening modal
+  //       setIsModalOpen(true);
+
+  //     } else {
+  //       toast.error(response.data.message || "Failed to send OTP.");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     toast.error("Error sending OTP. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   const handleOTPLogin = async (e) => {
     e.preventDefault();
@@ -115,7 +196,10 @@ const Login = () => {
         toast.success("OTP sent successfully!");
         setAuthType("SIGN_IN"); // ✅ Set type before opening modal
         setIsModalOpen(true);
-        
+
+        // ✅ Send Meta CAPI event after successful OTP request
+        sendMetaEvent("OTP Requested", null, formData.applicant_mobile);
+        localStorage.setItem("applicant_mobile", formData.applicant_mobile);
       } else {
         toast.error(response.data.message || "Failed to send OTP.");
       }
@@ -184,6 +268,10 @@ const Login = () => {
           window.location.reload(); // Refresh to force re-login
         }, sessionTimeout);
         navigate("/"); // Redirect to home page
+
+        // ✅ Send Meta CAPI event after successful login
+        sendMetaEvent("Password Login", formData.applicant_email, null);
+        localStorage.setItem("applicant_email", formData.applicant_email);
       } else {
         toast.error(response.data.message || "Invalid credentials.");
       }
@@ -219,6 +307,9 @@ const Login = () => {
         setAuthType("FORGOT_PASSWORD"); // ✅ Set type before opening modal
         setApplicantMobile(mobile);
         setIsModalOpen(true);
+
+        // ✅ Send Meta CAPI event after successful OTP request
+        sendMetaEvent("Forgot Password OTP Requested", null, mobile);
       } else {
         toast.error(response.data.message || "Failed to send OTP.");
       }
@@ -253,9 +344,9 @@ const Login = () => {
       >
         <div className="flex flex-col lg:flex-row bg-white shadow-lg rounded-lg overflow-hidden w-full max-w-sm sm:max-w-lg md:max-w-3xl lg:max-w-4xl">
           {/* Left Side: Image Section (Hidden on Mobile) */}
-          <div className="hidden lg:block lg:w-1/2 bg-gray-200">
+          <div className="hidden lg:block lg:w-1/2 bg-white">
             <img
-              src="/assets/HomePage/LoginBG.jpg" // Replace with the correct image path
+              src="/assets/log in/Untitled-1-01.png" // Replace with the correct image path
               alt="Login Illustration"
               className="object-cover h-full w-full"
             />

@@ -2,8 +2,8 @@ import axios from "axios";
 
 // Adjust baseURL according to the port your backend is running on
 const API = axios.create({
-  baseURL: "https://admin.bestloans.co.in", // Update this base URL to match your backend URL
-  // baseURL: "http://localhost:8080", // Update this base URL to match your backend URL
+  // baseURL: "https://admin.bestloans.co.in", // Update this base URL to match your backend URL
+  baseURL: "http://localhost:8080", // Update this base URL to match your backend URL
 });
 
 // Example for fetching data from the root ("/")

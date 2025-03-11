@@ -123,6 +123,7 @@ import { authenticateApplicant } from "../../api/api";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import SEO from "../../Components/SEO";
+import { sendMetaEvent } from "../../../utils/metaEvent";
 
 const OTPModal = ({
   isOpen,
@@ -130,8 +131,7 @@ const OTPModal = ({
   applicantMobile,
   applicantIsdCode,
   authType,
-  onVerificationSuccess // New prop
-
+  onVerificationSuccess, // New prop
 }) => {
   const [otp, setOtp] = useState(Array(6).fill(""));
   const [loading, setLoading] = useState(false);
@@ -189,6 +189,9 @@ const OTPModal = ({
 
       if (response.data.success) {
         toast.success("OTP verified successfully!");
+
+        // ✅ Send Meta CAPI event after successful OTP verification
+        sendMetaEvent("OTP Verified", null, applicantMobile);
 
         if (authType === "SIGN_UP" && onVerificationSuccess) {
           onVerificationSuccess(); // Trigger parent callback to switch to login
@@ -337,7 +340,7 @@ const OTPModal = ({
         keywords="home loans, mortgage, finance, low interest home loans, best loans, apply loan online"
         canonical="https://bestloans.co.in/"
       />
-  
+
       <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md md:max-w-lg lg:w-[550px] h-auto transition-transform transform">
         <h2 className="text-xl sm:text-2xl font-semibold text-center text-gray-900 mb-4">
           {authType === "SIGN_UP"
@@ -349,7 +352,7 @@ const OTPModal = ({
         <p className="text-center text-gray-600 mb-4 sm:mb-6">
           Please enter the 6-digit OTP sent to your registered mobile number.
         </p>
-  
+
         {/* ✅ OTP Inputs - Now responsive */}
         <div className="flex justify-center space-x-2 sm:space-x-4 mb-4">
           {otp.map((digit, index) => (
@@ -365,7 +368,7 @@ const OTPModal = ({
             />
           ))}
         </div>
-  
+
         {authType === "FORGOT_PASSWORD" && (
           <input
             type="password"
@@ -375,9 +378,9 @@ const OTPModal = ({
             className="w-full px-4 py-3 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none mb-4"
           />
         )}
-  
+
         {error && <p className="text-red-500 text-center mb-4">{error}</p>}
-  
+
         {/* ✅ Buttons - Full Width & Mobile Friendly */}
         <div className="justify-center mt-4 sm:mt-6 space-y-3 sm:space-y-4">
           <button
@@ -393,7 +396,7 @@ const OTPModal = ({
               ? "Complete Registration"
               : "Verify OTP"}
           </button>
-  
+
           <button
             onClick={closeModal}
             className="w-full text-[#33315B] py-2 rounded-lg"
@@ -401,7 +404,7 @@ const OTPModal = ({
             Close
           </button>
         </div>
-  
+
         <p className="text-sm text-center text-gray-500 mt-4">
           Didn’t receive the OTP?{" "}
           <a href="#" className="text-blue-500 hover:underline">
@@ -411,7 +414,6 @@ const OTPModal = ({
       </div>
     </div>
   );
-  
 };
 
 export default OTPModal;

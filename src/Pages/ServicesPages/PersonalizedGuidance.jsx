@@ -199,9 +199,9 @@ const PersonalizedGuidance = () => {
           {/* Image with Transition */}
           <motion.img
             variants={imageVariants}
-            src="/assets/Services/DigitalCall.jpg"
+            src="/assets/Services/corner image-01.png"
             alt="Image for left"
-            className="h-[120px] xs:h-[140px] sm:h-[200px] w-full object-cover my-3 sm:my-7 rounded-md"
+            className="h-[200px] w-full lg:w-auto my-7"
           />
 
           {/* Appointment Form */}
@@ -268,9 +268,9 @@ const PersonalizedGuidance = () => {
             variants={fadeInUp}
           >
             <motion.img
-              src="/assets/Services/Personalized.jpg"
+              src="/assets/Services/Personalized Guidance-01.png"
               alt="Loan Service"
-              className="w-full h-48 sm:h-96 object-cover"
+              className="w-full h-48 sm:h-96 object-contain"
               variants={imageVariants}
               initial="hidden"
               whileInView="visible"

@@ -894,11 +894,15 @@ const Header = () => {
     localStorage.getItem("refresh_token");
 
   const handleLogout = () => {
-    // Remove tokens from localStorage
+    // Remove tokens and other data from localStorage
     localStorage.removeItem("jwt_token");
     localStorage.removeItem("public_id");
     localStorage.removeItem("refresh_token");
     localStorage.removeItem("co_applicant_id");
+
+    // Remove email and mobile from localStorage
+    localStorage.removeItem("applicant_email");
+    localStorage.removeItem("applicant_mobile");
 
     // Redirect to home or login page
     navigate("/");
@@ -1086,10 +1090,16 @@ const Header = () => {
               localStorage.getItem("refresh_token") ? (
                 <button
                   onClick={() => {
+                    // Remove tokens and other data from localStorage
                     localStorage.removeItem("jwt_token");
                     localStorage.removeItem("public_id");
                     localStorage.removeItem("refresh_token");
                     localStorage.removeItem("co_applicant_id");
+
+                    // Remove email and mobile from localStorage
+                    localStorage.removeItem("applicant_email");
+                    localStorage.removeItem("applicant_mobile");
+
                     toggleDrawer();
                     navigate("/"); // Redirect to home page
                   }}

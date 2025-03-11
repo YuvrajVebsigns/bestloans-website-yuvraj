@@ -128,6 +128,7 @@ import ComparisonCharts from "./ComparisionCharts";
 import CreditReport from "./CreditReport";
 import BLBlogSection from "./BLBlogSection";
 import SEO from "../../Components/SEO";
+import { sendMetaEvent } from "../../../utils/metaEvent";
 
 const HomePage = () => {
   const [currentText, setCurrentText] = useState(0);
@@ -191,7 +192,7 @@ const HomePage = () => {
                 isSecondTextVisible ? "animate-slideUp" : ""
               }`}
             >
-              At 8.35% Interest
+              At 8.15% Interest
             </h1>
           </>
         );
@@ -253,7 +254,12 @@ const HomePage = () => {
 
           <div className="mt-6 flex flex-col sm:flex-row sm:gap-6 gap-4 items-center justify-center">
             <button
-              onClick={() => navigate("/apply-loan")}
+              onClick={() => {
+                // ✅ Send Meta CAPI event when the user clicks the button
+                sendMetaEvent("Apply Loan Clicked", localStorage.getItem("applicant_email"), localStorage.getItem("applicant_mobile"));
+                
+                navigate("/apply-loan");
+              }}
               className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
             >
               <span className="text-[12px] sm:text-[14px]">APPLY FOR LOAN</span>

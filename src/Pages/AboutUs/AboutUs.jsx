@@ -45,9 +45,9 @@ const AboutUs = () => {
         <div className="relative flex flex-col sm:flex-row justify-center items-center w-full max-w-2xl mx-auto">
           {/* Main Image */}
           <img
-            src="/assets/HomePage/Explaining.jpg"
+            src="/assets/about us/800x1200-01.png"
             alt="Professional"
-            className="h-auto sm:h-[650px] w-full sm:mr-24 max-w-full sm:max-w-lg object-cover"
+            className="h-auto sm:h-auto w-full sm:mr-24 max-w-full sm:max-w-lg object-contain"
           />
 
           {/* Secondary Image (Bottom Right) - Responsive Adjustments */}
@@ -177,9 +177,9 @@ const AboutUs = () => {
           {/* Left Section */}
           <div className="relative md:col-span-2">
             <motion.img
-              src="/assets/HomePage/AboutUs3.jpg"
+              src="/assets/about us/1200X800.png"
               alt="Team Discussion"
-              className="h-[250px] md:h-[380px] object-cover w-full"
+              className="h-[250px] md:h-[380px] object-contain w-full"
               initial={{ y: 50, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
