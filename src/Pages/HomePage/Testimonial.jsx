@@ -155,7 +155,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useRef } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
+// import Slider from "react-slick";
+const Slider = React.lazy(() => import("react-slick"));
+
 import "./Testimonial.css";
 import SEO from "../../Components/SEO";
 
