@@ -1,9 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import { toast } from "react-toastify";
 import { fetchAdminDashboard } from "../../api/api"; // Assuming this function exists
 import SEO from "../../Components/SEO";
+
+const getUrlParameter = (sParam) => {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(sParam) || "";
+};
 
 const CibilForm = () => {
   const [formData, setFormData] = useState({
@@ -11,9 +16,24 @@ const CibilForm = () => {
     mobile: "",
     pan: "",
     email: "",
-    consent: "N", // Default to "N"
+    consent: "N",
+    lead_source: window.location.href,
+    utm_source: "",
+    utm_medium: "",
+    utm_content: "",
+    utm_campaign: "",
   });
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      utm_source: getUrlParameter("utm_source"),
+      utm_medium: getUrlParameter("utm_medium"),
+      utm_content: getUrlParameter("utm_content"),
+      utm_campaign: getUrlParameter("utm_campaign"),
+    }));
+  }, []);
 
   const handleInputChange = (e) => {
     const { id, value } = e.target;
@@ -33,6 +53,39 @@ const CibilForm = () => {
 
   const handleConsentChange = (e) => {
     setFormData((prev) => ({ ...prev, consent: e.target.checked ? "Y" : "N" }));
+  };
+
+  const sendToGoogleSheet = async (formData) => {
+    console.log(formData);
+
+    const currentdate = new Date();
+    const formattedDate = `${currentdate.getDate()}/${
+      currentdate.getMonth() + 1
+    }/${currentdate.getFullYear()} ${currentdate.getHours()}:${currentdate.getMinutes()}:${currentdate.getSeconds()}`;
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("Date", formattedDate);
+    formDataToSend.append("Name", formData.name);
+    formDataToSend.append("Phone", formData.mobile);
+    formDataToSend.append("Email", formData.email);
+    formDataToSend.append("PAN", formData.pan);
+    formDataToSend.append("Lead-Source", formData.lead_source);
+    formDataToSend.append("UTM-Source", formData.utm_source);
+    formDataToSend.append("UTM-Medium", formData.utm_medium);
+    formDataToSend.append("UTM-Content", formData.utm_content);
+    formDataToSend.append("UTM-Campaign", formData.utm_campaign);
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbyTF7TSoG7_SzWp8bb0Nu0S3qGT_p5BtUXdW9KOpSNG3gEGAk4CaIHIjvRXTVRXmYvMyg/exec",
+        {
+          method: "POST",
+          body: formDataToSend,
+        }
+      );
+    } catch (error) {
+      console.error("Error sending data to Google Sheet:", error);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -66,7 +119,8 @@ const CibilForm = () => {
     setLoading(true);
 
     try {
-      const response = await fetchAdminDashboard(
+      await sendToGoogleSheet(formData);
+      await fetchAdminDashboard(
         "/admin/dashboard/credit-score",
         "post",
         formData
@@ -74,6 +128,7 @@ const CibilForm = () => {
       toast.success(
         "CIBIL Score request submitted successfully! Please check your email for the credit report."
       );
+
     } catch (error) {
       toast.error("Error submitting request. Please try again.");
     } finally {
