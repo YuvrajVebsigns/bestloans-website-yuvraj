@@ -211,6 +211,77 @@ const Login = () => {
     }
   };
 
+  // const handlePasswordLogin = async (e) => {
+  //   e.preventDefault();
+  //   setLoading(true);
+
+  //   const requestData = {
+  //     type: "PASSWORD",
+  //     applicant_email: formData.applicant_email,
+  //     password: formData.password,
+  //   };
+
+  //   try {
+  //     const response = await authenticateApplicant(
+  //       requestData,
+  //       "/applicant/auth/sign_in",
+  //       "post"
+  //     );
+
+  //     console.log("Login Response:", response); // Debugging
+
+  //     if (response.data.success) {
+  //       toast.success("Login successful!");
+
+  //       const publicId = response.data.payload.applicant.user.public_id;
+  //       const jwtToken = response.data.payload.applicant.jwt_token;
+  //       const refreshToken = response.data.payload.applicant.refreshToken;
+
+  //       // Store authentication tokens
+  //       if (!localStorage.getItem("public_id")) {
+  //         localStorage.setItem("public_id", publicId);
+  //       }
+  //       if (!localStorage.getItem("jwt_token")) {
+  //         localStorage.setItem("jwt_token", jwtToken);
+  //       }
+  //       if (!localStorage.getItem("refresh_token")) {
+  //         localStorage.setItem("refresh_token", refreshToken);
+  //       }
+
+  //       // Schedule session expiration warning and logout
+  //       const sessionTimeout = 1800000; // 30 minutes in milliseconds
+  //       const warningTimeout = sessionTimeout - 60000; // 1 min before expiry
+
+  //       setTimeout(() => {
+  //         toast.warn(
+  //           "Your session is about to expire in 1 minute. Please save your work and re-login."
+  //         );
+  //       }, warningTimeout);
+
+  //       setTimeout(() => {
+  //         toast.error("Session expired! Please log in again.", {
+  //           autoClose: false, // Disable auto-close
+  //           closeButton: true, // Add a close button
+  //         });
+  //         localStorage.removeItem("jwt_token");
+  //         localStorage.removeItem("refresh_token");
+  //         window.location.reload(); // Refresh to force re-login
+  //       }, sessionTimeout);
+  //       navigate("/"); // Redirect to home page
+
+  //       // ✅ Send Meta CAPI event after successful login
+  //       sendMetaEvent("Password Login", formData.applicant_email, null);
+  //       localStorage.setItem("applicant_email", formData.applicant_email);
+  //     } else {
+  //       toast.error(response.data.message || "Invalid credentials.");
+  //     }
+  //   } catch (error) {
+  //     console.error("Login Error:", error);
+  //     toast.error("Error connecting to server. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const handlePasswordLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -233,45 +304,19 @@ const Login = () => {
       if (response.data.success) {
         toast.success("Login successful!");
 
-        const publicId = response.data.payload.applicant.user.public_id;
-        const jwtToken = response.data.payload.applicant.jwt_token;
-        const refreshToken = response.data.payload.applicant.refreshToken;
+        const { user, jwt_token, refreshToken } =
+          response.data.payload.applicant;
 
-        // Store authentication tokens
-        if (!localStorage.getItem("public_id")) {
-          localStorage.setItem("public_id", publicId);
-        }
-        if (!localStorage.getItem("jwt_token")) {
-          localStorage.setItem("jwt_token", jwtToken);
-        }
-        if (!localStorage.getItem("refresh_token")) {
-          localStorage.setItem("refresh_token", refreshToken);
-        }
+        // Store authentication tokens securely
+        localStorage.setItem("public_id", user.public_id);
+        localStorage.setItem("jwt_token", jwt_token);
+        localStorage.setItem("refresh_token", refreshToken);
+        localStorage.setItem("applicant_email", formData.applicant_email);
 
-        // Schedule session expiration warning and logout
-        const sessionTimeout = 1800000; // 30 minutes in milliseconds
-        const warningTimeout = sessionTimeout - 60000; // 1 min before expiry
-
-        setTimeout(() => {
-          toast.warn(
-            "Your session is about to expire in 1 minute. Please save your work and re-login."
-          );
-        }, warningTimeout);
-
-        setTimeout(() => {
-          toast.error("Session expired! Please log in again.", {
-            autoClose: false, // Disable auto-close
-            closeButton: true, // Add a close button
-          });
-          localStorage.removeItem("jwt_token");
-          localStorage.removeItem("refresh_token");
-          window.location.reload(); // Refresh to force re-login
-        }, sessionTimeout);
         navigate("/"); // Redirect to home page
 
         // ✅ Send Meta CAPI event after successful login
         sendMetaEvent("Password Login", formData.applicant_email, null);
-        localStorage.setItem("applicant_email", formData.applicant_email);
       } else {
         toast.error(response.data.message || "Invalid credentials.");
       }

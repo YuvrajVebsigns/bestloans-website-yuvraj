@@ -13,6 +13,52 @@ const DocumentsSection = ({ applicantType, onFormChange }) => {
   ]);
 
   // 🔹 Handles file uploads for each document
+  // const handleFileChange = (event, index, isCoApplicant = false) => {
+  //   const selectedFiles = Array.from(event.target.files);
+  //   console.log("Selected Files:", selectedFiles);
+
+  //   const newDocuments = isCoApplicant
+  //     ? [...documentsCoApplicant]
+  //     : [...documents];
+
+  //   // Function to get image dimensions
+  //   const getImageDimensions = (file) => {
+  //     return new Promise((resolve) => {
+  //       const img = new Image();
+  //       img.onload = () => {
+  //         resolve({ width: img.width, height: img.height });
+  //       };
+  //       img.src = URL.createObjectURL(file);
+  //     });
+  //   };
+
+  //   // Process files and update state
+  //   Promise.all(
+  //     selectedFiles.map(async (file, fileIndex) => {
+  //       const { width, height } = await getImageDimensions(file);
+
+  //       return {
+  //         file_name: String(file.name),
+  //         file_page: fileIndex + 1, // Convert file page into a number
+  //         file_type: String(file.type),
+  //         file_size: String(file.size),
+  //         file_width: String(width),
+  //         file_height: String(height),
+  //         file_url: String(URL.createObjectURL(file)), // Convert to string explicitly
+  //       };
+  //     })
+  //   ).then((filesData) => {
+  //     newDocuments[index].files = filesData;
+
+  //     console.log("Updated Documents:", JSON.stringify(newDocuments, null, 2)); // Log as a string for verification
+
+  //     if (isCoApplicant) {
+  //       setDocumentsCoApplicant(newDocuments);
+  //     } else {
+  //       setDocuments(newDocuments);
+  //     }
+  //   });
+  // };
   const handleFileChange = (event, index, isCoApplicant = false) => {
     const selectedFiles = Array.from(event.target.files);
     console.log("Selected Files:", selectedFiles);
@@ -32,10 +78,21 @@ const DocumentsSection = ({ applicantType, onFormChange }) => {
       });
     };
 
+    // Function to convert file to Base64
+    const convertToBase64 = (file) => {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = (error) => reject(error);
+      });
+    };
+
     // Process files and update state
     Promise.all(
       selectedFiles.map(async (file, fileIndex) => {
         const { width, height } = await getImageDimensions(file);
+        const base64Data = await convertToBase64(file);
 
         return {
           file_name: String(file.name),
@@ -44,13 +101,13 @@ const DocumentsSection = ({ applicantType, onFormChange }) => {
           file_size: String(file.size),
           file_width: String(width),
           file_height: String(height),
-          file_url: String(URL.createObjectURL(file)), // Convert to string explicitly
+          file_data: base64Data, // 🔥 Store Base64 data instead of file_url
         };
       })
     ).then((filesData) => {
       newDocuments[index].files = filesData;
 
-      console.log("Updated Documents:", JSON.stringify(newDocuments, null, 2)); // Log as a string for verification
+      console.log("Updated Documents:", JSON.stringify(newDocuments, null, 2));
 
       if (isCoApplicant) {
         setDocumentsCoApplicant(newDocuments);

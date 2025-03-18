@@ -116,7 +116,7 @@ const steps = [
     title: "Application Submission",
     description:
       "Start your home loan journey by submitting your application with the required documents for initial assessment.",
-    image: "/assets/HomePage/Application.png",
+    image: "/assets/HOME PAGE/step 1-01.jpg",
     step: "Step 01",
   },
   {
@@ -124,7 +124,7 @@ const steps = [
     title: "Review & Verification",
     description:
       "Our team carefully reviews your application, verifies your documents, and assesses your creditworthiness.",
-    image: "/assets/HomePage/Verify.jpg",
+    image: "/assets/HOME PAGE/step 2-01.jpg",
     step: "Step 02",
   },
   {
@@ -132,7 +132,7 @@ const steps = [
     title: "Loan Approval",
     description:
       "Once verified, we process your loan application and provide approval based on eligibility and financial assessment.",
-    image: "/assets/HomePage/Approval.jpg",
+    image: "/assets/HOME PAGE/step 3-01.jpg",
     step: "Step 03",
   },
   {
@@ -140,7 +140,7 @@ const steps = [
     title: "Loan Disbursement",
     description:
       "After approval, the loan amount is disbursed to your account, helping you secure your dream home hassle-free.",
-    image: "/assets/HomePage/Disburst.jpg",
+    image: "/assets/HOME PAGE/step4-01.jpg",
     step: "Step 04",
   },
 ];
@@ -210,6 +210,7 @@ const OurWorkingProcess = () => {
                   <img
                     src={step.image}
                     alt={step.title}
+                    loading="lazy" // Lazy loading enabled
                     className="w-full h-full rounded-full object-cover z-20 absolute top-[30px] left-1/2 transform -translate-x-1/2"
                   />
                 </div>

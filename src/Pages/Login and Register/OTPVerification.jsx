@@ -156,6 +156,98 @@ const OTPModal = ({
     }
   };
 
+  // const handleVerifyOTP = async () => {
+  //   setLoading(true);
+  //   setError("");
+
+  //   if (!applicantIsdCode) {
+  //     toast.error("ISD code is missing.");
+  //     setLoading(false);
+  //     return;
+  //   }
+
+  //   if (authType === "FORGOT_PASSWORD" && newPassword.trim() === "") {
+  //     toast.error("Please enter a new password.");
+  //     setLoading(false);
+  //     return;
+  //   }
+
+  //   const requestData = {
+  //     type: authType,
+  //     otp: otp.join(""),
+  //     applicant_mobile: applicantMobile,
+  //     applicant_isd_code: applicantIsdCode,
+  //     ...(authType === "FORGOT_PASSWORD" && { password: newPassword }),
+  //   };
+
+  //   try {
+  //     const response = await authenticateApplicant(
+  //       requestData,
+  //       "/applicant/auth/verify_otp",
+  //       "post"
+  //     );
+
+  //     if (response.data.success) {
+  //       toast.success("OTP verified successfully!");
+
+  //       // ✅ Send Meta CAPI event after successful OTP verification
+  //       sendMetaEvent("OTP Verified", null, applicantMobile);
+
+  //       if (authType === "SIGN_UP" && onVerificationSuccess) {
+  //         onVerificationSuccess(); // Trigger parent callback to switch to login
+  //       } else {
+  //         closeModal(); // Close modal for other auth types
+  //       }
+
+  //       // Store only when authType is "SIGN_IN"
+  //       if (authType === "SIGN_IN") {
+  //         const publicId = response.data.payload.applicant.user.public_id;
+  //         const jwtToken = response.data.payload.applicant.jwt_token;
+  //         const refreshToken = response.data.payload.applicant.refreshToken;
+
+  //         if (!localStorage.getItem("public_id")) {
+  //           localStorage.setItem("public_id", publicId);
+  //         }
+  //         if (!localStorage.getItem("jwt_token")) {
+  //           localStorage.setItem("jwt_token", jwtToken);
+  //         }
+  //         if (!localStorage.getItem("refresh_token")) {
+  //           localStorage.setItem("refresh_token", refreshToken);
+  //         }
+
+  //         // Schedule session expiration warning and logout
+  //         const sessionTimeout = 1800000; // 30 minutes in milliseconds
+  //         const warningTimeout = sessionTimeout - 60000; // 1 min before expiry
+
+  //         setTimeout(() => {
+  //           toast.warn(
+  //             "Your session is about to expire in 1 minute. Please save your work and re-login."
+  //           );
+  //         }, warningTimeout);
+
+  //         setTimeout(() => {
+  //           toast.error("Session expired! Please log in again.", {
+  //             autoClose: false, // Disable auto-close
+  //             closeButton: true, // Add a close button
+  //           });
+  //           localStorage.removeItem("jwt_token");
+  //           localStorage.removeItem("refresh_token");
+  //           window.location.reload(); // Refresh to force re-login
+  //         }, sessionTimeout);
+  //         navigate("/"); // Redirect to home page
+  //       }
+
+  //       closeModal();
+  //     } else {
+  //       toast.error(response.data.message || "OTP verification failed.");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     toast.error("Error connecting to server. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const handleVerifyOTP = async () => {
     setLoading(true);
     setError("");
@@ -199,41 +291,15 @@ const OTPModal = ({
           closeModal(); // Close modal for other auth types
         }
 
-        // Store only when authType is "SIGN_IN"
+        // Store tokens only when authType is "SIGN_IN"
         if (authType === "SIGN_IN") {
-          const publicId = response.data.payload.applicant.user.public_id;
-          const jwtToken = response.data.payload.applicant.jwt_token;
-          const refreshToken = response.data.payload.applicant.refreshToken;
+          const { user, jwt_token, refreshToken } =
+            response.data.payload.applicant;
 
-          if (!localStorage.getItem("public_id")) {
-            localStorage.setItem("public_id", publicId);
-          }
-          if (!localStorage.getItem("jwt_token")) {
-            localStorage.setItem("jwt_token", jwtToken);
-          }
-          if (!localStorage.getItem("refresh_token")) {
-            localStorage.setItem("refresh_token", refreshToken);
-          }
+          localStorage.setItem("public_id", user.public_id);
+          localStorage.setItem("jwt_token", jwt_token);
+          localStorage.setItem("refresh_token", refreshToken);
 
-          // Schedule session expiration warning and logout
-          const sessionTimeout = 1800000; // 30 minutes in milliseconds
-          const warningTimeout = sessionTimeout - 60000; // 1 min before expiry
-
-          setTimeout(() => {
-            toast.warn(
-              "Your session is about to expire in 1 minute. Please save your work and re-login."
-            );
-          }, warningTimeout);
-
-          setTimeout(() => {
-            toast.error("Session expired! Please log in again.", {
-              autoClose: false, // Disable auto-close
-              closeButton: true, // Add a close button
-            });
-            localStorage.removeItem("jwt_token");
-            localStorage.removeItem("refresh_token");
-            window.location.reload(); // Refresh to force re-login
-          }, sessionTimeout);
           navigate("/"); // Redirect to home page
         }
 
