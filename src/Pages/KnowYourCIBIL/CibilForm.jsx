@@ -88,54 +88,112 @@ const CibilForm = () => {
     }
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   if (
+  //     !formData.name ||
+  //     !formData.mobile ||
+  //     !formData.pan ||
+  //     !formData.email
+  //   ) {
+  //     toast.error("All fields are required!");
+  //     return;
+  //   }
+
+  //   if (formData.mobile.length !== 10) {
+  //     toast.error("Mobile number must be 10 digits!");
+  //     return;
+  //   }
+
+  //   if (formData.pan.length !== 10) {
+  //     toast.error("PAN must be exactly 10 characters!");
+  //     return;
+  //   }
+
+  //   if (formData.consent !== "Y") {
+  //     toast.error("You must accept the Terms and Conditions!");
+  //     return;
+  //   }
+
+  //   setLoading(true);
+
+  //   try {
+  //     await sendToGoogleSheet(formData);
+  //     await fetchAdminDashboard(
+  //       "/admin/dashboard/credit-score",
+  //       "post",
+  //       formData
+  //     );
+  //     toast.success(
+  //       "CIBIL Score request submitted successfully! Please check your email for the credit report."
+  //     );
+  //   } catch (error) {
+  //     toast.error("Error submitting request. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (
-      !formData.name ||
-      !formData.mobile ||
-      !formData.pan ||
-      !formData.email
-    ) {
+  
+    if (!formData.name || !formData.mobile || !formData.pan || !formData.email) {
       toast.error("All fields are required!");
       return;
     }
-
+  
     if (formData.mobile.length !== 10) {
       toast.error("Mobile number must be 10 digits!");
       return;
     }
-
+  
     if (formData.pan.length !== 10) {
       toast.error("PAN must be exactly 10 characters!");
       return;
     }
-
+  
     if (formData.consent !== "Y") {
       toast.error("You must accept the Terms and Conditions!");
       return;
     }
-
+  
     setLoading(true);
-
+  
     try {
       await sendToGoogleSheet(formData);
-      await fetchAdminDashboard(
+      const response = await fetchAdminDashboard(
         "/admin/dashboard/credit-score",
         "post",
         formData
       );
-      toast.success(
-        "CIBIL Score request submitted successfully! Please check your email for the credit report."
-      );
-
+  
+      if (response.success) {
+        toast.success(
+          "CIBIL Score request submitted successfully! Please check your email for the credit report."
+        );
+      } else {
+        // ✅ Extract and Show Error Message
+        const errorMessage =
+          response?.error?.message || "Error submitting request. Please try again.";
+        toast.error(errorMessage);
+      }
     } catch (error) {
-      toast.error("Error submitting request. Please try again.");
+      console.error("Error:", error);
+  
+      // ✅ Handle Backend API Errors Properly
+      const errorMessage =
+        error?.response?.data?.error?.message || // Extract "Consumer Not Found In Bureau"
+        error?.response?.data?.message || // Generic API error message
+        error?.message || // Default axios error
+        "Something went wrong!";
+  
+      toast.error(errorMessage); // Show error in toast
     } finally {
       setLoading(false);
     }
   };
-
+  
+  
   return (
     <div className="font-helvetica text-[18px]">
       {/* ✅ Add SEO Component */}
@@ -155,6 +213,12 @@ const CibilForm = () => {
           Score Form
         </h1>
 
+        <div className="font-semibold">
+          <span className="text-red-600">Note:</span> Please enter the mobile number which is linked to your PAN Card.
+           <br /> Also please check all the details again before submitting
+          the form.
+        </div>
+
         <form onSubmit={handleSubmit}>
           <div className="bg-gray-100 w-full max-w-[1100px] p-6 mt-10 mb-8">
             <h2 className="text-4xl font-semibold text-gray-800 mb-4">
@@ -166,7 +230,7 @@ const CibilForm = () => {
               {/* Full Name */}
               <div className="col-span-1">
                 <label htmlFor="name" className="block font-medium mb-2">
-                  Full Name*
+                  Full Name <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="name"
@@ -177,12 +241,15 @@ const CibilForm = () => {
                   onChange={handleInputChange}
                   required
                 />
+                <p className="text-xs">
+                  Please enter your name <b>as per PAN Card</b> 
+                </p>
               </div>
 
               {/* Mobile Number */}
               <div className="col-span-1">
                 <label htmlFor="mobile" className="block font-medium mb-2">
-                  Mobile Number (10-digits)*
+                  Mobile Number (10-digits)<span className="text-red-600">*</span>
                 </label>
                 <input
                   id="mobile"
@@ -193,12 +260,15 @@ const CibilForm = () => {
                   onChange={handleInputChange}
                   required
                 />
+                <p className="text-xs">
+                  Please enter the <b>correct</b>  mobile number <b> linked to your PAN Card (eg. 9876543210)</b> 
+                </p>
               </div>
 
               {/* PAN Card */}
               <div className="col-span-1">
                 <label htmlFor="pan" className="block font-medium mb-2">
-                  PAN Card Number*
+                  PAN Card Number<span className="text-red-600">*</span>
                 </label>
                 <input
                   id="pan"
@@ -210,12 +280,15 @@ const CibilForm = () => {
                   maxLength={10}
                   required
                 />
+                <p className="text-xs">
+                  Please enter your <b>PAN Number</b> Correctly.
+                </p>
               </div>
 
               {/* Email ID */}
               <div className="col-span-1">
                 <label htmlFor="email" className="block font-medium mb-2">
-                  Email ID*
+                  Email ID<span className="text-red-600">*</span>
                 </label>
                 <input
                   id="email"
@@ -226,6 +299,9 @@ const CibilForm = () => {
                   onChange={handleInputChange}
                   required
                 />
+                <p className="text-xs">
+                  Please enter your Email ID Correctly or else you will <b>not receive</b>  Credit Report.
+                </p>
               </div>
             </div>
           </div>
