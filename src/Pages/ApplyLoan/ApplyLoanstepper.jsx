@@ -86,7 +86,6 @@ export default function LoanApplicationStepper() {
   const navigate = useNavigate();
 
   const isLastStep = currentStep === totalSteps - 1;
-  
 
   // Update localStorage whenever currentStep changes
   useEffect(() => {
@@ -422,7 +421,6 @@ export default function LoanApplicationStepper() {
     },
     // Step 7 Preview form
     async () => {
-      
       console.log("Submitting Documents Section:", formData);
 
       try {
@@ -622,6 +620,21 @@ export default function LoanApplicationStepper() {
     },
   ];
 
+  // const nextStep = async () => {
+  //   if (currentStep < steps.length - 1) {
+  //     const success = await stepFunctions[currentStep]?.();
+  //     if (success) {
+  //       const next = currentStep + 1;
+  //       setCurrentStep(next);
+  //       localStorage.setItem("currentStep", next); // Store the new step
+
+  //       setFormData((prevData) => ({
+  //         applicantType: prevData.applicantType,
+  //         public_id: prevData.public_id,
+  //       }));
+  //     }
+  //   }
+  // };
   const nextStep = async () => {
     if (currentStep < steps.length - 1) {
       const success = await stepFunctions[currentStep]?.();
@@ -634,6 +647,21 @@ export default function LoanApplicationStepper() {
           applicantType: prevData.applicantType,
           public_id: prevData.public_id,
         }));
+
+        // Define query parameters for each step
+        const stepQueryParams = [
+          "personal-details-success",
+          "address-details-success",
+          "employment-details-success",
+          "bank-details-success",
+          "property-details-success",
+          "documents-success",
+        ];
+
+        // Update URL only if it's a valid step
+        if (currentStep < stepQueryParams.length) {
+          navigate(`?${stepQueryParams[currentStep]}=true`, { replace: true });
+        }
       }
     }
   };
@@ -651,7 +679,16 @@ export default function LoanApplicationStepper() {
     if (result) {
       console.log("Loan application successfully submitted.");
       localStorage.removeItem("currentStep"); // Clear step progress
-      navigate("/"); // Redirect to home page
+
+      // First, update the URL with the success query parameter
+      navigate("/apply-loan?submit-application-success=true", {
+        replace: true,
+      });
+
+      // Then, redirect to the homepage after a short delay (e.g., 2 seconds)
+      setTimeout(() => {
+        navigate("/", { replace: true });
+      }, 2000);
     }
   };
 

@@ -113,8 +113,8 @@ API.interceptors.response.use(
 
         // Request new token using refresh token
         const refreshResponse = await axios.post(
-          "http://localhost:8080/applicant/auth/refresh_session",
-          // "https://admin.bestloans.co.in/applicant/auth/refresh_session",
+          // "http://localhost:8080/applicant/auth/refresh_session",
+          "https://admin.bestloans.co.in/applicant/auth/refresh_session",
           { token: refreshToken }
         );
 
