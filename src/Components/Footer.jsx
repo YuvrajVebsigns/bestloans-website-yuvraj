@@ -141,17 +141,16 @@ const Footer = () => {
 
           {/* Address Section */}
           <p className="relative group text-[18px] mb-2 text-[#c5c5c5] cursor-pointer transition-colors duration-300 hover:text-[#00CEE5] flex items-start">
-  <span className="text-[#00CEE5] mt-1">
-    <MapPin />
-  </span>
-  <span className="ml-2">
-    Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan Link
-    Road Opposite Fortune Square, Baner, Pune, Maharashtra 411021.
-  </span>
-  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
-</p>
-
-
+            <span className="text-[#00CEE5] mt-1">
+              <MapPin />
+            </span>
+            <span className="ml-2">
+              Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan
+              Link Road Opposite Fortune Square, Baner, Pune, Maharashtra
+              411021.
+            </span>
+            <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
+          </p>
 
           {/* Email Section */}
           <div className="flex items-center space-x-4 mb-2 text-[#c5c5c5] text-base">
@@ -223,7 +222,13 @@ const Footer = () => {
 
           {/* Copyright Section */}
           <div className="text-sm sm:text-base text-gray-400 mt-4 md:mt-0 text-center md:text-left whitespace-nowrap">
-            © Copyright 2025 By Best Loans.
+            © Copyright 2025 By Best Loans &nbsp;|
+            <a
+              href="/privacy-policy"
+              className="text-gray-400 hover:text-[#00CEE5] transition-colors duration-300"
+            >
+              &nbsp; Privacy Policy
+            </a>
           </div>
         </div>
       </div>
