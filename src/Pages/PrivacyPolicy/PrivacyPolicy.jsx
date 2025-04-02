@@ -13,7 +13,7 @@ const PrivacyPolicy = () => {
         canonical="https://bestloans.co.in/"
       />
       <Header style={{ backgroundColor: "#ffffff", color: "black" }} />
-      <div className="max-w-5xl mx-auto p-8 bg-white shadow-2xl rounded-3xl border border-gray-300 backdrop-blur-lg">
+      <div className="max-w-5xl mx-auto mt-36 mb-7 p-8 bg-white shadow-2xl rounded-3xl border border-gray-300 backdrop-blur-lg">
         <h1 className="text-4xl font-extrabold text-gray-900 mb-4 text-center">
           Privacy Policy for BestLoans.co.in
         </h1>
