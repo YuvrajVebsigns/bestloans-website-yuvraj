@@ -135,7 +135,7 @@ const BanksSlider = () => {
         <Slider ref={sliderRef} {...settings}>
           {bankLogos.map((logo, index) => (
             <div key={index} className="flex justify-center items-center">
-              <div className="w-28 h-28 md:w-48 md:h-36 flex items-center justify-center">
+              <div className="w-28 h-28 md:w-48 md:h-36 flex items-center justify-center mx-auto">
                 <img
                   src={logo}
                   alt={`Bank ${index + 1}`}
