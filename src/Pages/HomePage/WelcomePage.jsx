@@ -187,7 +187,7 @@ const WelcomePage = React.memo(() => {
             <motion.img
               src="/assets/HOME PAGE/825X800-01.png"
               alt="Professional"
-              className="h-[597px] w-[570px] object-contain mx-auto md:mx-0"
+              className="w-[570px] max-w-full max-h-[80vh] object-contain mx-auto md:mx-0"
               variants={fadeUp}
               loading="lazy"
             />
