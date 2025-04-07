@@ -76,8 +76,8 @@ import axios from "axios";
 
 // Adjust baseURL according to your backend
 const API = axios.create({
-  // baseURL: "https://admin.bestloans.co.in", // Update this with your actual backend URL
-  baseURL: "http://localhost:8080", // Update this with your actual backend URL
+  baseURL: "https://admin.bestloans.co.in", // Update this with your actual backend URL
+  // baseURL: "http://localhost:8080", // Update this with your actual backend URL
 });
 
 /**

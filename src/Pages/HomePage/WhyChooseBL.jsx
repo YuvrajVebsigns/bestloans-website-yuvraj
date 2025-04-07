@@ -108,8 +108,12 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import SEO from "../../Components/SEO";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const WhyChooseBL = () => {
+  const navigate = useNavigate();
+
   const Wrapper = window.innerWidth >= 768 ? motion.div : "div"; // Use motion.div for desktop, div for mobile
 
   // Animation variants
@@ -129,6 +133,18 @@ const WhyChooseBL = () => {
       x: 0,
       transition: { type: "spring", stiffness: 100, damping: 20, delay: 0.3 },
     },
+  };
+
+  const handleRequestLoan = () => {
+    const email = localStorage.getItem("applicant_email");
+    const jwtToken = localStorage.getItem("jwt_token");
+    const publicId = localStorage.getItem("public_id");
+
+    if (email && jwtToken && publicId) {
+      navigate("/apply-loan");
+    } else {
+      toast.warn("Please login or register first before requesting a loan.");
+    }
   };
 
   return (
@@ -223,15 +239,16 @@ const WhyChooseBL = () => {
           </div>
 
           {/* Button */}
-          <Link to="/apply-loan">
-            <button className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16 gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-              <span className="text-xs md:text-[14px] uppercase">
-                Request For Loan
-              </span>
-              <span className="font-extralight opacity-50">|</span>
-              <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
-            </button>
-          </Link>
+          <button
+            onClick={handleRequestLoan}
+            className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-white mt-8 md:mt-16 gap-[4px] px-4 md:px-6 py-2 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+          >
+            <span className="text-xs md:text-[14px] uppercase">
+              Request For Loan
+            </span>
+            <span className="font-extralight opacity-50">|</span>
+            <ChevronsRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
+          </button>
         </div>
 
         {/* Image Section */}

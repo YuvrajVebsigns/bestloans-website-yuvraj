@@ -180,6 +180,7 @@ import BanksSlider from "../../Components/BanksSlider";
 import CreditReport from "./CreditReport";
 import SEO from "../../Components/SEO";
 import { sendMetaEvent } from "../../../utils/metaEvent";
+import { toast } from "react-toastify";
 
 // ✅ Lazy-load heavy components
 const HomeCards = lazy(() => import("./HomeCards"));
@@ -223,6 +224,23 @@ const HomePage = () => {
 
     return () => clearInterval(textChangeInterval);
   }, []);
+
+  const handleApplyLoan = () => {
+    const email = localStorage.getItem("applicant_email");
+    const jwtToken = localStorage.getItem("jwt_token");
+    const publicId = localStorage.getItem("public_id");
+
+    if (email && jwtToken && publicId) {
+      sendMetaEvent(
+        "Apply Loan Clicked",
+        email,
+        localStorage.getItem("applicant_mobile")
+      );
+      navigate("/apply-loan");
+    } else {
+      toast.warn("Please login or register first before accessing the Apply Loan page.");
+    }
+  };
 
   // ✅ Optimize getText with useCallback
   const getText = useCallback(
@@ -296,14 +314,7 @@ const HomePage = () => {
 
           <div className="mt-6 flex flex-col sm:flex-row sm:gap-6 gap-4 items-center justify-center">
             <button
-              onClick={() => {
-                sendMetaEvent(
-                  "Apply Loan Clicked",
-                  localStorage.getItem("applicant_email"),
-                  localStorage.getItem("applicant_mobile")
-                );
-                navigate("/apply-loan");
-              }}
+              onClick={handleApplyLoan}
               className="bg-white gap-[4px] text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2"
             >
               <span className="text-[12px] sm:text-[14px]">APPLY FOR LOAN</span>

@@ -92,6 +92,8 @@ import React from "react";
 import { useNavigate } from "react-router-dom"; // Import the hook
 import { motion } from "framer-motion"; // Import motion
 import SEO from "./SEO";
+import { toast } from "react-toastify";
+
 
 const ApplyLoanBanner = () => {
   const navigate = useNavigate(); // Get the navigate function
@@ -104,6 +106,18 @@ const ApplyLoanBanner = () => {
       y: 0,
       transition: { type: "spring", stiffness: 100, damping: 20, delay: 0.3 },
     },
+  };
+
+  const handleApplyLoan = () => {
+    const email = localStorage.getItem("applicant_email");
+    const jwtToken = localStorage.getItem("jwt_token");
+    const publicId = localStorage.getItem("public_id");
+
+    if (email && jwtToken && publicId) {
+      navigate("/apply-loan");
+    } else {
+      toast.warn("Please login first before applying for a loan.");
+    }
   };
 
   return (
@@ -154,7 +168,7 @@ const ApplyLoanBanner = () => {
           </div>
 
           {/* Apply Button (Positioning Adjustments) */}
-          <div className="relative sm:absolute top-auto sm:top-1/2 sm:right-8 transform sm:-translate-y-1/2 z-30 flex sm:block mt-6 mb-6 sm:mt-0">
+          {/* <div className="relative sm:absolute top-auto sm:top-1/2 sm:right-8 transform sm:-translate-y-1/2 z-30 flex sm:block mt-6 mb-6 sm:mt-0">
             <button
               onClick={() => navigate("/apply-loan")}
               className="bg-white text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2 rounded-md shadow-md"
@@ -163,7 +177,17 @@ const ApplyLoanBanner = () => {
               <span className="font-extralight opacity-50">|</span>
               <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
-          </div>
+          </div> */}
+          <div className="relative sm:absolute top-auto sm:top-1/2 sm:right-8 transform sm:-translate-y-1/2 z-30 flex sm:block mt-6 mb-6 sm:mt-0">
+      <button
+        onClick={handleApplyLoan}
+        className="bg-white text-[#33315B] px-4 sm:px-6 py-2 font-semibold hover:bg-[#33315B] hover:text-white h-[45px] sm:h-[55px] w-[180px] sm:w-[225px] flex items-center justify-center space-x-2 rounded-md shadow-md"
+      >
+        <span className="text-[12px] sm:text-[14px]">APPLY FOR LOAN</span>
+        <span className="font-extralight opacity-50">|</span>
+        <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
+      </button>
+    </div>
         </div>
       </div>
     </div>

@@ -7,9 +7,22 @@ import HomeBanner from "../HomePage/HomeBanner";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import SEO from "../../Components/SEO";
+import { toast } from "react-toastify";
 
 const AboutUs = () => {
   const navigate = useNavigate();
+
+  const handleRequestLoan = () => {
+    const email = localStorage.getItem("applicant_email");
+    const jwtToken = localStorage.getItem("jwt_token");
+    const publicId = localStorage.getItem("public_id");
+
+    if (email && jwtToken && publicId) {
+      navigate("/apply-loan");
+    } else {
+      toast.warn("Please login first before applying for a loan.");
+    }
+  };
 
   return (
     <div className="text-[18px]">
@@ -49,24 +62,6 @@ const AboutUs = () => {
             alt="Professional"
             className="h-auto sm:h-auto w-full sm:mr-24 max-w-full sm:max-w-lg object-contain"
           />
-
-          {/* Secondary Image (Bottom Right) - Responsive Adjustments */}
-          <div className="absolute bottom-5 sm:bottom-14 right-2 sm:right-10 hidden xs:block">
-            <img
-              src="/assets/HomePage/AboutUs2.jpg"
-              alt="Calculator and Piggy Bank"
-              className="border-4 sm:border-8 border-white h-[100px] sm:h-[200px] w-auto animate-slide"
-            />
-          </div>
-
-          {/* Floating Image (Above Right) - Responsive Adjustments */}
-          <div className="absolute bottom-28 sm:bottom-64 right-5 sm:right-20 hidden xs:block">
-            <img
-              src="/assets/AboutUs/AboutStand.png"
-              alt="Standing Figure"
-              className="h-[80px] sm:h-[150px] w-auto animate-up-down"
-            />
-          </div>
         </div>
 
         {/* Right Section */}
@@ -157,7 +152,7 @@ const AboutUs = () => {
 
           {/* CTA Button */}
           <button
-            onClick={() => navigate("/apply-loan")}
+            onClick={handleRequestLoan}
             className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] mt-6 sm:mt-8 md:mt-16 border-transparent gap-[4px] text-[#2A2A5C] px-3 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 font-semibold hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] flex items-center justify-center space-x-2 group transition-all duration-300 shadow-lg hover:shadow-xl"
           >
             <span className="text-xs sm:text-[14px] uppercase">
