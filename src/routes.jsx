@@ -121,6 +121,7 @@ const BlogSection = lazy(() => import("./Pages/Blogs/BlogSection"));
 const SingleBlogPage = lazy(() => import("./Pages/Blogs/SingleBlogPage"));
 const CibilForm = lazy(() => import("./Pages/KnowYourCIBIL/CibilForm"));
 const PrivacyPolicy = lazy(() => import("./Pages/PrivacyPolicy/PrivacyPolicy"));
+const LandingPage = lazy(() => import("./Pages/LandingPage/LandingPage"));
 
 // Services grouped together
 const Services = {
@@ -182,6 +183,7 @@ const AppRoutes = () => {
           <Route path="/blogs-single/:id" element={<SingleBlogPage />} />
           <Route path="/know-your-cibil" element={<CibilForm />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/landing-page" element={<LandingPage />} />
 
           {/* Services Routes Optimized */}
           <Route path="/digital-process" element={<Services.DigitalService />} />
