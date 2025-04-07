@@ -1,10 +1,16 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useRef } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import WhyChooseBL from "../HomePage/WhyChooseBL";
 
 const LandingPage = () => {
+  const getStartedRef = useRef(null);
+
+  const handleScroll = () => {
+    getStartedRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <div className="font-helvetica">
       <Header />
@@ -31,6 +37,7 @@ const LandingPage = () => {
           <motion.button
             whileHover={{ scale: 1.07 }}
             transition={{ duration: 0.3 }}
+            onClick={handleScroll}
             className="bg-gradient-to-r from-[#B8892B] via-[#E4C580] to-[#C69347] text-[#33315B] px-5 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all duration-300"
           >
             Get a Free Quote
@@ -131,7 +138,10 @@ const LandingPage = () => {
           ))}
         </div>
       </div>
-      <div className="flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 md:px-24 py-8 sm:py-10 md:py-12 h-auto mx-auto bg-gradient-to-r from-gray-100 to-white">
+      <div
+        ref={getStartedRef}
+        className="flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 md:px-24 py-8 sm:py-10 md:py-12 h-auto mx-auto bg-gradient-to-r from-gray-100 to-white"
+      >
         {/* Left Section - Text and Image */}
         <div className="md:w-1/2 text-center md:text-left">
           <img

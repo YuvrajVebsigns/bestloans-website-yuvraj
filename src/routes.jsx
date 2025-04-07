@@ -183,7 +183,7 @@ const AppRoutes = () => {
           <Route path="/blogs-single/:id" element={<SingleBlogPage />} />
           <Route path="/know-your-cibil" element={<CibilForm />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/landing-page" element={<LandingPage />} />
+          <Route path="/home-loan" element={<LandingPage />} />
 
           {/* Services Routes Optimized */}
           <Route path="/digital-process" element={<Services.DigitalService />} />

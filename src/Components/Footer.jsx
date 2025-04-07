@@ -114,22 +114,24 @@ const Footer = () => {
         {/* Loan Services */}
         <div className="pl-10 mb-6 md:mb-0">
           <h2 className="text-xl font-bold mb-4">Loan Services</h2>
-          <ul className="space-y-2 text-[18px]] text-[#c5c5c5]">
+          <ul className="space-y-2 text-[18px] text-[#c5c5c5]">
             {[
-              // "Bike Loan",
-              "Home Loan",
-              "Loan Against Property",
-              "Lease Rental Discounting",
-              "Unsecured Loans",
+              { name: "Home Loan", path: "/home-loan" },
+              { name: "Loan Against Property", path: "" },
+              {
+                name: "Lease Rental Discounting",
+                path: "",
+              },
+              { name: "Unsecured Loans", path: "" },
             ].map((item) => (
               <li
-                key={item}
+                key={item.name}
                 className="relative group cursor-pointer transition-colors duration-300 hover:text-[#00CEE5]"
               >
-                <span className="relative inline-block">
-                  {item}
+                <Link to={item.path} className="relative inline-block">
+                  {item.name}
                   <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
-                </span>
+                </Link>
               </li>
             ))}
           </ul>
