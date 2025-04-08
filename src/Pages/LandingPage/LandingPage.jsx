@@ -1,16 +1,197 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useRef } from "react";
+import { useState } from "react";
+import { toast } from "react-toastify"; // Make sure toastify is imported
+import { useNavigate } from "react-router-dom";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import WhyChooseBL from "../HomePage/WhyChooseBL";
+import { CircleCheckBig } from "lucide-react";
+import LandingOTPVerify from "./LandingOTPVerify";
+import { authenticateApplicant } from "../../api/api"; // Assuming API function
 
 const LandingPage = () => {
   const getStartedRef = useRef(null);
+  const navigate = useNavigate();
+  const [phone, setPhone] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [panCard, setPanCard] = useState("");
+  const [loanAmount, setLoanAmount] = useState("");
+  const [isVerified, setIsVerified] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    console.log("LandingOTPVerify component is now visible in the DOM");
+  }, []);
+
+  const closeModal = () => {
+    console.log("Closing OTP verification modal");
+    setIsModalOpen(false);
+  };
 
   const handleScroll = () => {
     getStartedRef.current?.scrollIntoView({ behavior: "smooth" });
   };
+
+  // const handleSendOTP = async () => {
+  //   if (!phone) {
+  //     toast.error("Phone number is required."); // Display error if no phone number
+  //     return;
+  //   }
+
+  //   setLoading(true);
+  //   setError("");
+
+  //   try {
+  //     const response = await authenticateApplicant(
+  //       { phone_number: phone, isd_code: "+91" },
+  //       "/applicant/auth/landing-send_otp",
+  //       "post"
+  //     );
+
+  //     if (response.data.success) {
+  //       toast.success("OTP sent successfully!"); // Success toast
+  //       console.log("OTP sent successfully!");
+  //       setIsModalOpen(true); // Open modal on successful OTP send
+  //     } else {
+  //       toast.error(response.data.message || "Failed to send OTP."); // API error message
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     toast.error("Error connecting to server. Please try again."); // Network error toast
+  //     setError("Error connecting to server. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  // const handleApplyLoan = async () => {
+  //   e.preventDefault(); // Prevent page reload
+
+  //   if (!fullName || !phone || !email || !panCard || !loanAmount) {
+  //     toast.error("All fields are required!");
+  //     return;
+  //   }
+
+  //   setLoading(true);
+  //   try {
+  //     const requestData = {
+  //       full_name: fullName,
+  //       phone_number: phone,
+  //       email_address: email,
+  //       pan_card_number: panCard,
+  //       loan_amount_required: loanAmount,
+  //     };
+
+  //     const response = await authenticateApplicant(
+  //       requestData,
+  //       "/applicant/auth/landing-apply-loan",
+  //       "post"
+  //     );
+
+  //     if (response.data.statusCode === 200) {
+  //       toast.success("Application submitted successfully!");
+  //       console.log("Loan Application Data:", response.data);
+  //       setFullName("");
+  //       setPhone("");
+  //       setEmail("");
+  //       setPanCard("");
+  //       setLoanAmount("");
+  //     } else {
+  //       toast.error(response.data.message || "Application failed!");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     toast.error("Error connecting to server. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+  const handleSendOTP = async () => {
+    if (!phone || phone.length !== 10) {
+      toast.error("Valid 10-digit phone number is required.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await authenticateApplicant(
+        { phone_number: phone, isd_code: "+91" },
+        "/applicant/auth/landing-send_otp",
+        "post"
+      );
+
+      // Check for successful response
+      if (response.data?.success) {
+        // Updated check
+        toast.success("OTP sent successfully!");
+        setIsModalOpen(true);
+      } else {
+        toast.error(response.data?.message || "Failed to send OTP.");
+      }
+    } catch (error) {
+      console.error("OTP Send Error:", error);
+      toast.error(error.response?.data?.message || "Error sending OTP.");
+    } finally {
+      setLoading(false);
+    }
+  };
+  // In handleApplyLoan, reset form after success and handle navigation
+  const handleApplyLoan = async (event) => {
+    event.preventDefault();
+    if (!fullName || !phone || !email || !panCard || !loanAmount) {
+      toast.error("All fields are required!");
+      return;
+    }
+
+    if (phone.length !== 10) {
+      toast.error("Phone number should be exactly 10 digits.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await authenticateApplicant(
+        {
+          full_name: fullName,
+          phone_number: phone,
+          email_address: email,
+          pan_card_number: panCard,
+          loan_amount_required: loanAmount, // Now sends "5-10" instead of display text
+        },
+        "/applicant/auth/landing-apply-loan",
+        "post"
+      );
+
+      if (response.data?.statusCode === 200) {
+        toast.success("Application submitted!");
+        // Reset form fields
+        setFullName("");
+        setPhone("");
+        setEmail("");
+        setPanCard("");
+        setLoanAmount("");
+        // Redirect to confirmation page
+        navigate("/");
+      }
+    } catch (error) {
+      console.error("Application Error:", error);
+      toast.error(error.response?.data?.userMessage || "Submission failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerificationSuccess = () => {
+    console.log("OTP verification successful, closing modal...");
+    setIsModalOpen(false);
+    setIsVerified(true);
+    console.log("Verification state updated:", true);
+  };
+
   return (
     <div className="font-helvetica">
       <Header />
@@ -164,23 +345,48 @@ const LandingPage = () => {
         {/* Right Section - Contact Form */}
         <div className="md:w-1/2 flex justify-center mt-6 sm:mt-8 md:mt-0 w-full">
           <div className="bg-white shadow-lg rounded-lg p-5 sm:p-6 w-full max-w-xs sm:max-w-md md:max-w-lg">
-            <form className="space-y-3 sm:space-y-4">
+            {/* <form className="space-y-3 sm:space-y-4">
               <div>
-                <label className="block text-gray-700 mb-1">Your Name</label>
+                <label className="block text-gray-700 mb-1">
+                  Your Full Name
+                </label>
                 <input
                   type="text"
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
                 />
               </div>
-              <div>
-                <label className="block text-gray-700 mb-1">Phone number</label>
+              <div className="relative">
+                <label className="block text-gray-700 mb-1">
+                  Phone number (Only 10 Digit)
+                </label>
                 <input
                   type="tel"
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                  className="w-full p-2 pr-16 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
                   placeholder="Enter your phone number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                 />
+                {phone.length === 10 && (
+                  <button
+                    type="button" 
+                    className="absolute inset-y-0 right-2 top-7 px-3 text-[#33315B] text-base font-semibold hover:underline flex items-center"
+                    onClick={handleSendOTP}
+                    disabled={loading || isVerified} 
+                  >
+                    {isVerified ? (
+                      <CircleCheckBig className="text-green-500" />
+                    ) : loading ? (
+                      "Sending..."
+                    ) : (
+                      "Verify"
+                    )}
+                  </button>
+                )}
               </div>
+
               <div>
                 <label className="block text-gray-700 mb-1">
                   Email address
@@ -189,6 +395,8 @@ const LandingPage = () => {
                   type="email"
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
                   placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div>
@@ -197,13 +405,19 @@ const LandingPage = () => {
                   type="text"
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
                   placeholder="Enter your PAN Card No."
+                  value={panCard}
+                  onChange={(e) => setPanCard(e.target.value)}
                 />
               </div>
               <div>
                 <label className="block text-gray-700 mb-1">
                   Loan Amount Requirement
                 </label>
-                <select className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base">
+                <select
+                  value={loanAmount}
+                  onChange={(e) => setLoanAmount(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                >
                   <option value="5-10">₹5 Lakhs - ₹10 Lakhs</option>
                   {Array.from({ length: 8 }, (_, i) => 10 + i * 10).map(
                     (amount) => (
@@ -213,6 +427,8 @@ const LandingPage = () => {
                     )
                   )}
                   <option value="90-100">₹90 Lakhs - ₹1 Crore</option>
+                  <option value="100+">₹1 Crore+</option>{" "}
+                  
                 </select>
               </div>
 
@@ -227,6 +443,116 @@ const LandingPage = () => {
               >
                 Apply Now
               </button>
+            </form> */}
+            <form className="space-y-3 sm:space-y-4" onSubmit={handleApplyLoan}>
+              <div>
+                <label className="block text-gray-700 mb-1">
+                  Your Full Name
+                </label>
+                <input
+                  type="text"
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                  placeholder="Enter your full name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+              </div>
+
+              <div className="relative">
+                <label className="block text-gray-700 mb-1">
+                  Phone number (Only 10 Digit)
+                </label>
+                <input
+                  type="tel"
+                  className="w-full p-2 pr-16 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                  placeholder="Enter your phone number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                {phone.length === 10 && (
+                  <button
+                    type="button"
+                    className="absolute inset-y-0 right-2 top-7 px-3 text-[#33315B] text-base font-semibold hover:underline flex items-center"
+                    onClick={handleSendOTP}
+                    disabled={loading || isVerified}
+                  >
+                    {isVerified ? (
+                      <CircleCheckBig className="text-green-500" />
+                    ) : loading ? (
+                      "Sending..."
+                    ) : (
+                      "Verify"
+                    )}
+                  </button>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-gray-700 mb-1">
+                  Email address
+                </label>
+                <input
+                  type="email"
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-700 mb-1">PAN Card No.</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                  placeholder="Enter your PAN Card No."
+                  value={panCard}
+                  onChange={(e) => setPanCard(e.target.value)}
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-700 mb-1">
+                  Loan Amount Requirement
+                </label>
+                <select
+                  value={loanAmount}
+                  onChange={(e) => setLoanAmount(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                >
+                  <option value="">Select Loan Amount</option>
+                  <option value="₹5 Lakhs - ₹10 Lakhs">
+                    ₹5 Lakhs - ₹10 Lakhs
+                  </option>
+                  {Array.from({ length: 8 }, (_, i) => 10 + i * 10).map(
+                    (amount) => (
+                      <option
+                        key={amount}
+                        value={`₹${amount} Lakhs - ₹${amount + 10} Lakhs`}
+                      >
+                        ₹{amount} Lakhs - ₹{amount + 10} Lakhs
+                      </option>
+                    )
+                  )}
+                  <option value="₹90 Lakhs - ₹1 Crore">
+                    ₹90 Lakhs - ₹1 Crore
+                  </option>
+                  <option value="₹1 Crore+">₹1 Crore+</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] 
+             text-[#33315B] px-4 sm:px-6 py-2 sm:py-3 
+             rounded font-semibold text-base sm:text-lg 
+             hover:bg-gradient-to-r hover:from-[#C69347] 
+             hover:via-[#F4DA99] hover:to-[#BA8F40] 
+             transition-all duration-300"
+                disabled={loading}
+              >
+                {loading ? "Applying..." : "Apply Now"}
+              </button>
             </form>
           </div>
         </div>
@@ -239,14 +565,30 @@ const LandingPage = () => {
           Talk to Our Loan Experts Today or Apply Online in Minutes
         </p>
         <div className="flex justify-center space-x-6">
-          <button className="bg-white text-[#33315B] font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-gray-200 transition">
+          <button
+            onClick={handleScroll}
+            className="bg-white text-[#33315B] font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-gray-200 transition"
+          >
             Apply Now
           </button>
-          <button className="bg-gradient-to-r from-[#B8892B] to-[#E4C580] text-gray-900 font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition">
+          <button
+            className="bg-gradient-to-r from-[#B8892B] to-[#E4C580] text-gray-900 font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition"
+            onClick={() => navigate("/contact-us")}
+          >
             Call Us
           </button>
         </div>
       </div>
+
+      {isModalOpen && (
+        <LandingOTPVerify
+          isOpen={isModalOpen}
+          closeModal={closeModal}
+          onSuccess={handleVerificationSuccess}
+          applicantMobile={phone}
+          applicantIsdCode="+91" // Add your default ISD code here
+        />
+      )}
 
       <Footer />
     </div>

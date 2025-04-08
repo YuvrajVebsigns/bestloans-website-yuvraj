@@ -1,9 +1,25 @@
 import React from "react";
-import { Link, useNavigate  } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SEO from "../../Components/SEO";
+import { toast } from "react-toastify";
+
 
 const ComparisonCharts = () => {
   const navigate = useNavigate(); // Hook for navigation
+
+  const handleApplyLoan = () => {
+    const email = localStorage.getItem("applicant_email");
+    const jwtToken = localStorage.getItem("jwt_token");
+    const publicId = localStorage.getItem("public_id");
+
+    if (email && jwtToken && publicId) {
+      navigate("/apply-loan");
+    } else {
+      toast.warn(
+        "Please login or register first before accessing the Apply Loan page."
+      );
+    }
+  };
 
   return (
     <div className="overflow-x-auto px-4 py-8 md:px-10 lg:p-16 font-helvetica">
@@ -100,16 +116,17 @@ const ComparisonCharts = () => {
                     src={`/assets/HomePage/${item.img}`}
                     alt={item.bank}
                     className="h-8 w-8 md:h-12 md:w-12"
-                    onError={(e) =>
-                      (e.target.src = `/assets/${item.img}`)
-                    }
+                    onError={(e) => (e.target.src = `/assets/${item.img}`)}
                   />{" "}
                   {item.bank}
                 </td>
                 <td className="border px-2 md:px-4 py-2">{item.rate}</td>
                 <td className="border px-2 md:px-4 py-2">{item.features}</td>
                 <td className="border px-2 md:px-4 py-2 text-center">
-                  <button onClick={() => navigate("/apply-loan")} className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] px-2 md:px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition text-xs md:text-sm">
+                  <button
+                    onClick={handleApplyLoan}
+                    className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] text-[#33315B] px-2 md:px-3 py-1 rounded hover:from-[#C69347] hover:via-[#F4DA99] hover:to-[#BA8F40] transition text-xs md:text-sm"
+                  >
                     Apply Now
                   </button>
                 </td>
