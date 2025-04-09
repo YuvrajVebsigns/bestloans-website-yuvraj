@@ -521,10 +521,8 @@ const LandingPage = () => {
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
                 >
                   <option value="">Select Loan Amount</option>
-                  <option value="₹5 Lakhs - ₹10 Lakhs">
-                    ₹5 Lakhs - ₹10 Lakhs
-                  </option>
-                  {Array.from({ length: 8 }, (_, i) => 10 + i * 10).map(
+                  <option value="₹0 - ₹20 Lakhs">₹0 - ₹20 Lakhs</option>
+                  {Array.from({ length: 8 }, (_, i) => 20 + i * 10).map(
                     (amount) => (
                       <option
                         key={amount}

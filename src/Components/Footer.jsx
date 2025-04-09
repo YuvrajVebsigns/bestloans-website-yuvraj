@@ -223,13 +223,28 @@ const Footer = () => {
           </div>
 
           {/* Copyright Section */}
-          <div className="text-sm sm:text-base text-gray-400 mt-4 md:mt-0 text-center md:text-left whitespace-nowrap">
-            © Copyright 2025 By Best Loans &nbsp;|
+          <div className="text-sm sm:text-base text-gray-400 mt-4 md:mt-0 flex flex-wrap justify-center md:justify-start items-center gap-x-4 md:gap-x-10 text-center md:text-left">
+            <span>© Copyright 2025 By Best Loans</span>
+            <span>|</span>
             <a
               href="/privacy-policy"
               className="text-gray-400 hover:text-[#00CEE5] transition-colors duration-300"
             >
-              &nbsp; Privacy Policy
+              Privacy Policy
+            </a>
+            <span className="hidden md:inline">|</span>{" "}
+            {/* Hide separator on small screens */}
+            <span className="w-full md:w-auto text-center md:text-left">
+              Powered By Faceless Loans
+            </span>
+            <span>|</span>
+            <a
+              href="https://bano-digital.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[#00CEE5] transition-colors duration-300"
+            >
+              Created By BANO Digital
             </a>
           </div>
         </div>
