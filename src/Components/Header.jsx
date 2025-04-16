@@ -966,9 +966,9 @@ const Header = () => {
             >
               <Instagram />
             </a>
-            <a href="#" className="text-[#33315B]" onClick={toggleSearch}>
+            {/* <a href="#" className="text-[#33315B]" onClick={toggleSearch}>
               <Search />
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

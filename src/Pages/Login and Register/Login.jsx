@@ -131,8 +131,13 @@ const Login = () => {
         toast.error(response.data.message || "Something went wrong.");
       }
     } catch (error) {
-      console.error("Error:", error);
-      toast.error("Error connecting to server. Please try again.");
+      console.error("Login Error:", error);
+
+      const errorMessage =
+        error.response?.data?.userMessage ||
+        "Error connecting to server. Please try again.";
+
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -204,8 +209,13 @@ const Login = () => {
         toast.error(response.data.message || "Failed to send OTP.");
       }
     } catch (error) {
-      console.error("Error:", error);
-      toast.error("Error sending OTP. Please try again.");
+      console.error("Login Error:", error);
+
+      const errorMessage =
+        error.response?.data?.userMessage ||
+        "Error connecting to server. Please try again.";
+
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -322,7 +332,12 @@ const Login = () => {
       }
     } catch (error) {
       console.error("Login Error:", error);
-      toast.error("Error connecting to server. Please try again.");
+
+      const errorMessage =
+        error.response?.data?.userMessage ||
+        "Error connecting to server. Please try again.";
+
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -359,8 +374,13 @@ const Login = () => {
         toast.error(response.data.message || "Failed to send OTP.");
       }
     } catch (error) {
-      console.error("Error:", error);
-      toast.error("Error connecting to server. Please try again.");
+      console.error("Forget Password Error:", error);
+
+      const errorMessage =
+        error.response?.data?.details ||
+        "Error connecting to server. Please try again.";
+
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }

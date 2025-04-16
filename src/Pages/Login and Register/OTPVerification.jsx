@@ -137,6 +137,7 @@ const OTPModal = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [resendLoading, setResendLoading] = useState(false);
   const navigate = useNavigate();
   const inputRefs = useRef([]);
 
@@ -315,6 +316,39 @@ const OTPModal = ({
     }
   };
 
+  const handleResendOTP = async () => {
+    setResendLoading(true);
+
+    try {
+      const response = await authenticateApplicant(
+        {
+          applicant_mobile: applicantMobile,
+          applicant_isd_code: applicantIsdCode,
+        },
+        "/applicant/auth/resend_otp", // Make sure this is the correct endpoint
+        "post"
+      );
+
+      if (response.data.success) {
+        toast.success("OTP resent successfully!");
+      } else {
+        toast.error(
+          response.data.userMessage ||
+            response.data.message ||
+            "Failed to resend OTP."
+        );
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      const errorMessage =
+        error.response?.data?.userMessage ||
+        "Error connecting to server. Please try again.";
+      toast.error(errorMessage);
+    } finally {
+      setResendLoading(false);
+    }
+  };
+
   if (!isOpen) return null;
 
   // return (
@@ -473,8 +507,17 @@ const OTPModal = ({
 
         <p className="text-sm text-center text-gray-500 mt-4">
           Didn’t receive the OTP?{" "}
-          <a href="#" className="text-blue-500 hover:underline">
-            Resend OTP
+          <a
+            href="#"
+            className={`text-blue-500 hover:underline ${
+              resendLoading ? "opacity-50 pointer-events-none" : ""
+            }`}
+            onClick={(e) => {
+              e.preventDefault();
+              if (!resendLoading) handleResendOTP();
+            }}
+          >
+            {resendLoading ? "Sending OTP..." : "Resend OTP"}
           </a>
         </p>
       </div>
