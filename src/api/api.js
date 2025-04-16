@@ -80,6 +80,41 @@ const API = axios.create({
   // baseURL: "http://localhost:8080", // Update this with your actual backend URL
 });
 
+let refreshTimer;
+
+/**
+ * 🔁 Auto Refresh Token Before Expiry (29 mins after issue)
+ */
+const refreshSessionBeforeExpiry = async () => {
+  clearTimeout(refreshTimer);
+
+  try {
+    const refreshToken = localStorage.getItem("refresh_token")?.trim();
+    if (!refreshToken) return;
+
+    const refreshResponse = await axios.post(
+      "https://admin.bestloans.co.in/applicant/auth/refresh_session",
+      { token: refreshToken }
+    );
+
+    const newToken = refreshResponse.data.jwt_token;
+    localStorage.setItem("jwt_token", newToken);
+
+    // Schedule next refresh 1 min before 30-minute expiry
+    refreshTimer = setTimeout(refreshSessionBeforeExpiry, 29 * 60 * 1000);
+  } catch (error) {
+    console.error("Auto-refresh failed:", error);
+    localStorage.removeItem("jwt_token");
+    localStorage.removeItem("refresh_token");
+    window.location.href = "/login";
+  }
+};
+
+// Call auto-refresh when app loads (if refresh_token exists)
+if (localStorage.getItem("refresh_token")) {
+  refreshSessionBeforeExpiry();
+}
+
 /**
  * 🔹 Request Interceptor: Attaches JWT token to every request
  */
@@ -120,6 +155,9 @@ API.interceptors.response.use(
 
         const newToken = refreshResponse.data.jwt_token;
         localStorage.setItem("jwt_token", newToken); // Save new token
+
+        // Reset auto-refresh timer
+        refreshSessionBeforeExpiry();
 
         // Update the original request with new token and retry
         originalRequest.headers["x-auth-token"] = newToken;
