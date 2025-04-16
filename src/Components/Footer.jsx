@@ -233,7 +233,7 @@ const Footer = () => {
               Privacy Policy
             </a>
             <span className="hidden md:inline">|</span>
-            <span>Powered By Faceless Loans</span>
+            <span>Owned By Faceless Loans</span>
             <span className="hidden md:inline">|</span>
             <a
               href="https://bano-digital.com/"

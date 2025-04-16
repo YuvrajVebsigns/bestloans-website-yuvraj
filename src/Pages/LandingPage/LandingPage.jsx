@@ -19,6 +19,7 @@ const LandingPage = () => {
   const [email, setEmail] = useState("");
   const [panCard, setPanCard] = useState("");
   const [loanAmount, setLoanAmount] = useState("");
+  const [loanType, setLoanType] = useState(""); // "Home Loan" or "Business Loan"
   const [isVerified, setIsVerified] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -142,7 +143,7 @@ const LandingPage = () => {
   // In handleApplyLoan, reset form after success and handle navigation
   const handleApplyLoan = async (event) => {
     event.preventDefault();
-    if (!fullName || !phone || !email || !panCard || !loanAmount) {
+    if (!fullName || !phone || !email || !panCard || !loanAmount || !loanType) {
       toast.error("All fields are required!");
       return;
     }
@@ -154,6 +155,18 @@ const LandingPage = () => {
 
     setLoading(true);
     try {
+      const utmParams = getUTMParams();
+
+      await sendToGoogleSheet({
+        full_name: fullName,
+        phone_number: phone,
+        email_address: email,
+        pan_card_number: panCard,
+        loan_amount_required: loanAmount,
+        loan_type: loanType,
+        ...utmParams, // spread UTM values here
+      });
+
       const response = await authenticateApplicant(
         {
           full_name: fullName,
@@ -161,6 +174,7 @@ const LandingPage = () => {
           email_address: email,
           pan_card_number: panCard,
           loan_amount_required: loanAmount, // Now sends "5-10" instead of display text
+          loan_type: loanType, // 🔥 added loan_type
         },
         "/applicant/auth/landing-apply-loan",
         "post"
@@ -174,6 +188,8 @@ const LandingPage = () => {
         setEmail("");
         setPanCard("");
         setLoanAmount("");
+        setLoanType("");
+
         // Redirect to confirmation page
         navigate("/");
       }
@@ -185,11 +201,58 @@ const LandingPage = () => {
     }
   };
 
+  const getUTMParams = () => {
+    const searchParams = new URLSearchParams(window.location.search);
+
+    return {
+      lead_source: searchParams.get("lead_source") || "",
+      utm_source: searchParams.get("utm_source") || "",
+      utm_medium: searchParams.get("utm_medium") || "",
+      utm_content: searchParams.get("utm_content") || "",
+      utm_campaign: searchParams.get("utm_campaign") || "",
+    };
+  };
+
   const handleVerificationSuccess = () => {
     console.log("OTP verification successful, closing modal...");
     setIsModalOpen(false);
     setIsVerified(true);
     console.log("Verification state updated:", true);
+  };
+
+  const sendToGoogleSheet = async (data) => {
+    console.log(data);
+
+    const currentdate = new Date();
+    const formattedDate = `${currentdate.getDate()}/${
+      currentdate.getMonth() + 1
+    }/${currentdate.getFullYear()} ${currentdate.getHours()}:${currentdate.getMinutes()}:${currentdate.getSeconds()}`;
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("Date", formattedDate);
+    formDataToSend.append("Full Name", data.full_name);
+    formDataToSend.append("Phone", data.phone_number);
+    formDataToSend.append("Email", data.email_address);
+    formDataToSend.append("PAN", data.pan_card_number);
+    formDataToSend.append("Loan Amount", data.loan_amount_required);
+    formDataToSend.append("Loan Type", data.loan_type);
+    formDataToSend.append("Lead-Source", data.lead_source || "");
+    formDataToSend.append("UTM-Source", data.utm_source || "");
+    formDataToSend.append("UTM-Medium", data.utm_medium || "");
+    formDataToSend.append("UTM-Content", data.utm_content || "");
+    formDataToSend.append("UTM-Campaign", data.utm_campaign || "");
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbyv_pjE6TK6LWRL9zDQL6y4RtatsVS21sMPMNbkvBUSrLsTCZhiUguEyTM5PfD-ufdMmQ/exec",
+        {
+          method: "POST",
+          body: formDataToSend,
+        }
+      );
+    } catch (error) {
+      console.error("Error sending data to Google Sheet:", error);
+    }
   };
 
   return (
@@ -345,105 +408,6 @@ const LandingPage = () => {
         {/* Right Section - Contact Form */}
         <div className="md:w-1/2 flex justify-center mt-6 sm:mt-8 md:mt-0 w-full">
           <div className="bg-white shadow-lg rounded-lg p-5 sm:p-6 w-full max-w-xs sm:max-w-md md:max-w-lg">
-            {/* <form className="space-y-3 sm:space-y-4">
-              <div>
-                <label className="block text-gray-700 mb-1">
-                  Your Full Name
-                </label>
-                <input
-                  type="text"
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
-                  placeholder="Enter your full name"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                />
-              </div>
-              <div className="relative">
-                <label className="block text-gray-700 mb-1">
-                  Phone number (Only 10 Digit)
-                </label>
-                <input
-                  type="tel"
-                  className="w-full p-2 pr-16 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
-                  placeholder="Enter your phone number"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-                {phone.length === 10 && (
-                  <button
-                    type="button" 
-                    className="absolute inset-y-0 right-2 top-7 px-3 text-[#33315B] text-base font-semibold hover:underline flex items-center"
-                    onClick={handleSendOTP}
-                    disabled={loading || isVerified} 
-                  >
-                    {isVerified ? (
-                      <CircleCheckBig className="text-green-500" />
-                    ) : loading ? (
-                      "Sending..."
-                    ) : (
-                      "Verify"
-                    )}
-                  </button>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-gray-700 mb-1">
-                  Email address
-                </label>
-                <input
-                  type="email"
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="block text-gray-700 mb-1">PAN Card No.</label>
-                <input
-                  type="text"
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
-                  placeholder="Enter your PAN Card No."
-                  value={panCard}
-                  onChange={(e) => setPanCard(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="block text-gray-700 mb-1">
-                  Loan Amount Requirement
-                </label>
-                <select
-                  value={loanAmount}
-                  onChange={(e) => setLoanAmount(e.target.value)}
-                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
-                >
-                  <option value="5-10">₹5 Lakhs - ₹10 Lakhs</option>
-                  {Array.from({ length: 8 }, (_, i) => 10 + i * 10).map(
-                    (amount) => (
-                      <option key={amount} value={`${amount}-${amount + 10}`}>
-                        ₹{amount} Lakhs - ₹{amount + 10} Lakhs
-                      </option>
-                    )
-                  )}
-                  <option value="90-100">₹90 Lakhs - ₹1 Crore</option>
-                  <option value="100+">₹1 Crore+</option>{" "}
-                  
-                </select>
-              </div>
-
-              <button
-                type="submit"
-                className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] 
-             text-[#33315B] px-4 sm:px-6 py-2 sm:py-3 
-             rounded font-semibold text-base sm:text-lg 
-             hover:bg-gradient-to-r hover:from-[#C69347] 
-             hover:via-[#F4DA99] hover:to-[#BA8F40] 
-             transition-all duration-300 "
-              >
-                Apply Now
-              </button>
-            </form> */}
             <form className="space-y-3 sm:space-y-4" onSubmit={handleApplyLoan}>
               <div>
                 <label className="block text-gray-700 mb-1">
@@ -522,7 +486,7 @@ const LandingPage = () => {
                 >
                   <option value="">Select Loan Amount</option>
                   <option value="₹0 - ₹20 Lakhs">₹0 - ₹20 Lakhs</option>
-                  {Array.from({ length: 8 }, (_, i) => 20 + i * 10).map(
+                  {Array.from({ length: 7 }, (_, i) => 20 + i * 10).map(
                     (amount) => (
                       <option
                         key={amount}
@@ -536,6 +500,19 @@ const LandingPage = () => {
                     ₹90 Lakhs - ₹1 Crore
                   </option>
                   <option value="₹1 Crore+">₹1 Crore+</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-gray-700 mb-1">Loan Type</label>
+                <select
+                  value={loanType}
+                  onChange={(e) => setLoanType(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                >
+                  <option value="">Select Loan Type</option>
+                  <option value="Home Loan">Home Loan</option>
+                  <option value="Business Loan">Business Loan</option>
                 </select>
               </div>
 

@@ -77,7 +77,7 @@ const CibilForm = () => {
 
     try {
       await fetch(
-        "https://script.google.com/macros/s/AKfycbz-2CMxY7rgZXKbsgzvD4gUZds8x1PyX2kxO92j5w1C3h5k9uDP0kBK6pwqhLZH7dYeBQ/exec",
+        "https://script.google.com/macros/s/AKfycbyMBN1qTRQcIqWiG86YXo3a3TIKxGR0SR9H3tkFPdS7QdsG_I-Dunz1DIjmSNhreyKJ_A/exec",
         {
           method: "POST",
           body: formDataToSend,
