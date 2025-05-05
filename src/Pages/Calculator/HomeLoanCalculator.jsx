@@ -511,7 +511,7 @@ const HomeLoanCalculator = () => {
         </div>
       </div> */}
       <div className="bg-white py-8 px-4 md:px-8 font-helvetica mt-32">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
+        <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center">
           {/* Left Section - Image */}
           <div className="pl-4 sm:pl-6 md:pl-8 flex justify-center items-center mb-6 md:mb-0 w-full">
             <div className="bg-blue-50 w-full max-w-lg mx-auto px-4 sm:px-6 py-6 rounded-lg">

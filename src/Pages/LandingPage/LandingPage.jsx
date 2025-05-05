@@ -382,12 +382,13 @@ const LandingPage = () => {
           ))}
         </div>
       </div>
+
       <div
         ref={getStartedRef}
-        className="flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 md:px-24 py-8 sm:py-10 md:py-12 h-auto mx-auto bg-gradient-to-r from-gray-100 to-white"
+        className="flex flex-col-reverse md:flex-row items-center justify-between px-6 sm:px-12 md:px-24 py-8 sm:py-10 md:py-12 h-auto mx-auto bg-gradient-to-r from-gray-100 to-white gap-64" // Added 'gap-8' here
       >
         {/* Left Section - Text and Image */}
-        <div className="md:w-1/2 text-center md:text-left">
+        <div className="md:w-1/2 text-center md:text-left hidden sm:block">
           <img
             src="/assets/LandingPage/FormImage.svg"
             alt="About Us Illustration"
@@ -406,7 +407,22 @@ const LandingPage = () => {
         </div>
 
         {/* Right Section - Contact Form */}
-        <div className="md:w-1/2 flex justify-center mt-6 sm:mt-8 md:mt-0 w-full">
+        <div className="md:w-1/2 w-full mt-6 sm:mt-8 md:mt-0 flex flex-col items-center md:items-start px-4 sm:px-0">
+          {/* Text Section */}
+          <div className="text-center md:text-left mb-4 sm:mb-6 block md:hidden">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 mt-3 sm:mt-4">
+              Get Started With Your Home Loan
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base mb-5 sm:mb-6">
+              Unlock your dream home with Best Loans, your trusted home loan
+              partner. Get quick approvals, competitive interest rates, and
+              flexible repayment options tailored to your needs. Whether you're
+              buying your first home or upgrading to a better one, we make the
+              journey seamless and stress-free.
+            </p>
+          </div>
+
+          {/* Form Section */}
           <div className="bg-white shadow-lg rounded-lg p-5 sm:p-6 w-full max-w-xs sm:max-w-md md:max-w-lg">
             <form className="space-y-3 sm:space-y-4" onSubmit={handleApplyLoan}>
               <div>
@@ -511,19 +527,36 @@ const LandingPage = () => {
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
                 >
                   <option value="">Select Loan Type</option>
-                  <option value="Home Loan">Home Loan</option>
-                  <option value="Business Loan">Business Loan</option>
+                  <option value="Standard Home Loan">
+                    A Standard Home Loan
+                  </option>
+                  <option value="Home Construction Loan">
+                    A Home Construction Loan
+                  </option>
+                  <option value="Land or Plot Loan">Land or Plot Loan</option>
+                  <option value="Home Improvement and Extension Loan">
+                    Home Improvement and Extension Loan
+                  </option>
+                  <option value="Top-Up Home Loan">Top-Up Home Loan</option>
+                  <option value="Pre-Approved Home Loan">
+                    Pre-Approved Home Loan
+                  </option>
+                  <option value="PMAY Loan">PMAY Loan</option>
+                  <option value="Balance Transfer Home Loan">
+                    Balance Transfer Home Loan
+                  </option>
+                  <option value="NRI Home Loans">NRI Home Loans</option>
                 </select>
               </div>
 
               <button
                 type="submit"
                 className="bg-gradient-to-r from-[#BA8F40] via-[#F4DA99] to-[#C69347] 
-             text-[#33315B] px-4 sm:px-6 py-2 sm:py-3 
-             rounded font-semibold text-base sm:text-lg 
-             hover:bg-gradient-to-r hover:from-[#C69347] 
-             hover:via-[#F4DA99] hover:to-[#BA8F40] 
-             transition-all duration-300"
+           text-[#33315B] px-4 sm:px-6 py-2 sm:py-3 
+           rounded font-semibold text-base sm:text-lg 
+           hover:bg-gradient-to-r hover:from-[#C69347] 
+           hover:via-[#F4DA99] hover:to-[#BA8F40] 
+           transition-all duration-300"
                 disabled={loading}
               >
                 {loading ? "Applying..." : "Apply Now"}
@@ -532,6 +565,7 @@ const LandingPage = () => {
           </div>
         </div>
       </div>
+
       <div className="bg-[#33315B] text-white py-12 text-center">
         <h2 className="text-4xl font-bold mb-4">
           Ready to Buy Your Dream Home?

@@ -259,7 +259,7 @@ const ContactUs = () => {
 
       {/* Main Content */}
       <div className="bg-white py-10 sm:py-16 px-6 sm:px-10 font-helvetica mt-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="flex flex-col-reverse md:grid md:grid-cols-2 gap-8">
           {/* Left Section */}
           <div className="relative">
             <motion.img
