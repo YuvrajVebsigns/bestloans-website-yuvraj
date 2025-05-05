@@ -527,25 +527,16 @@ const LandingPage = () => {
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
                 >
                   <option value="">Select Loan Type</option>
-                  <option value="Standard Home Loan">
-                    A Standard Home Loan
+                  <option value="First time Home Loan">
+                    First time Home Loan
                   </option>
-                  <option value="Home Construction Loan">
-                    A Home Construction Loan
-                  </option>
-                  <option value="Land or Plot Loan">Land or Plot Loan</option>
-                  <option value="Home Improvement and Extension Loan">
-                    Home Improvement and Extension Loan
-                  </option>
-                  <option value="Top-Up Home Loan">Top-Up Home Loan</option>
-                  <option value="Pre-Approved Home Loan">
-                    Pre-Approved Home Loan
-                  </option>
-                  <option value="PMAY Loan">PMAY Loan</option>
                   <option value="Balance Transfer Home Loan">
                     Balance Transfer Home Loan
                   </option>
-                  <option value="NRI Home Loans">NRI Home Loans</option>
+                  <option value="NRI Home Loan">NRI Home Loan</option>
+                  <option value="Business Loan of 10 Lakhs +">
+                    Business Loan of 10 Lakhs +
+                  </option>
                 </select>
               </div>
 
