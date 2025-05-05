@@ -111,77 +111,68 @@ const HomeCards = () => {
         >
           <div className="max-w-7xl mx-auto">
             {/* Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* First Row: Two Cards */}
-              <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-20">
-                  {cards.slice(0, 2).map((card) => (
-                    <motion.div
-                      key={card.id}
-                      className="overflow-hidden bg-white justify-center"
-                      variants={cardVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 1 }} // Trigger when fully visible
-                    >
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="w-[550px] h-[350px] sm:h-[250px] object-contain"
-                      />
-                      <div className="p-5">
-                        <div className="flex justify-between items-center">
-                          <h3 className="text-lg font-semibold mb-3">
-                            {card.title}
-                          </h3>
-                          <button
-                            className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300"
-                            // onClick={() => router.push(card.url)} // Next.js navigation
-                            onClick={() => navigate(card.url)} // React Router navigation
-                          >
-                            <ChevronRight />
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
+              {/* First 4 Cards: 2 per row on desktop */}
+              {cards.slice(0, 4).map((card) => (
+                <motion.div
+                  key={card.id}
+                  className="overflow-hidden bg-gradient-to-r from-[#9DB4FF] to-[#F5F1F1] rounded-[22px] justify-center"
+                  variants={cardVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 1 }}
+                >
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="w-full h-[250px] object-contain"
+                  />
+                  <div className="p-5">
+                    <div className="flex justify-between items-center">
+                      <h3 className="text-[26px] text-[#33305B] font-semibold mb-3">
+                        {card.title}
+                      </h3>
+                      <button
+                        className="text-white p-2 rounded-full bg-gradient-to-b from-[#33305B] to-[#524CA4] transition duration-300"
+                        onClick={() => navigate(card.url)}
+                      >
+                        <ChevronRight />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
 
-              {/* Second Row: Three Cards */}
-              <div className="flex justify-center col-span-1 sm:col-span-2 lg:col-span-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-                  {cards.slice(2).map((card) => (
-                    <motion.div
-                      key={card.id}
-                      className="overflow-hidden bg-white justify-center"
-                      variants={cardVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 1 }} // Trigger when fully visible
-                    >
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="w-full h-[200px] sm:h-[250px] object-contain"
-                      />
-                      <div className="p-5">
-                        <div className="flex justify-between items-center">
-                          <h3 className="text-lg font-semibold mb-3">
-                            {card.title}
-                          </h3>
-                          <button
-                            className="text-[#40DAEB] hover:text-white p-2 rounded-full border border-[#40DAEB] hover:bg-[#40DAEB] transition duration-300"
-                            // onClick={() => router.push(card.url)} // Next.js navigation
-                            onClick={() => navigate(card.url)} // React Router navigation
-                          >
-                            <ChevronRight />
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+              {/* 5th Card: Centered on desktop */}
+              <div className="col-span-1 sm:col-span-2 lg:col-span-2 flex justify-center">
+                <motion.div
+                  key={cards[4].id}
+                  className="overflow-hidden bg-gradient-to-r from-[#9DB4FF] to-[#F5F1F1]
+ rounded-[22px] w-full sm:w-full lg:w-1/2"
+                  variants={cardVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 1 }}
+                >
+                  <img
+                    src={cards[4].image}
+                    alt={cards[4].title}
+                    className="w-full h-[250px] object-contain"
+                  />
+                  <div className="p-5">
+                    <div className="flex justify-between items-center">
+                      <h3 className="text-[26px] text-[#33305B] font-semibold mb-3">
+                        {cards[4].title}
+                      </h3>
+                      <button
+                        className="text-white p-2 rounded-full bg-gradient-to-b from-[#33305B] to-[#524CA4] transition duration-300"
+                        onClick={() => navigate(cards[4].url)}
+                      >
+                        <ChevronRight />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </div>
           </div>

@@ -68,6 +68,7 @@ export default {
       fontFamily: {
         montserrat: ["Montserrat", "sans-serif"], // Add Montserrat as a custom font
         helvetica: ["IBM Plex Sans", "sans-serif"], // IBM Plex Sans as a custom font
+        // helvetica: ["Quicksand", "sans-serif"],
 
       },
       animation: {
