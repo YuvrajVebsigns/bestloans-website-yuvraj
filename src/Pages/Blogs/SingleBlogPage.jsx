@@ -3,48 +3,7 @@ import { useParams } from "react-router-dom";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import SEO from "../../Components/SEO";
-
-const blogs = [
-  {
-    id: 1,
-    category: "Home Loan Insights",
-    title: "How to Choose the Right Home Loan: Tips from Best Loans",
-    description:
-      "Choosing the right home loan can be overwhelming. Here’s a guide to help you make an informed decision based on your needs and financial situation.",
-    image: "/assets/blogs and news/1200x 800 1-01.png",
-    content: `
-        <p>Choosing the right home loan can be overwhelming, but with the right approach, you can make a well-informed decision that suits your financial situation and long-term goals. Here are some key factors to consider:</p>
-        
-        <h2 class="text-xl font-semibold mt-4">1. Assess Your Financial Situation</h2>
-        <p>Before selecting a home loan, evaluate your income, expenses, savings, and credit score. A strong financial profile can help you secure better interest rates and favorable terms.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">2. Understand Different Loan Types</h2>
-        <p>Home loans come in various forms, such as fixed-rate, floating-rate, and hybrid loans. Fixed-rate loans offer stability, while floating-rate loans may provide cost benefits if interest rates decrease.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">3. Compare Interest Rates and Fees</h2>
-        <p>Interest rates significantly impact your loan cost. Compare rates from different lenders and check for hidden fees, including processing charges, prepayment penalties, and late payment fees.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">4. Check Loan Eligibility</h2>
-        <p>Lenders evaluate factors like age, income, employment type, and creditworthiness to determine loan eligibility. Use online calculators to get an estimate of the loan amount you qualify for.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">5. Consider Loan Tenure and EMI Affordability</h2>
-        <p>Choosing the right loan tenure is crucial. A shorter tenure leads to higher EMIs but lower interest payouts, while a longer tenure offers lower EMIs but increases the total interest paid.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">6. Evaluate Prepayment and Foreclosure Options</h2>
-        <p>Some loans allow partial prepayments or foreclosure without hefty penalties. This flexibility can help you save on interest and close your loan earlier.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">7. Research Government Schemes</h2>
-        <p>Check if you qualify for government-backed schemes like Pradhan Mantri Awas Yojana (PMAY) or other subsidy programs that can reduce your loan burden.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">8. Read the Fine Print</h2>
-        <p>Carefully review the loan agreement to understand terms, conditions, and additional charges before signing. Seek professional advice if needed.</p>
-  
-        <h2 class="text-xl font-semibold mt-4">Final Thoughts</h2>
-        <p>Selecting the right home loan requires thorough research and financial planning. By comparing different options, understanding loan terms, and assessing your repayment capability, you can make a confident decision that aligns with your homeownership goals.</p>
-      `,
-  },
-  // Add the rest of your blogs here...
-];
+import blogs from "../../../utils/blogs";
 
 const BlogSingle = () => {
   const { id } = useParams();
@@ -67,7 +26,7 @@ const BlogSingle = () => {
 
   return (
     <div className="font-helvetica">
-        {/* ✅ Add SEO Component */}
+      {/* ✅ Add SEO Component */}
       <SEO
         title="Best Home Loans in India - Compare & Apply Online | BestLoans"
         description="Find the best home loan offers with low interest rates. Compare and apply online for instant approval and flexible repayment plans."

@@ -18,6 +18,7 @@ const LandingPage = () => {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [panCard, setPanCard] = useState("");
+  const [location, setLocation] = useState("");
   const [loanAmount, setLoanAmount] = useState("");
   const [loanType, setLoanType] = useState(""); // "Home Loan" or "Business Loan"
   const [isVerified, setIsVerified] = useState(false);
@@ -143,7 +144,7 @@ const LandingPage = () => {
   // In handleApplyLoan, reset form after success and handle navigation
   const handleApplyLoan = async (event) => {
     event.preventDefault();
-    if (!fullName || !phone || !email || !panCard || !loanAmount || !loanType) {
+    if (!fullName || !phone || !email || !panCard || !loanAmount || !loanType || !location) {
       toast.error("All fields are required!");
       return;
     }
@@ -162,6 +163,7 @@ const LandingPage = () => {
         phone_number: phone,
         email_address: email,
         pan_card_number: panCard,
+        location: location,
         loan_amount_required: loanAmount,
         loan_type: loanType,
         ...utmParams, // spread UTM values here
@@ -173,6 +175,7 @@ const LandingPage = () => {
           phone_number: phone,
           email_address: email,
           pan_card_number: panCard,
+          location: location,
           loan_amount_required: loanAmount, // Now sends "5-10" instead of display text
           loan_type: loanType, // 🔥 added loan_type
         },
@@ -187,6 +190,7 @@ const LandingPage = () => {
         setPhone("");
         setEmail("");
         setPanCard("");
+        setLocation("");
         setLoanAmount("");
         setLoanType("");
 
@@ -236,6 +240,7 @@ const LandingPage = () => {
     formDataToSend.append("PAN", data.pan_card_number);
     formDataToSend.append("Loan Amount", data.loan_amount_required);
     formDataToSend.append("Loan Type", data.loan_type);
+    formDataToSend.append("Location", data.location);
     formDataToSend.append("Lead-Source", data.lead_source || "");
     formDataToSend.append("UTM-Source", data.utm_source || "");
     formDataToSend.append("UTM-Medium", data.utm_medium || "");
@@ -538,6 +543,16 @@ const LandingPage = () => {
                     Business Loan of 10 Lakhs +
                   </option>
                 </select>
+              </div>
+              <div>
+                <label className="block text-gray-700 mb-1">Location</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-300 text-sm sm:text-base"
+                  placeholder="Enter your Location"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                />
               </div>
 
               <button
