@@ -178,7 +178,7 @@ const WhyChooseBL = () => {
           </h2>
           <ul className="list-disc pl-7 text-white mb-6">
             <li>
-              <b>Unmatched Interest Rates:</b> <br /> Starting at 8.15%, we
+              <b>Unmatched Interest Rates:</b> <br /> Starting at 7.85%, we
               offer one of the lowest rates in the market.
             </li>
             <li className="mt-2">

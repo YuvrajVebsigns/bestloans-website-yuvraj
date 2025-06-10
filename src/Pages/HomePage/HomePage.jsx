@@ -79,7 +79,7 @@
 //                 isSecondTextVisible ? "animate-slideUp" : ""
 //               }`}
 //             >
-//               At 8.15% Interest
+//               At 7.85% Interest
 //             </h1>
 //           </>
 //         );
@@ -252,7 +252,7 @@ const HomePage = () => {
         },
         {
           first: "Digital, Quick & Easy",
-          second: "At 8.15% Interest",
+          second: "At 7.85% Interest",
         },
       ];
 

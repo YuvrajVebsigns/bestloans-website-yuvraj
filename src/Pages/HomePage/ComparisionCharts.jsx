@@ -47,7 +47,7 @@ const ComparisonCharts = () => {
         How Best Loans Stands Out
       </h2>
       <ul className="list-disc list-inside mb-5 text-gray-700 text-sm md:text-base">
-        <li>Lowest interest rate at 8.15%.</li>
+        <li>Lowest interest rate at 7.85%.</li>
         <li>Fully digital and paperless process.</li>
         <li>Personalized support from experienced advisors.</li>
       </ul>
@@ -101,7 +101,7 @@ const ComparisonCharts = () => {
               },
               {
                 bank: "Best Loans",
-                rate: "8.15%",
+                rate: "7.85%",
                 features: "Digital process, instant approvals",
                 img: "Loader/Loader.png",
                 highlight: true,
