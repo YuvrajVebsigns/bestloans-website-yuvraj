@@ -18,25 +18,26 @@ const blogs = [
   {
     id: 3,
     category: "Home Loan Rates",
-    title: "A Home Within Reach: The Heart and Help Behind Subsidized Housing Loans in India",
+    title:
+      "A Home Within Reach: The Heart and Help Behind Subsidized Housing Loans in India",
     description:
       "Discover how subsidized housing loans in India are turning homeownership dreams into reality for millions, offering both hope and a place to call their own.",
     image: "/assets/blogs and news/A Home Within Reach-01-01.png",
   },
   {
     id: 4,
-    category: "Home Loan FAQs",
-    title: "Top Questions Answered About Home Loans at Best Loans",
+    category: "Business Loan Insights",
+    title: "Your Idea Deserves a Launchpad: Why Business Loans Matter",
     description:
-      "We’ve compiled answers to the most frequently asked questions about home loans. Get clarity on terms, processes, and eligibility.",
+      "Explore how business loans serve as more than just capital — they become the bridge between your idea and its impact, turning dreams into thriving ventures.",
     image: "/assets/blogs and news/1200x 800 4-01.png",
   },
   {
     id: 5,
-    category: "Loan Products",
-    title: "Best Loans Home Loan Products for First-Time Buyers",
+    category: "Home Loan Insights",
+    title: "Your Key to Homeownership: Real Home Loan Stories That Inspire",
     description:
-      "If you’re a first-time homebuyer, this guide will help you navigate our best loan products and find the one that suits you the most.",
+      "Explore heartfelt stories of Indians who turned their dreams into homes with the help of the right home loan. It's not just about bricks — it's about belonging.",
     image: "/assets/blogs and news/1200x 800 5-01.png",
   },
   {
