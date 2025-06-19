@@ -1,0 +1,43 @@
+# ----------------------------------------
+# ✅ Enable Rewrite Engine (if needed for SPA routing like React)
+# ----------------------------------------
+RewriteEngine On
+RewriteBase /
+
+# ----------------------------------------
+# ✅ Security Headers
+# ----------------------------------------
+<IfModule mod_headers.c>
+  # Enforce HTTPS with HSTS
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Prevent XSS attacks
+Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://admin.bestloans.co.in;"
+
+  # Prevent clickjacking
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Prevent MIME type sniffing
+  Header set X-Content-Type-Options "nosniff"
+
+  # Hide referrer details
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Restrict browser features
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ----------------------------------------
+# ✅ Handle SPA Routes (React, Vue etc.)
+# Redirect all requests to index.html except existing files/folders
+# ----------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ----------------------------------------
+# ✅ Disable directory listing
+# ----------------------------------------
+Options -Indexes
