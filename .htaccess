@@ -1,43 +1,68 @@
-# ----------------------------------------
-# ✅ Enable Rewrite Engine (if needed for SPA routing like React)
-# ----------------------------------------
+# # ----------------------------------------
+# # ✅ Enable Rewrite Engine (if needed for SPA routing like React)
+# # ----------------------------------------
+# RewriteEngine On
+# RewriteBase /
+
+# # ----------------------------------------
+# # ✅ Security Headers
+# # ----------------------------------------
+# <IfModule mod_headers.c>
+#   # Enforce HTTPS with HSTS
+#   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+#   # Prevent XSS attacks
+# Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://admin.bestloans.co.in;"
+
+#   # Prevent clickjacking
+#   Header always set X-Frame-Options "SAMEORIGIN"
+
+#   # Prevent MIME type sniffing
+#   Header set X-Content-Type-Options "nosniff"
+
+#   # Hide referrer details
+#   Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+#   # Restrict browser features
+#   Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+# </IfModule>
+
+# # ----------------------------------------
+# # ✅ Handle SPA Routes (React, Vue etc.)
+# # Redirect all requests to index.html except existing files/folders
+# # ----------------------------------------
+# <IfModule mod_rewrite.c>
+#   RewriteCond %{REQUEST_FILENAME} !-f
+#   RewriteCond %{REQUEST_FILENAME} !-d
+#   RewriteRule ^ index.html [L]
+# </IfModule>
+
+# # ----------------------------------------
+# # ✅ Disable directory listing
+# # ----------------------------------------
+# Options -Indexes
+
+
 RewriteEngine On
 RewriteBase /
 
-# ----------------------------------------
-# ✅ Security Headers
-# ----------------------------------------
 <IfModule mod_headers.c>
   # Enforce HTTPS with HSTS
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 
-  # Prevent XSS attacks
-Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://admin.bestloans.co.in;"
+  # ✅ Final CSP with external services allowed
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://admin.bestloans.co.in https://www.google-analytics.com https://connect.facebook.net; img-src 'self' data: https://www.google-analytics.com https://www.facebook.com; frame-src https://www.googletagmanager.com"
 
-  # Prevent clickjacking
   Header always set X-Frame-Options "SAMEORIGIN"
-
-  # Prevent MIME type sniffing
   Header set X-Content-Type-Options "nosniff"
-
-  # Hide referrer details
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-
-  # Restrict browser features
   Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
 
-# ----------------------------------------
-# ✅ Handle SPA Routes (React, Vue etc.)
-# Redirect all requests to index.html except existing files/folders
-# ----------------------------------------
 <IfModule mod_rewrite.c>
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
 </IfModule>
 
-# ----------------------------------------
-# ✅ Disable directory listing
-# ----------------------------------------
 Options -Indexes

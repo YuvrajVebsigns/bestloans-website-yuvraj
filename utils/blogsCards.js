@@ -42,10 +42,10 @@ const blogs = [
   },
   {
     id: 6,
-    category: "Loan Approvals",
-    title: "Quick Home Loan Approvals with Best Loans: How We Do It",
+    category: "Home Loan Insights",
+    title: "Quick Home Loan Approval with Best Loans: How We Do It",
     description:
-      "At Best Loans, we focus on making home loan approvals fast and easy. Here’s how we streamline the process for you.",
+      "Discover how Best Loans simplifies and accelerates your journey to homeownership with instant approvals, smart tech, and expert guidance — all starting at just 7.85% interest.",
     image: "/assets/blogs and news/1200x 800 6-01.png",
   },
 ];
