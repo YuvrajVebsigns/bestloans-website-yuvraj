@@ -926,11 +926,11 @@ const Header = () => {
               <span>Track Your Application</span>
             </a>
             <a
-              href="mailto:bestloans19@gmail.com"
+              href="mailto:enquiry@bestloans.co.in"
               className="flex items-center space-x-1"
             >
               <EmailIcon />
-              <span>bestloans19@gmail.com</span>
+              <span>enquiry@bestloans.co.in</span>
             </a>
             <a href="tel:+918976288431" className="flex items-center space-x-1">
               <CallIcon />

@@ -299,7 +299,7 @@ const ContactUs = () => {
               <div>
                 <p className="text-[#33315B] font-semibold">Support Email</p>
                 <p className="text-gray-700 text-sm sm:text-base">
-                  bestloans19@gmail.com <br />info@bestloans.co.in
+                  enquiry@bestloans.co.in <br />info@bestloans.co.in
                 </p>
               </div>
             </motion.div>

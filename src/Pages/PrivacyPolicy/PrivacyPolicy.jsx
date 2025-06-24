@@ -178,10 +178,10 @@ const PrivacyPolicy = () => {
             <p className="text-gray-600">
               Email:{" "}
               <a
-                href="mailto:bestloans19@gmail.com"
+                href="mailto:enquiry@bestloans.co.in"
                 className="text-blue-600 hover:underline"
               >
-                bestloans19@gmail.com
+                enquiry@bestloans.co.in
               </a>
             </p>
           </div>
