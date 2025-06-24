@@ -937,7 +937,7 @@ const Header = () => {
               <span>+91 8976288431</span>
             </a>
             <a
-              href="https://wa.me/+918976288431"
+              href="https://wa.me/+918484032156"
               className="flex items-center space-x-1"
             >
               <WhatsAppIcon />
