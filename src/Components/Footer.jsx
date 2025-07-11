@@ -236,12 +236,12 @@ const Footer = () => {
             <span>Owned By Faceless Loans</span>
             <span className="hidden md:inline">|</span>
             <a
-              href="https://bano-digital.com/"
+              href="https://bestloans.co.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-[#00CEE5] transition-colors duration-300"
             >
-              Created By BANO Digital
+              Created By FaceLess Loans
             </a>
           </div>
         </div>
