@@ -47,7 +47,7 @@ const ComparisonCharts = () => {
         How Best Loans Stands Out
       </h2>
       <ul className="list-disc list-inside mb-5 text-gray-700 text-sm md:text-base">
-        <li>Lowest interest rate at 7.85%.</li>
+        <li>Lowest interest rate at 7.35%.</li>
         <li>Fully digital and paperless process.</li>
         <li>Personalized support from experienced advisors.</li>
       </ul>
@@ -71,19 +71,19 @@ const ComparisonCharts = () => {
             {[
               {
                 bank: "SBI Home Loans",
-                rate: "8.45%",
+                rate: "7.35%",
                 features: "Large network, reliable services",
                 img: "SBISmall.png",
               },
               {
                 bank: "HDFC Home Loans",
-                rate: "8.50%",
+                rate: "7.90%",
                 features: "Flexible repayment plans",
                 img: "HDFCSmall.png",
               },
               {
                 bank: "ICICI Bank",
-                rate: "8.60%",
+                rate: "8.50%",
                 features: "Quick approvals, online application",
                 img: "ICICISmall.png",
               },
@@ -95,17 +95,23 @@ const ComparisonCharts = () => {
               },
               {
                 bank: "Canara Bank",
-                rate: "8.40% - 11.75%",
+                rate: "7.40%",
                 features: "Attractive balance transfer options",
                 img: "CANARASmall.png",
               },
               {
-                bank: "Best Loans",
-                rate: "7.85%",
-                features: "Digital process, instant approvals",
-                img: "Loader/Loader.png",
-                highlight: true,
+                bank: "Bank Of Baroda",
+                rate: "7.45%",
+                features: "Attractive balance transfer options",
+                img: "Loader/BOB.png",
               },
+              // {
+              //   bank: "Best Loans",
+              //   rate: "7.35%",
+              //   features: "Digital process, instant approvals",
+              //   img: "Loader/Loader.png",
+              //   highlight: true,
+              // },
             ].map((item, index) => (
               <tr
                 key={index}

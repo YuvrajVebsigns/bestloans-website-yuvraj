@@ -359,7 +359,7 @@ const blogs = [
   <p>Not all lenders are created equal. And entrepreneurs don’t just need money — they need a partner. That’s why Best Loans has built its business loan offerings to be:</p>
 
   <ul class="list-disc pl-6 space-y-2 mt-2">
-    <li><strong>Low-Interest:</strong> Starting at just 7.85%, our rates keep repayments manageable.</li>
+    <li><strong>Low-Interest:</strong> Starting at just 7.35%, our rates keep repayments manageable.</li>
     <li><strong>Fast and Hassle-Free:</strong> Our digital process ensures quick approvals with minimal paperwork.</li>
     <li><strong>Tailored to You:</strong> Whether you're a solo creator or launching your second venture — we offer custom solutions.</li>
     <li><strong>Transparent:</strong> No hidden fees. No fine print surprises. Just honest help, from day one.</li>
@@ -486,7 +486,7 @@ const blogs = [
 
   <p><strong>Connect with our home loan experts today for:</strong></p>
   <ul class="list-disc pl-6 space-y-2 mt-2">
-    <li>The lowest home loan interest rates (starting at just 7.85%)</li>
+    <li>The lowest home loan interest rates (starting at just 7.35%)</li>
     <li>Instant approvals</li>
     <li>A seamless digital process</li>
     <li>Expert guidance every step of the way</li>
@@ -514,7 +514,7 @@ const blogs = [
     category: "Home Loan Insights",
     title: "Quick Home Loan Approval with Best Loans: How We Do It",
     description:
-      "Discover how Best Loans simplifies and accelerates your journey to homeownership with instant approvals, smart tech, and expert guidance — all starting at just 7.85% interest.",
+      "Discover how Best Loans simplifies and accelerates your journey to homeownership with instant approvals, smart tech, and expert guidance — all starting at just 7.35% interest.",
     image: "/assets/blogs and news/1200x 800 6-01.png",
     content: `
   <h2 class="text-xl font-semibold mt-4">Introduction: The Joy of Finding “The One”</h2>
@@ -523,7 +523,7 @@ const blogs = [
   <p>Yes, this is the one. But then, reality hits.</p>
   <p>Will I get a loan on time? Will the paperwork take weeks? What if my dream slips away while I wait?</p>
   <p><strong>We get it.</strong></p>
-  <p>At Best Loans, we believe that finding your dream home is a moment worth holding on to — not losing to delays and endless procedures. That’s why we’ve designed our home loan process to be quick, transparent, and incredibly simple. With interest rates starting at just 7.85%, we’re not just your lender. We’re your partner in this beautiful journey.</p>
+  <p>At Best Loans, we believe that finding your dream home is a moment worth holding on to — not losing to delays and endless procedures. That’s why we’ve designed our home loan process to be quick, transparent, and incredibly simple. With interest rates starting at just 7.35%, we’re not just your lender. We’re your partner in this beautiful journey.</p>
   </br>
 
   <h2 class="text-xl font-semibold mt-4">The Problem with Traditional Home Loan Approvals</h2>
@@ -581,7 +581,7 @@ const blogs = [
     <li>Future financial goals</li>
   </ul>
   <p>Instead of pushing one-size-fits-all plans, we tailor your loan with tenures and EMI options that match your comfort, not stress you out.</p>
-  <p>And let’s not forget — with interest rates starting at just 7.85%, your repayment journey begins on the right foot.</p>
+  <p>And let’s not forget — with interest rates starting at just 7.35%, your repayment journey begins on the right foot.</p>
   </br>
 
   <h2 class="text-xl font-semibold mt-4">Step 4: Instant Document Verification with Our Smart Tech</h2>
@@ -600,7 +600,7 @@ const blogs = [
   <p>Once verified, your loan moves straight to final approval. And this is where our transparency becomes your peace of mind.</p>
   <p>We don’t believe in fine print tricks. What we offer is what we deliver:</p>
   <ul class="list-disc pl-6 space-y-2 mt-2">
-    <li>7.85% interest rate</li>
+    <li>7.35% interest rate</li>
     <li>No hidden charges</li>
     <li>Flexible EMI options</li>
     <li>Full loan breakdown shared upfront</li>
@@ -625,7 +625,7 @@ const blogs = [
   </br>
   <p>Your home is more than four walls. It’s memories waiting to be made. At Best Loans, we understand the urgency, the emotions, and the hopes tied to that one decision.</p>
   <p>So, if you’ve found your dream home, don’t let the stress of financing it steal your joy.</p>
-  <p><strong>Let Best Loans help you get approved quickly, pay wisely, and move in faster</strong> — all starting at an unbeatable 7.85% interest rate.</p>
+  <p><strong>Let Best Loans help you get approved quickly, pay wisely, and move in faster</strong> — all starting at an unbeatable 7.35% interest rate.</p>
   <p><strong>Ready to Move In? We’re Ready to Help.</strong></p>
   `,
   },
