@@ -147,9 +147,8 @@ const Footer = () => {
               <MapPin />
             </span>
             <span className="ml-2">
-              Office No. 8 & 10, Fourth Floor, Business Square, Baner-Pashan
-              Link Road Opposite Fortune Square, Baner, Pune, Maharashtra
-              411021.
+              Office No 1005, B Wing, 10th floor, Kohinoor Square, Central
+              Tower, N. C. Kelkar Road, Dadar (West), Mumbai - 400028
             </span>
             <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#00CEE5] transition-all duration-300 group-hover:w-full"></span>
           </p>
