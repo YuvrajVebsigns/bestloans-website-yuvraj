@@ -129,7 +129,7 @@ const ContactUs = () => {
               <div className="mb-3 sm:mb-4">
                 <p className="text-[#33315B] font-semibold">Quick Contact</p>
                 <p className="text-gray-700 text-sm sm:text-base">
-                  (+91) 8976288431
+                  (+91) 8484032156
                 </p>
               </div>
               <div>

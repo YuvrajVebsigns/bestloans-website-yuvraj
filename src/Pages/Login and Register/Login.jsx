@@ -31,18 +31,6 @@ const Login = () => {
   const [isModalOpenForgetPassword, setIsModalOpenForgetPassword] =
     useState(false);
 
-  // // Example: Set type when user clicks "Register"
-  // const handleRegister = () => {
-  //   setAuthType("SIGN_UP");
-  //   setIsModalOpen(true);
-  // };
-
-  // // Example: Set type when user clicks "Forgot Password"
-  // const handleForgotPassword = () => {
-  //   setAuthType("FORGOT_PASSWORD");
-  //   setIsModalOpen(true);
-  // };
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -57,41 +45,6 @@ const Login = () => {
     setIsModalOpen(false);
     setIsRegister(false); // Switch to login section
   };
-
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   setLoading(true);
-
-  //   console.log("Form Data Before Submission:", formData); // Debugging log
-
-  //   const requestData = {
-  //     ...formData,
-  //     isd_code: "+91", // Ensure it's included in the request data
-  //   };
-
-  //   try {
-  //     const response = await authenticateApplicant(
-  //       requestData,
-  //       "/applicant/auth/sign_up",
-  //       "post"
-  //     );
-
-  //     console.log("Response Data:", response); // Log the response for debugging
-
-  //     if (response.data.success) {
-  //       toast.success("OTP sent successfully!");
-  //       setAuthType("SIGN_UP"); // ✅ Set type before opening modal
-  //       setIsModalOpen(true);
-  //     } else {
-  //       toast.error(response.data.message || "Something went wrong.");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error:", error);
-  //     toast.error("Error connecting to server. Please try again.");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -143,41 +96,6 @@ const Login = () => {
     }
   };
 
-  // const handleOTPLogin = async (e) => {
-  //   e.preventDefault();
-  //   if (loginMethod !== "mobile") return; // Only allow OTP login when mobile is active
-  //   setLoading(true);
-
-  //   const requestData = {
-  //     type: "OTP",
-  //     applicant_mobile: formData.applicant_mobile,
-  //     applicant_isd_code: formData.applicant_isd_code,
-  //   };
-
-  //   try {
-  //     const response = await authenticateApplicant(
-  //       requestData,
-  //       "/applicant/auth/sign_in/otp",
-  //       "post"
-  //     );
-
-  //     console.log("OTP Response:", response);
-  //     if (response.data.success) {
-  //       toast.success("OTP sent successfully!");
-  //       setAuthType("SIGN_IN"); // ✅ Set type before opening modal
-  //       setIsModalOpen(true);
-
-  //     } else {
-  //       toast.error(response.data.message || "Failed to send OTP.");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error:", error);
-  //     toast.error("Error sending OTP. Please try again.");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
   const handleOTPLogin = async (e) => {
     e.preventDefault();
     if (loginMethod !== "mobile") return; // Only allow OTP login when mobile is active
@@ -221,77 +139,6 @@ const Login = () => {
     }
   };
 
-  // const handlePasswordLogin = async (e) => {
-  //   e.preventDefault();
-  //   setLoading(true);
-
-  //   const requestData = {
-  //     type: "PASSWORD",
-  //     applicant_email: formData.applicant_email,
-  //     password: formData.password,
-  //   };
-
-  //   try {
-  //     const response = await authenticateApplicant(
-  //       requestData,
-  //       "/applicant/auth/sign_in",
-  //       "post"
-  //     );
-
-  //     console.log("Login Response:", response); // Debugging
-
-  //     if (response.data.success) {
-  //       toast.success("Login successful!");
-
-  //       const publicId = response.data.payload.applicant.user.public_id;
-  //       const jwtToken = response.data.payload.applicant.jwt_token;
-  //       const refreshToken = response.data.payload.applicant.refreshToken;
-
-  //       // Store authentication tokens
-  //       if (!localStorage.getItem("public_id")) {
-  //         localStorage.setItem("public_id", publicId);
-  //       }
-  //       if (!localStorage.getItem("jwt_token")) {
-  //         localStorage.setItem("jwt_token", jwtToken);
-  //       }
-  //       if (!localStorage.getItem("refresh_token")) {
-  //         localStorage.setItem("refresh_token", refreshToken);
-  //       }
-
-  //       // Schedule session expiration warning and logout
-  //       const sessionTimeout = 1800000; // 30 minutes in milliseconds
-  //       const warningTimeout = sessionTimeout - 60000; // 1 min before expiry
-
-  //       setTimeout(() => {
-  //         toast.warn(
-  //           "Your session is about to expire in 1 minute. Please save your work and re-login."
-  //         );
-  //       }, warningTimeout);
-
-  //       setTimeout(() => {
-  //         toast.error("Session expired! Please log in again.", {
-  //           autoClose: false, // Disable auto-close
-  //           closeButton: true, // Add a close button
-  //         });
-  //         localStorage.removeItem("jwt_token");
-  //         localStorage.removeItem("refresh_token");
-  //         window.location.reload(); // Refresh to force re-login
-  //       }, sessionTimeout);
-  //       navigate("/"); // Redirect to home page
-
-  //       // ✅ Send Meta CAPI event after successful login
-  //       sendMetaEvent("Password Login", formData.applicant_email, null);
-  //       localStorage.setItem("applicant_email", formData.applicant_email);
-  //     } else {
-  //       toast.error(response.data.message || "Invalid credentials.");
-  //     }
-  //   } catch (error) {
-  //     console.error("Login Error:", error);
-  //     toast.error("Error connecting to server. Please try again.");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
   const handlePasswordLogin = async (e) => {
     e.preventDefault();
     setLoading(true);

@@ -88,64 +88,6 @@ const CibilForm = () => {
     }
   };
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-
-  //   if (!formData.name || !formData.mobile || !formData.pan || !formData.email) {
-  //     toast.error("All fields are required!");
-  //     return;
-  //   }
-
-  //   if (formData.mobile.length !== 10) {
-  //     toast.error("Mobile number must be 10 digits!");
-  //     return;
-  //   }
-
-  //   if (formData.pan.length !== 10) {
-  //     toast.error("PAN must be exactly 10 characters!");
-  //     return;
-  //   }
-
-  //   if (formData.consent !== "Y") {
-  //     toast.error("You must accept the Terms and Conditions!");
-  //     return;
-  //   }
-
-  //   setLoading(true);
-
-  //   try {
-  //     await sendToGoogleSheet(formData);
-  //     const response = await fetchAdminDashboard(
-  //       "/admin/dashboard/credit-score",
-  //       "post",
-  //       formData
-  //     );
-
-  //     if (response.success) {
-  //       toast.success(
-  //         "CIBIL Score request submitted successfully! Please check your email for the credit report."
-  //       );
-  //     } else {
-  //       // ✅ Extract and Show Error Message
-  //       const errorMessage =
-  //         response?.error?.message || "Error submitting request. Please try again.";
-  //       toast.error(errorMessage);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error:", error);
-
-  //     // ✅ Handle Backend API Errors Properly
-  //     const errorMessage =
-  //       error?.response?.data?.error?.message || // Extract "Consumer Not Found In Bureau"
-  //       error?.response?.data?.message || // Generic API error message
-  //       error?.message || // Default axios error
-  //       "Something went wrong!";
-
-  //     toast.error(errorMessage); // Show error in toast
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
   const handleSubmit = async (e) => {
     e.preventDefault();
 

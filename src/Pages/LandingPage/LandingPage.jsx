@@ -38,80 +38,6 @@ const LandingPage = () => {
     getStartedRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // const handleSendOTP = async () => {
-  //   if (!phone) {
-  //     toast.error("Phone number is required."); // Display error if no phone number
-  //     return;
-  //   }
-
-  //   setLoading(true);
-  //   setError("");
-
-  //   try {
-  //     const response = await authenticateApplicant(
-  //       { phone_number: phone, isd_code: "+91" },
-  //       "/applicant/auth/landing-send_otp",
-  //       "post"
-  //     );
-
-  //     if (response.data.success) {
-  //       toast.success("OTP sent successfully!"); // Success toast
-  //       console.log("OTP sent successfully!");
-  //       setIsModalOpen(true); // Open modal on successful OTP send
-  //     } else {
-  //       toast.error(response.data.message || "Failed to send OTP."); // API error message
-  //     }
-  //   } catch (error) {
-  //     console.error("Error:", error);
-  //     toast.error("Error connecting to server. Please try again."); // Network error toast
-  //     setError("Error connecting to server. Please try again.");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
-  // const handleApplyLoan = async () => {
-  //   e.preventDefault(); // Prevent page reload
-
-  //   if (!fullName || !phone || !email || !panCard || !loanAmount) {
-  //     toast.error("All fields are required!");
-  //     return;
-  //   }
-
-  //   setLoading(true);
-  //   try {
-  //     const requestData = {
-  //       full_name: fullName,
-  //       phone_number: phone,
-  //       email_address: email,
-  //       pan_card_number: panCard,
-  //       loan_amount_required: loanAmount,
-  //     };
-
-  //     const response = await authenticateApplicant(
-  //       requestData,
-  //       "/applicant/auth/landing-apply-loan",
-  //       "post"
-  //     );
-
-  //     if (response.data.statusCode === 200) {
-  //       toast.success("Application submitted successfully!");
-  //       console.log("Loan Application Data:", response.data);
-  //       setFullName("");
-  //       setPhone("");
-  //       setEmail("");
-  //       setPanCard("");
-  //       setLoanAmount("");
-  //     } else {
-  //       toast.error(response.data.message || "Application failed!");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error:", error);
-  //     toast.error("Error connecting to server. Please try again.");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
   const handleSendOTP = async () => {
     if (!phone || phone.length !== 10) {
       toast.error("Valid 10-digit phone number is required.");
@@ -144,7 +70,15 @@ const LandingPage = () => {
   // In handleApplyLoan, reset form after success and handle navigation
   const handleApplyLoan = async (event) => {
     event.preventDefault();
-    if (!fullName || !phone || !email || !panCard || !loanAmount || !loanType || !location) {
+    if (
+      !fullName ||
+      !phone ||
+      !email ||
+      !panCard ||
+      !loanAmount ||
+      !loanType ||
+      !location
+    ) {
       toast.error("All fields are required!");
       return;
     }
